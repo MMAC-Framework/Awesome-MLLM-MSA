@@ -1,4 +1,4 @@
-[← Back to the main directory](../README.md)
+[← Back to the main directory](../../README.md)
 
 # C8 · MABSA, Sarcasm & Image-Text LLM-MSA
 

@@ -6,6 +6,7 @@
     "venue": "IEEE TAFFC（2020）",
     "identifier": "`null`（未从原文直验）",
     "url": null,
+    "related_urls": [],
     "scope": "情感分析迈向深度学习与多模态时代前梳理核心挑战与新方向的奠基综述",
     "verified_date": "2026-12-20"
   },
@@ -16,6 +17,7 @@
     "venue": "arXiv 预印本（2024-06 v1 / 2024-08 v2；SCIS 2025 未证实）",
     "identifier": "arXiv:2406.08068` / `10.48550/arXiv.2406.08068",
     "url": "https://arxiv.org/abs/2406.08068",
+    "related_urls": [],
     "scope": "系统回顾文本中心 MSA 中 LLM/LMM 的范式、数据集与局限；**警示：arXiv 官方标注其与 `arXiv:2210.14556` 存在文本重叠**",
     "verified_date": "2026-12-20"
   },
@@ -25,7 +27,10 @@
     "authors": "Yuntao Shou, Tao Meng, +1 作者, Keqin Li（共 4 人）",
     "venue": "arXiv 预印本（2025-09-29，35 页）",
     "identifier": "arXiv:2509.24322` / `10.48550/arXiv.2509.24322",
-    "url": "https://arxiv.org/abs/2509.24322`；`https://github.com/yuntaoshou/Awesome-Emotion-Reasoning",
+    "url": "https://arxiv.org/abs/2509.24322",
+    "related_urls": [
+      "https://github.com/yuntaoshou/Awesome-Emotion-Reasoning"
+    ],
     "scope": "全面梳理 LLM/MLLM 用于多模态情感识别与推理（MER&R）的参数冻结/微调分类、多智能体造数管线与基准对比",
     "verified_date": "2026-12-20"
   },
@@ -36,6 +41,7 @@
     "venue": "IJCAI 2026 Survey Track（pp. 8088–8096）",
     "identifier": "10.24963/ijcai.2026/897",
     "url": "https://ijcai.org/proceedings/2026/897",
+    "related_urls": [],
     "scope": "建立 MER-with-LLMs 三分支分类树，系统归档情感解释/幻觉与主观情感推理（含 MulCoT-RD、Facial-R1、AffectGPT-R1、EmoCaliber 等）",
     "verified_date": "2026-12-20"
   },
@@ -46,6 +52,7 @@
     "venue": "IEEE TPAMI（2026，据配套仓库标注）",
     "identifier": null,
     "url": "https://github.com/donghao51/awesome-multimodal-adaptation",
+    "related_urls": [],
     "scope": "梳理从传统方法到基础模型的多模态适应与泛化进展，为 MSA 的 TTA/OOD 研究提供上位视角",
     "verified_date": "2026-12-20"
   },
@@ -56,6 +63,7 @@
     "venue": "预印本/文章（ResearchGate #418643721，年份 `null`）",
     "identifier": null,
     "url": "https://www.researchgate.net/publication/418643721_Toward_Multimodal_Emotion_Recognition_and_Generation_with_Large_Language_Models",
+    "related_urls": [],
     "scope": "沿 MER-with-LLMs 术语体系联合探讨多模态情感理解与情感生成（MEG）框架",
     "verified_date": "2026-12-20"
   },
@@ -65,7 +73,8 @@
     "authors": null,
     "venue": "ACM Computing Surveys（年份 `null`）",
     "identifier": null,
-    "url": "`null`（见多篇引用）",
+    "url": null,
+    "related_urls": [],
     "scope": "梳理 MSA 从单模态到多模态融合的方法演进、趋势与挑战",
     "verified_date": "2026-12-20"
   },
@@ -75,7 +84,8 @@
     "authors": null,
     "venue": null,
     "identifier": null,
-    "url": "见 `Eurekaleo` 清单收录",
+    "url": null,
+    "related_urls": [],
     "scope": "专门综述图文多模态方面级情感分析（MABSA）任务的锚点综述线索",
     "verified_date": "2026-12-20"
   },
@@ -86,6 +96,7 @@
     "venue": "`null`（ResearchGate #401124263）",
     "identifier": null,
     "url": "https://www.researchgate.net/publication/401124263_State-of-the-art_Multimodal_Emotion_Recognition_A_comprehensive_survey_and_taxonomy",
+    "related_urls": [],
     "scope": "汇总 MER 分类法与多模态情感特征融合路线",
     "verified_date": "2026-12-20"
   },
@@ -95,7 +106,8 @@
     "authors": null,
     "venue": "`null`（2023，据文档 URL）",
     "identifier": null,
-    "url": "`null`（教学镜像 PDF）",
+    "url": null,
+    "related_urls": [],
     "scope": "从数据集、预处理、特征提取到融合方法回顾 MER 基础管线",
     "verified_date": "2026-12-20"
   }

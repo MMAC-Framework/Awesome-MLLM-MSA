@@ -279,6 +279,10 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("Missing-Modality / Intra-Modal Missingness Benchmarks (Isolated Protocol)", readme)
         self.assertIn("CMU-MOSI Unaligned", readme)
         self.assertIn("2027 Top-Venue Calendar", readme)
+        category_page = render_readme.generated_files()[ROOT / "docs/by-category/C1-classic-bridge.md"]
+        self.assertTrue(category_page.startswith("[← Back to the main directory](../../README.md)"))
+        survey_links = [item for item in load("data/surveys.json") if item.get("url")]
+        self.assertTrue(all(item["url"].startswith("https://") for item in survey_links))
 
 
 if __name__ == "__main__":

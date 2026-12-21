@@ -1,4 +1,4 @@
-[← Back to the main directory](../README.md)
+[← Back to the main directory](../../README.md)
 
 # C7 · Efficiency, TTA, Calibration & Continual Learning
 

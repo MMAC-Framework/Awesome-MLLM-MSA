@@ -25,6 +25,7 @@ jobs:
             --exclude sciencedirect.com
             --exclude link.springer.com
             --exclude researchgate.net
+            --exclude oro.open.ac.uk
             --exclude twitter.com
             --exclude x.com
             README.md CONTRIBUTING.md docs bibtex data

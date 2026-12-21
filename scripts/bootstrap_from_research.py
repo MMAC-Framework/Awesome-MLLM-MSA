@@ -183,6 +183,10 @@ LIVE_PAPER_OVERRIDES: dict[str, dict[str, Any]] = {
         "status": "Published",
         "code_url": "https://github.com/Wz1h1NG1/AffectAgent",
     },
+    "mvfa2026": {
+        "code_url": None,
+        "key_boundary_or_caveat": "Authors list and exact backbone LLM name omitted in the retrieved HTML excerpt. The previously listed GitHub URL returned 404 during the Dec 21, 2026 link audit, so no code link is asserted.",
+    },
 }
 
 
@@ -676,6 +680,8 @@ def normalize_surveys(rows: list[dict[str, str]]) -> list[dict[str, Any]]:
     for index, row in enumerate(rows, start=1):
         title = clean_cell(row["标题"])
         identifier = nullable(row.get("DOI / arXiv ID", ""))
+        link_value = nullable(row.get("链接 / 配套仓库", "")) or ""
+        urls = re.findall(r"https?://[^\s`；;]+", link_value)
         surveys.append(
             {
                 "id": f"survey-{index:02d}",
@@ -683,7 +689,8 @@ def normalize_surveys(rows: list[dict[str, str]]) -> list[dict[str, Any]]:
                 "authors": nullable(row.get("作者", "")),
                 "venue": nullable(row.get("会议/期刊（年份）", "")),
                 "identifier": identifier,
-                "url": nullable(row.get("链接 / 配套仓库", "")),
+                "url": urls[0] if urls else None,
+                "related_urls": urls[1:],
                 "scope": clean_cell(row.get("一句话范围摘要", "")),
                 "verified_date": VERIFIED_DATE,
             }
