@@ -1,4 +1,4 @@
-[← Back to the main directory](../README.md)
+[← Back to the main directory](../../README.md)
 
 # C2 · Prompting, In-Context Learning, Zero-Shot & Few-Shot
 

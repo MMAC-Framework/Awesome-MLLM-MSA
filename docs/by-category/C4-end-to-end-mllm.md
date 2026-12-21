@@ -1,4 +1,4 @@
-[← Back to the main directory](../README.md)
+[← Back to the main directory](../../README.md)
 
 # C4 · End-to-End Fine-Tuned MLLMs & Omni-Modal Models
 

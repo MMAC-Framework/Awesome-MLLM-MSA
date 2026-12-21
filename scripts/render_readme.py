@@ -311,6 +311,9 @@ def surveys_table(surveys: list[dict[str, Any]]) -> str:
         title = safe_link_text(cell(survey.get("title")))
         url = survey.get("url") or ""
         link = f"[{title}]({url})" if url.startswith("http") else title
+        related = survey.get("related_urls") or []
+        if related:
+            link += " · " + " · ".join(f"[Resource {index}]({item})" for index, item in enumerate(related, start=1))
         lines.append(
             f"| {cell(survey.get('venue'))} | {link} | {cell(survey.get('authors'))} | "
             f"{cell(survey.get('identifier'))} | {cell(survey.get('scope'))} |"
@@ -453,7 +456,7 @@ def generated_files() -> dict[Path, str]:
         title, _, description = CATEGORY_META[category]
         category_papers = [paper for paper in papers if paper["category"] == category]
         page = (
-            "[← Back to the main directory](../README.md)\n\n"
+            "[← Back to the main directory](../../README.md)\n\n"
             f"# {category} · {title}\n\n"
             f"{description}\n\n"
             f"**Verified records:** {len(category_papers)}. Missing source details remain `null` or `N/A`; "

@@ -1,4 +1,4 @@
-[← Back to the main directory](../README.md)
+[← Back to the main directory](../../README.md)
 
 # C5 · Reasoning, CoT, Distillation, Explanation & RL
 
