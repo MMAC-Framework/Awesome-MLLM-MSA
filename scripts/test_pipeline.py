@@ -311,9 +311,46 @@ class PipelineTests(unittest.TestCase):
         self.assertNotIn("null", section.casefold())
         self.assertNotIn("N/A", section)
         self.assertNotIn("[Resource 1]", section)
+        self.assertNotIn("ResearchGate", section)
         self.assertIn("[arXiv]", section)
         self.assertIn("[Code]", section)
-        self.assertIn("[ResearchGate]", section)
+
+    def test_verified_paper_links_are_direct_and_rendered(self):
+        registry = load("data/verified_paper_links.json")
+        entries = registry["entries"]
+        papers = {paper["id"]: paper for paper in load("data/papers.json")}
+        self.assertGreaterEqual(len(entries), 68)
+        self.assertEqual(registry["verified_date"], "2026-12-21")
+        for paper_id, metadata in entries.items():
+            with self.subTest(paper_id=paper_id):
+                self.assertIn(paper_id, papers)
+                self.assertTrue(metadata.get("metadata_source"))
+                self.assertEqual(metadata.get("verified_date"), "2026-12-21")
+                urls = [metadata.get("paper_url"), metadata.get("code_url")]
+                self.assertTrue(any(url and url.startswith("https://") for url in urls))
+                for url in filter(None, urls):
+                    self.assertNotEqual(url, "#")
+                    self.assertNotIn("openreview.net/profile", url)
+                    self.assertNotIn("openreview.net/search", url)
+                    self.assertNotIn("researchgate.net", url)
+        expected = {
+            "zadeh2017tfn": "https://doi.org/10.18653/v1/d17-1115",
+            "yu2021selfmm": "https://doi.org/10.1609/aaai.v35i12.17289",
+            "sun2023emtdlfr": "https://ieeexplore.ieee.org/document/10122560",
+            "emoprefer2026": "https://arxiv.org/abs/2507.04278",
+            "mmeemotion2026": "https://arxiv.org/abs/2508.09210",
+        }
+        for paper_id, url in expected.items():
+            self.assertEqual(entries[paper_id]["paper_url"], url)
+        readme = render_readme.generated_files()[ROOT / "README.md"]
+        for paper in papers.values():
+            with self.subTest(primary_link=paper["id"]):
+                self.assertTrue(paper.get("paper_url") or paper.get("arxiv_id"))
+        self.assertNotIn("](#)", readme)
+        self.assertNotIn("openreview.net/profile", readme)
+        self.assertNotIn("openreview.net/search", readme)
+        self.assertIn("[arXiv:2612.29280v1](https://arxiv.org/abs/2612.29280v1)", readme)
+        self.assertIn("Multi-Faceted Evaluation and Mitigation of Emotion Hallucinations in MLLMs", readme)
 
 
 if __name__ == "__main__":

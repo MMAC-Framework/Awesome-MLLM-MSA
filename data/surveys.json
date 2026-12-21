@@ -75,9 +75,7 @@
     "venue": "arXiv preprint · 2026-11-30",
     "identifier": "DOI: 10.48550/arXiv.2611.40573 · arXiv: 2611.40573",
     "url": "https://doi.org/10.48550/arXiv.2611.40573",
-    "related_urls": [
-      "https://www.researchgate.net/publication/418643721_Toward_Multimodal_Emotion_Recognition_and_Generation_with_Large_Language_Models"
-    ],
+    "related_urls": [],
     "scope": "沿 MER-with-LLMs 术语体系联合探讨多模态情感理解与情感生成（MEG）框架",
     "verified_date": "2026-12-21",
     "metadata_source": "arXiv API + DataCite DOI metadata"
@@ -113,9 +111,7 @@
     "venue": "Intelligent Systems with Applications 30, article 200642 · 2026-05",
     "identifier": "DOI: 10.1016/j.iswa.2026.200642",
     "url": "https://doi.org/10.1016/j.iswa.2026.200642",
-    "related_urls": [
-      "https://www.researchgate.net/publication/401124263_State-of-the-art_Multimodal_Emotion_Recognition_A_comprehensive_survey_and_taxonomy"
-    ],
+    "related_urls": [],
     "scope": "汇总 MER 分类法与多模态情感特征融合路线",
     "verified_date": "2026-12-21",
     "metadata_source": "Crossref DOI metadata + ResearchGate record"

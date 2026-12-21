@@ -191,6 +191,10 @@ LIVE_PAPER_OVERRIDES: dict[str, dict[str, Any]] = {
     },
 }
 
+PAPER_LINK_REGISTRY = json.loads(
+    (ROOT / "data" / "verified_paper_links.json").read_text(encoding="utf-8")
+)
+
 
 def apply_paper_patches(base: list[dict[str, Any]], patch: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, int]]:
     by_id = {paper["id"]: paper for paper in base}
@@ -241,6 +245,10 @@ def apply_paper_patches(base: list[dict[str, Any]], patch: list[dict[str, Any]])
             by_id[patch_id].update(fields)
         else:
             raise ValueError(f"Live override target not found: {patch_id}")
+    for patch_id, fields in PAPER_LINK_REGISTRY["entries"].items():
+        if patch_id not in by_id:
+            raise ValueError(f"Verified paper-link target not found: {patch_id}")
+        by_id[patch_id].update(fields)
     enriched = enrich_papers(list(by_id.values()))
     return enriched, {"updated": updated, "added": added, "skipped_nonpaper_groups": skipped}
 
@@ -756,9 +764,7 @@ def normalize_surveys(rows: list[dict[str, str]]) -> list[dict[str, Any]]:
             "venue": "arXiv preprint · 2026-11-30",
             "identifier": "DOI: 10.48550/arXiv.2611.40573 · arXiv: 2611.40573",
             "url": "https://doi.org/10.48550/arXiv.2611.40573",
-            "related_urls": [
-                "https://www.researchgate.net/publication/418643721_Toward_Multimodal_Emotion_Recognition_and_Generation_with_Large_Language_Models"
-            ],
+            "related_urls": [],
             "metadata_source": "arXiv API + DataCite DOI metadata",
         },
         "survey-07": {
@@ -785,9 +791,7 @@ def normalize_surveys(rows: list[dict[str, str]]) -> list[dict[str, Any]]:
             "venue": "Intelligent Systems with Applications 30, article 200642 · 2026-05",
             "identifier": "DOI: 10.1016/j.iswa.2026.200642",
             "url": "https://doi.org/10.1016/j.iswa.2026.200642",
-            "related_urls": [
-                "https://www.researchgate.net/publication/401124263_State-of-the-art_Multimodal_Emotion_Recognition_A_comprehensive_survey_and_taxonomy"
-            ],
+            "related_urls": [],
             "metadata_source": "Crossref DOI metadata + ResearchGate record",
         },
         "survey-10": {
@@ -999,7 +1003,9 @@ def main() -> int:
         "# Ecosystem and Survey Audit\n\n"
         f"> Generated from the verified research packet ({VERIFIED_DATE}). "
         "This page preserves the source audit and uses verified publisher metadata for the survey table.\n\n"
-        + module1.replace("### 1.1 现有论文清单与工具框架审计表", "## Repository Audit", 1)
+        + render_readme.linkify_text(
+            module1.replace("### 1.1 现有论文清单与工具框架审计表", "## Repository Audit", 1)
+        )
         + "\n\n## Surveys and Anchor Papers\n\n"
         + render_readme.surveys_table(final_surveys)
         + "\n\n## Naming Disambiguation\n\n"

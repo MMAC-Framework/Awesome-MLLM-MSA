@@ -24,6 +24,7 @@
     "venue": {"type": ["string", "null"]},
     "status": {"type": "string", "minLength": 1},
     "paper_url": {"anyOf": [{"type": "string", "pattern": "^https?://"}, {"type": "null"}]},
+    "doi": {"anyOf": [{"type": "string", "pattern": "^10\\.\\d{4,9}/[^\\s]+$"}, {"type": "null"}]},
     "arxiv_id": {"anyOf": [{"type": "string", "pattern": "^[0-9]{4}\\.([0-9]{4,5})(?:v[0-9]+)?$"}, {"type": "null"}]},
     "code_url": {"anyOf": [{"type": "string", "pattern": "^https?://"}, {"type": "null"}]},
     "paradigm": {"type": ["string", "null"], "minLength": 1},

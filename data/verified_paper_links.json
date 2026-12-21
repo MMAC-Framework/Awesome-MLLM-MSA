@@ -1,0 +1,462 @@
+{
+  "schema_version": "1.0",
+  "verified_date": "2026-12-21",
+  "description": "Verified direct paper links only. Entries come from exact-title Crossref matches, the official arXiv API, publisher proceedings, or official paper repositories.",
+  "entries": {
+    "tsai2019mult": {
+      "paper_url": "https://doi.org/10.18653/v1/p19-1656",
+      "doi": "10.18653/v1/p19-1656",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "zadeh2018mosei": {
+      "paper_url": "https://doi.org/10.18653/v1/p18-1208",
+      "doi": "10.18653/v1/p18-1208",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "han2021mmim": {
+      "paper_url": "https://doi.org/10.18653/v1/2021.emnlp-main.723",
+      "doi": "10.18653/v1/2021.emnlp-main.723",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "yu2021selfmm": {
+      "paper_url": "https://doi.org/10.1609/aaai.v35i12.17289",
+      "doi": "10.1609/aaai.v35i12.17289",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "sun2022cubemlp": {
+      "paper_url": "https://doi.org/10.1145/3503161.3548025",
+      "doi": "10.1145/3503161.3548025",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "lmf2018": {
+      "paper_url": "https://doi.org/10.18653/v1/p18-1209",
+      "doi": "10.18653/v1/p18-1209",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "mfn2018": {
+      "paper_url": "https://doi.org/10.1609/aaai.v32i1.12021",
+      "doi": "10.1609/aaai.v32i1.12021",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "yang2023confede": {
+      "paper_url": "https://doi.org/10.18653/v1/2023.acl-long.421",
+      "doi": "10.18653/v1/2023.acl-long.421",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "wang2023tetfn": {
+      "paper_url": "https://doi.org/10.1016/j.patcog.2022.109259",
+      "doi": "10.1016/j.patcog.2022.109259",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "zadeh2017tfn": {
+      "paper_url": "https://doi.org/10.18653/v1/d17-1115",
+      "doi": "10.18653/v1/d17-1115",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "liu2022chsimsv2": {
+      "paper_url": "https://doi.org/10.1145/3536221.3556630",
+      "doi": "10.1145/3536221.3556630",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "lu2024twostage": {
+      "paper_url": "https://doi.org/10.1007/978-981-96-0119-6_41",
+      "doi": "10.1007/978-981-96-0119-6_41",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "guo2025lsma": {
+      "paper_url": "https://doi.org/10.1609/aaai.v39i16.33868",
+      "doi": "10.1609/aaai.v39i16.33868",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "gulanbaier2026dpm": {
+      "paper_url": "https://doi.org/10.1007/s00530-026-02213-0",
+      "doi": "10.1007/s00530-026-02213-0",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "huang2024tmbl": {
+      "paper_url": "https://doi.org/10.1016/j.knosys.2023.111346",
+      "doi": "10.1016/j.knosys.2023.111346",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "xu2024secap": {
+      "paper_url": "https://doi.org/10.1609/aaai.v38i17.29902",
+      "doi": "10.1609/aaai.v38i17.29902",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "graphemo2026": {
+      "paper_url": "https://doi.org/10.1145/3805712.3809910",
+      "doi": "10.1145/3805712.3809910",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "feallm2025": {
+      "paper_url": "https://doi.org/10.1145/3746027.3755352",
+      "doi": "10.1145/3746027.3755352",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "meera2026": {
+      "paper_url": "https://doi.org/10.1016/j.patcog.2026.113922",
+      "doi": "10.1016/j.patcog.2026.113922",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "agentmer2025": {
+      "paper_url": "https://doi.org/10.1145/3746027.3762011",
+      "doi": "10.1145/3746027.3762011",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "fires2025": {
+      "paper_url": "https://doi.org/10.18653/v1/2025.findings-emnlp.70",
+      "doi": "10.18653/v1/2025.findings-emnlp.70",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "emochat2025": {
+      "paper_url": "https://doi.org/10.1145/3746027.3754762",
+      "doi": "10.1145/3746027.3754762",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "cera2026": {
+      "paper_url": "https://doi.org/10.1145/3805622.3810634",
+      "doi": "10.1145/3805622.3810634",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "mermaid2025": {
+      "paper_url": "https://doi.org/10.18653/v1/2025.emnlp-main.1252",
+      "doi": "10.18653/v1/2025.emnlp-main.1252",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "zhao2026emotionreasoner": {
+      "paper_url": "https://doi.org/10.1109/taffc.2026.3700274",
+      "doi": "10.1109/taffc.2026.3700274",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "affectivecot2025": {
+      "paper_url": "https://doi.org/10.1145/3746027.3762009",
+      "doi": "10.1145/3746027.3762009",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "wu2026facialr1": {
+      "paper_url": "https://doi.org/10.1609/aaai.v40i32.39906",
+      "doi": "10.1609/aaai.v40i32.39906",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "guo2024mplmm": {
+      "paper_url": "https://doi.org/10.18653/v1/2024.acl-long.94",
+      "doi": "10.18653/v1/2024.acl-long.94",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "rha2026erv": {
+      "paper_url": "https://doi.org/10.1609/aaai.v40i3.37184",
+      "doi": "10.1609/aaai.v40i3.37184",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "midas2026": {
+      "paper_url": "https://doi.org/10.1109/tpami.2026.3713694",
+      "doi": "10.1109/tpami.2026.3713694",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "liu_fsrf": {
+      "paper_url": "https://doi.org/10.1109/icme59968.2025.11210154",
+      "doi": "10.1109/icme59968.2025.11210154",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "zhang2024analytic_ctta": {
+      "paper_url": "https://doi.org/10.1145/3746027.3755545",
+      "doi": "10.1145/3746027.3755545",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "guo2025ttamsa": {
+      "paper_url": "https://doi.org/10.1609/aaai.v39i16.33867",
+      "doi": "10.1609/aaai.v39i16.33867",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "guo2025continualprompt": {
+      "paper_url": "https://doi.org/10.18653/v1/2025.naacl-long.219",
+      "doi": "10.18653/v1/2025.naacl-long.219",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "qamoe2026": {
+      "paper_url": "https://doi.org/10.18653/v1/2026.acl-long.1461",
+      "doi": "10.18653/v1/2026.acl-long.1461",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "wu2026emocaliber": {
+      "paper_url": "https://doi.org/10.1016/j.patcog.2026.113716",
+      "doi": "10.1016/j.patcog.2026.113716",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "fan2025mlcl": {
+      "paper_url": "https://doi.org/10.1109/taffc.2024.3423671",
+      "doi": "10.1109/taffc.2024.3423671",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "semcap_mabsa": {
+      "paper_url": "https://doi.org/10.1007/978-981-96-6599-0_16",
+      "doi": "10.1007/978-981-96-6599-0_16",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "he2026mmtta": {
+      "paper_url": "https://doi.org/10.1109/cvpr54509.2026.01403",
+      "doi": "10.1109/cvpr54509.2026.01403",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "jia2026conflict": {
+      "paper_url": "https://doi.org/10.1609/aaai.v40i27.39385",
+      "doi": "10.1609/aaai.v40i27.39385",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "narendiran_gcmf": {
+      "paper_url": "https://doi.org/10.1109/access.2025.3613694",
+      "doi": "10.1109/access.2025.3613694",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "merbench": {
+      "paper_url": "https://doi.org/10.1109/tpami.2026.3653457",
+      "doi": "10.1109/tpami.2026.3653457",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "hazarika2020misa": {
+      "paper_url": "https://arxiv.org/abs/2005.03545v3",
+      "arxiv_id": "2005.03545v3",
+      "metadata_source": "arXiv API; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "wu2026openvocab": {
+      "paper_url": "https://arxiv.org/abs/2509.21950v3",
+      "arxiv_id": "2509.21950v3",
+      "metadata_source": "arXiv API; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "wu2025icldemo": {
+      "paper_url": "https://arxiv.org/abs/2505.16193v1",
+      "arxiv_id": "2505.16193v1",
+      "metadata_source": "arXiv API; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "emoomni2026": {
+      "paper_url": "https://arxiv.org/abs/2602.21900v2",
+      "arxiv_id": "2602.21900v2",
+      "metadata_source": "arXiv API; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "longemo2026": {
+      "paper_url": "https://arxiv.org/abs/2609.40079v1",
+      "arxiv_id": "2609.40079v1",
+      "metadata_source": "arXiv API; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "han_merr1": {
+      "paper_url": "https://arxiv.org/abs/2606.27652v1",
+      "arxiv_id": "2606.27652v1",
+      "metadata_source": "arXiv API; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "guo2025smoothingshift": {
+      "paper_url": "https://arxiv.org/abs/2503.02616v1",
+      "arxiv_id": "2503.02616v1",
+      "metadata_source": "arXiv API; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "peng_beyond_invariance": {
+      "paper_url": "https://arxiv.org/abs/2610.21403v2",
+      "arxiv_id": "2610.21403v2",
+      "metadata_source": "arXiv API; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "xiong2026gsb": {
+      "paper_url": "https://arxiv.org/abs/2605.31193v1",
+      "arxiv_id": "2605.31193v1",
+      "metadata_source": "arXiv API; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "case2026": {
+      "paper_url": "https://arxiv.org/abs/2610.32481v1",
+      "arxiv_id": "2610.32481v1",
+      "metadata_source": "arXiv API; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "emotionhallucer2026": {
+      "paper_url": "https://arxiv.org/abs/2505.11405v1",
+      "arxiv_id": "2505.11405v1",
+      "metadata_source": "arXiv API; exact-title match",
+      "verified_date": "2026-12-21"
+    },
+    "sun2023emtdlfr": {
+      "title": "Efficient Multimodal Transformer with Dual-Level Feature Restoration for Robust Multimodal Sentiment Analysis",
+      "authors": "Licai Sun, Zheng Lian, Bin Liu, Jianhua Tao",
+      "venue": "IEEE Transactions on Affective Computing · 2023",
+      "status": "Published",
+      "paper_url": "https://ieeexplore.ieee.org/document/10122560",
+      "arxiv_id": "2208.07589",
+      "code_url": "https://github.com/sunlicai/EMT-DLFR",
+      "key_boundary_or_caveat": "Official code repository and IEEE/arXiv records confirm the title and authors. Benchmark protocols remain tied to the individual source tables.",
+      "metadata_source": "Official GitHub README + IEEE article record + arXiv",
+      "verified_date": "2026-12-21"
+    },
+    "zhang2023almt": {
+      "title": "Learning Language-guided Adaptive Hyper-modality Representation for Multimodal Sentiment Analysis",
+      "authors": "Haoyu Zhang, Yu Wang, Guanghao Yin, Kejun Liu, Yuanyuan Liu, Tianshu Yu",
+      "venue": "EMNLP 2023",
+      "status": "Published",
+      "paper_url": "https://doi.org/10.18653/v1/2023.emnlp-main.49",
+      "doi": "10.18653/v1/2023.emnlp-main.49",
+      "key_boundary_or_caveat": "ACL Anthology and Crossref verify the title, authors, venue, and DOI; protocol labels still follow the cited benchmark table.",
+      "metadata_source": "ACL Anthology + Crossref DOI metadata",
+      "verified_date": "2026-12-21"
+    },
+    "cenet": {
+      "title": "Cross-modal Enhancement Network for Multimodal Sentiment Analysis",
+      "authors": "Di Wang, Shuai Liu, Quan Wang, Yumin Tian, Lihuo He, Xinbo Gao",
+      "year": 2022,
+      "venue": "IEEE Transactions on Multimedia",
+      "status": "Published",
+      "paper_url": "https://doi.org/10.1109/TMM.2022.3183830",
+      "doi": "10.1109/TMM.2022.3183830",
+      "code_url": "https://github.com/Say2L/CENet",
+      "key_boundary_or_caveat": "The official CENet repository cites DOI 10.1109/TMM.2022.3183830 and confirms the full title and author list.",
+      "metadata_source": "Official GitHub README + Crossref DOI metadata",
+      "verified_date": "2026-12-21"
+    },
+    "emoprefer2026": {
+      "title": "EmoPrefer: Can Large Language Models Understand Human Emotion Preferences?",
+      "authors": "Zheng Lian, Licai Sun, Lan Chen, Haoyu Chen, Zebang Cheng, Fan Zhang, Ziyu Jia, Ziyang Ma, Fei Ma, Xiaojiang Peng, Jianhua Tao",
+      "status": "Published",
+      "paper_url": "https://arxiv.org/abs/2507.04278",
+      "arxiv_id": "2507.04278",
+      "code_url": "https://github.com/zeroQiaoba/AffectGPT",
+      "key_boundary_or_caveat": "Official AffectGPT repository and the arXiv paper confirm the title, authors, and ICLR 2026 venue.",
+      "metadata_source": "Official GitHub README + arXiv",
+      "verified_date": "2026-12-21"
+    },
+    "lian2025affectgptr1": {
+      "title": "AffectGPT-RL: Revealing Roles of Reinforcement Learning in Open-Vocabulary Emotion Recognition",
+      "authors": "Zheng Lian, Fan Zhang, Lan Chen, Yazhou Zhang, Rui Liu, Jinyang Wu, Haoyu Chen, Xiaobai Li, Xiaojiang Peng, Bin He, Jianhua Tao",
+      "status": "Published",
+      "paper_url": "https://arxiv.org/abs/2605.06126",
+      "arxiv_id": "2605.06126",
+      "code_url": "https://github.com/zeroQiaoba/AffectGPT",
+      "key_boundary_or_caveat": "The official AffectGPT repository links arXiv:2605.06126 and provides the NeurIPS 2026 citation and full author list.",
+      "metadata_source": "Official GitHub README + arXiv",
+      "verified_date": "2026-12-21"
+    },
+    "mosear2025": {
+      "title": "Benchmarking and Bridging Emotion Conflicts for Multimodal Emotion Reasoning",
+      "paper_url": "https://doi.org/10.1145/3746027.3754856",
+      "doi": "10.1145/3746027.3754856",
+      "key_boundary_or_caveat": "Crossref confirms the ACM MM 2025 title and DOI. MoSEAR and CA-MER are aliases used in secondary indexes.",
+      "metadata_source": "Crossref DOI metadata; official-title match",
+      "verified_date": "2026-12-21"
+    },
+    "li2025thne": {
+      "authors": "Zuocheng Li, Lishuang Li",
+      "paper_url": "https://aclanthology.org/2025.coling-main.192/",
+      "key_boundary_or_caveat": "ACL Anthology confirms the title, authors, venue, and pages. Reported metrics remain tied to the paper table.",
+      "metadata_source": "ACL Anthology",
+      "verified_date": "2026-12-21"
+    },
+    "tracestreaming2026": {
+      "paper_url": "https://doi.org/10.18653/2026.emnlp-main.554",
+      "doi": "10.18653/2026.emnlp-main.554",
+      "key_boundary_or_caveat": "Crossref confirms the EMNLP 2026 paper and DOI; the model prefix TRACE-Streaming comes from the record title.",
+      "metadata_source": "Crossref DOI metadata; paper-title match",
+      "verified_date": "2026-12-21"
+    },
+    "mmeemotion2026": {
+      "authors": "Fan Zhang, Zebang Cheng, Chong Deng, Haoxuan Li, Zheng Lian, Qian Chen, Huadai Liu, Wen Wang, Yi-Fan Zhang, Renrui Zhang, Ziyu Guo, Zhihong Zhu, Hao Wu, Haixin Wang, Yefeng Zheng, Xiaojiang Peng, Xian Wu, Kun Wang, Xiangang Li, Jieping Ye, Pheng-Ann Heng",
+      "paper_url": "https://arxiv.org/abs/2508.09210",
+      "arxiv_id": "2508.09210",
+      "code_url": "https://github.com/QwenAudio/MME-Emotion",
+      "key_boundary_or_caveat": "The official MME-Emotion repository and arXiv API confirm the title, full author list, and links.",
+      "metadata_source": "Official GitHub README + arXiv API",
+      "verified_date": "2026-12-21"
+    },
+    "msamba2025": {
+      "paper_url": "https://doi.org/10.1609/aaai.v39i2.32120",
+      "doi": "10.1609/aaai.v39i2.32120",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21",
+      "authors": "Xilin He, Haijian Liang, Boyi Peng, Weicheng Xie, Muhammad Haris Khan, Siyang Song, Zitong Yu",
+      "key_boundary_or_caveat": "Crossref and AAAI OJS verify the title, authors, venue, and DOI. Non-LLM SSM baseline; protocol details remain tied to the source table."
+    },
+    "fmsa2026": {
+      "paper_url": "https://doi.org/10.1109/TAFFC.2026.3681216",
+      "doi": "10.1109/TAFFC.2026.3681216",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21",
+      "authors": "Xianxun Zhu, Heyang Feng, Erik Cambria, Xiaohan Yu, Jose Santamaria, Xuhui Fan, Rui Wang",
+      "key_boundary_or_caveat": "Crossref verifies the title, authors, venue, and DOI. Few-shot protocol details remain tied to the paper table."
+    },
+    "zhu2026frsr": {
+      "paper_url": "https://doi.org/10.18653/v1/2026.findings-acl.1519",
+      "doi": "10.18653/v1/2026.findings-acl.1519",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21",
+      "authors": "Aoqiang Zhu, Min Hu, Yan Xing",
+      "key_boundary_or_caveat": "Crossref and ACL Anthology DOI metadata verify the title, authors, and Findings of ACL 2026 venue. Dual-process neural architecture, not an autoregressive LLM."
+    },
+    "cosa2026": {
+      "paper_url": "https://doi.org/10.1109/TAFFC.2026.3752087",
+      "doi": "10.1109/TAFFC.2026.3752087",
+      "metadata_source": "Crossref DOI metadata; exact-title match",
+      "verified_date": "2026-12-21",
+      "authors": "Shanmin Wang, Hui Shuai, Qingshan Liu, Fei Wang",
+      "key_boundary_or_caveat": "Crossref verifies the title, authors, and DOI. Training regime and metrics still require direct paper-table review."
+    },
+    "hmer2026": {
+      "title": "Multi-Faceted Evaluation and Mitigation of Emotion Hallucinations in MLLMs",
+      "authors": "Bowen Zeng, Peipei Song, Weidong Chen, Shengeng Tang, Song Ye, Yuanhong Zhong, Beier Zhu, Xun Yang",
+      "paper_url": "https://arxiv.org/abs/2609.11154v1",
+      "arxiv_id": "2609.11154v1",
+      "key_boundary_or_caveat": "arXiv API confirms the exact title and full author list. Benchmark construction details still require direct paper-table review.",
+      "metadata_source": "Semantic Scholar bulk index candidate verified against the arXiv API",
+      "verified_date": "2026-12-21"
+    },
+    "msmsasm": {
+      "paper_url": "https://github.com/ttrikn/MSMSA-SM",
+      "code_url": "https://github.com/ttrikn/MSMSA-SM",
+      "key_boundary_or_caveat": "No indexed paper or DOI was found. The title and abstract are published in the authors official project repository, which is linked as the only verified public source; venue and publication year remain unverified.",
+      "metadata_source": "Official GitHub project repository; no separate paper URL located",
+      "verified_date": "2026-12-21"
+    }
+  }
+}

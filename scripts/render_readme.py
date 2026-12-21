@@ -71,10 +71,68 @@ def slug_category(category: str) -> str:
     return f"{category}-{CATEGORY_META[category][1]}.md"
 
 
+def linkify_text(value: str) -> str:
+    """Make raw URLs, arXiv IDs, and DOI labels directly clickable in tables."""
+    protected: dict[str, str] = {}
+
+    def stash(markup: str) -> str:
+        key = f"\x00LINK{len(protected)}\x00"
+        protected[key] = markup
+        return key
+
+    text = re.sub(
+        r"\[[^\]]+\]\([^)]+\)",
+        lambda match: stash(match.group(0)),
+        value,
+    )
+    text = re.sub(
+        r"`(https?://[^`\s]+)`",
+        lambda match: stash(f"[{match.group(1)}]({match.group(1)})"),
+        text,
+    )
+    text = re.sub(
+        r"`arXiv:([0-9]{4}\.[0-9]{4,5}(?:v\d+)?)`",
+        lambda match: stash(
+            f"[arXiv:{match.group(1)}](https://arxiv.org/abs/{match.group(1)})"
+        ),
+        text,
+    )
+    text = re.sub(
+        r"`DOI:\s*(10\.\d{4,9}/[^\s<·`]+)`",
+        lambda match: stash(
+            f"[DOI: {match.group(1)}](https://doi.org/{match.group(1)})"
+        ),
+        text,
+    )
+
+    def link_url(match: re.Match[str]) -> str:
+        url = match.group(1)
+        suffix = ""
+        while url and url[-1] in ".,;:":
+            suffix = url[-1] + suffix
+            url = url[:-1]
+        return stash(f"[{url}]({url})") + suffix
+
+    text = re.sub(r"(?<![\w/])(https?://[^\s<]+)", link_url, text)
+    text = re.sub(
+        r"(?<![\w/])arXiv:([0-9]{4}\.[0-9]{4,5}(?:v\d+)?)",
+        lambda match: f"[arXiv:{match.group(1)}](https://arxiv.org/abs/{match.group(1)})",
+        text,
+    )
+    text = re.sub(
+        r"(?<![\w/])DOI:\s*(10\.\d{4,9}/[^\s<·]+)",
+        lambda match: f"[DOI: {match.group(1)}](https://doi.org/{match.group(1)})",
+        text,
+    )
+    for key, original in protected.items():
+        text = text.replace(key, original)
+    return text
+
+
 def cell(value: Any, fallback: str = "N/A") -> str:
     if value is None or value == "":
         value = fallback
-    return str(value).replace("|", "\\|").replace("\n", " ").strip()
+    return linkify_text(str(value).replace("|", "\\|").replace("\n", " ").strip())
 
 
 def safe_link_text(value: str) -> str:
@@ -102,8 +160,9 @@ def paper_links(paper: dict[str, Any]) -> str:
     if paper.get("arxiv_id"):
         links.append(f"[arXiv](https://arxiv.org/abs/{paper['arxiv_id']})")
     elif paper.get("paper_url"):
-        links.append(f"[Paper]({paper['paper_url']})")
-    if paper.get("code_url"):
+        label = "Project / Code" if paper.get("paper_url") == paper.get("code_url") else "Paper"
+        links.append(f"[{label}]({paper['paper_url']})")
+    if paper.get("code_url") and paper.get("code_url") != paper.get("paper_url"):
         links.append(f"[Code]({paper['code_url']})")
     tier = paper.get("verification_tier", "partial")
     if tier == "partial":
@@ -112,7 +171,7 @@ def paper_links(paper: dict[str, Any]) -> str:
         links.append("[Stub]")
     if any(token in paper.get("status", "").casefold() for token in ("review", "submission")):
         links.append("[Under Review]")
-    return " · ".join(links) if links else "N/A"
+    return " · ".join(links) if links else "No direct public link verified"
 
 
 def paper_table(papers: Iterable[dict[str, Any]]) -> str:
@@ -124,13 +183,15 @@ def paper_table(papers: Iterable[dict[str, Any]]) -> str:
         contribution = cell(paper.get("one_line_contribution"))
         caveat = cell(paper.get("key_boundary_or_caveat"), "No caveat recorded.")
         takeaway = f"{contribution}<br><sub><strong>Caveat:</strong> {caveat}</sub>"
+        title = safe_link_text(cell(paper.get("title")))
+        paper_url = paper.get("paper_url") or (
+            f"https://arxiv.org/abs/{paper['arxiv_id']}" if paper.get("arxiv_id") else None
+        )
+        title_cell = f"[{title}]({paper_url})" if paper_url else title
         lines.append(
-            "| {year} | [{title}]({url})<br>{links} | {venue} | {paradigm} | {backbone} | {takeaway} |".format(
+            "| {year} | {paper_cell}<br>{links} | {venue} | {paradigm} | {backbone} | {takeaway} |".format(
                 year=cell(paper.get("year")),
-                title=safe_link_text(cell(paper.get("title"))),
-                url=paper.get("paper_url") or (
-                    f"https://arxiv.org/abs/{paper['arxiv_id']}" if paper.get("arxiv_id") else "#"
-                ),
+                paper_cell=title_cell,
                 links=paper_links(paper),
                 venue=cell(paper.get("venue")),
                 paradigm=cell(paper.get("paradigm")),

@@ -91,6 +91,7 @@ def main() -> int:
     leaderboards = load_json(ROOT / "data" / "leaderboards.json")
     datasets = load_json(ROOT / "data" / "datasets.json")
     surveys = load_json(ROOT / "data" / "surveys.json")
+    link_registry = load_json(ROOT / "data" / "verified_paper_links.json")
     for paper in papers:
         errors.extend(schema_errors(paper, ROOT / "schemas" / "paper.schema.json", f"paper {paper.get('id', '?')}"))
     errors.extend(schema_errors(leaderboards, ROOT / "schemas" / "leaderboard.schema.json", "leaderboard"))
@@ -117,6 +118,8 @@ def main() -> int:
     for paper in papers:
         if paper["category"] not in allowed_categories:
             errors.append(f"Invalid category on {paper['id']}: {paper['category']}")
+        if not paper.get("paper_url") and not paper.get("arxiv_id"):
+            errors.append(f"Paper {paper['id']} has no verified public paper or project link")
 
     for board in leaderboards["leaderboards"] + leaderboards.get("missing_modality_intramodal", []):
         claims_cmu = any(token in board["dataset"].casefold() for token in ("mosi", "mosei"))
@@ -143,10 +146,27 @@ def main() -> int:
         if not str(survey.get("identifier", "")).startswith("DOI:"):
             errors.append(f"Survey {survey.get('id', '?')} is missing a DOI identifier")
 
+    paper_ids = {paper["id"] for paper in papers}
+    for paper_id, metadata in link_registry.get("entries", {}).items():
+        if paper_id not in paper_ids:
+            errors.append(f"Verified paper-link target does not exist: {paper_id}")
+        if not metadata.get("metadata_source"):
+            errors.append(f"Verified paper-link entry lacks metadata_source: {paper_id}")
+        for field in ("paper_url", "code_url"):
+            url = metadata.get(field)
+            if url and (
+                url == "#"
+                or "openreview.net/profile" in url
+                or "openreview.net/search" in url
+                or "researchgate.net" in url
+            ):
+                errors.append(f"Non-direct {field} in verified link registry: {paper_id}")
+
     errors.extend(check_urls(papers, "papers"))
     errors.extend(check_urls(leaderboards, "leaderboards"))
     errors.extend(check_urls(datasets, "datasets"))
     errors.extend(check_urls(surveys, "surveys"))
+    errors.extend(check_urls(link_registry, "verified_paper_links"))
     errors.extend(check_bibtex(ROOT / "bibtex" / "references.bib"))
 
     for svg in sorted((ROOT / "assets").glob("*.svg")):
