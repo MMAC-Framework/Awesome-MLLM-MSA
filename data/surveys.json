@@ -3,112 +3,133 @@
     "id": "survey-01",
     "title": "Beneath the Tip of the Iceberg: Current Challenges and New Directions in Sentiment Analysis Research",
     "authors": "Soujanya Poria, Devamanyu Hazarika, Navonil Majumder, Rada Mihalcea",
-    "venue": "IEEE TAFFC（2020）",
-    "identifier": "`null`（未从原文直验）",
-    "url": null,
+    "venue": "IEEE Transactions on Affective Computing 14(1), pp. 108–132 · online 2020, issue 2023",
+    "identifier": "DOI: 10.1109/TAFFC.2020.3038167",
+    "url": "https://doi.org/10.1109/TAFFC.2020.3038167",
     "related_urls": [],
     "scope": "情感分析迈向深度学习与多模态时代前梳理核心挑战与新方向的奠基综述",
-    "verified_date": "2026-12-20"
+    "verified_date": "2026-12-21",
+    "metadata_source": "Crossref DOI metadata"
   },
   {
     "id": "survey-02",
     "title": "Large Language Models Meet Text-Centric Multimodal Sentiment Analysis: A Survey",
-    "authors": "Hao Yang, Yongjun Zhao, Yang Wu, Shilong Wang, Tian Zheng, Hongbo 等（共 9 人）",
-    "venue": "arXiv 预印本（2024-06 v1 / 2024-08 v2；SCIS 2025 未证实）",
-    "identifier": "arXiv:2406.08068` / `10.48550/arXiv.2406.08068",
-    "url": "https://arxiv.org/abs/2406.08068",
-    "related_urls": [],
+    "authors": "Hao Yang, Yanyan Zhao, Yang Wu, Shilong Wang, Tian Zheng, Hongbo Zhang, Zongyang Ma, Wanxiang Che, Shijin Wang, Si Wei, Bing Qin",
+    "venue": "Science China Information Sciences 68(10) · 2025",
+    "identifier": "DOI: 10.1007/s11432-024-4593-8 · arXiv: 2406.08068",
+    "url": "https://doi.org/10.1007/s11432-024-4593-8",
+    "related_urls": [
+      "https://arxiv.org/abs/2406.08068"
+    ],
     "scope": "系统回顾文本中心 MSA 中 LLM/LMM 的范式、数据集与局限；**警示：arXiv 官方标注其与 `arXiv:2210.14556` 存在文本重叠**",
-    "verified_date": "2026-12-20"
+    "verified_date": "2026-12-21",
+    "metadata_source": "Crossref DOI metadata + arXiv API"
   },
   {
     "id": "survey-03",
     "title": "Multimodal Large Language Models Meet Multimodal Emotion Recognition and Reasoning: A Survey",
-    "authors": "Yuntao Shou, Tao Meng, +1 作者, Keqin Li（共 4 人）",
-    "venue": "arXiv 预印本（2025-09-29，35 页）",
-    "identifier": "arXiv:2509.24322` / `10.48550/arXiv.2509.24322",
-    "url": "https://arxiv.org/abs/2509.24322",
+    "authors": "Yuntao Shou, Tao Meng, Wei Ai, Keqin Li",
+    "venue": "arXiv preprint · 2025-09-29",
+    "identifier": "DOI: 10.48550/arXiv.2509.24322 · arXiv: 2509.24322",
+    "url": "https://doi.org/10.48550/arXiv.2509.24322",
     "related_urls": [
+      "https://arxiv.org/abs/2509.24322",
       "https://github.com/yuntaoshou/Awesome-Emotion-Reasoning"
     ],
     "scope": "全面梳理 LLM/MLLM 用于多模态情感识别与推理（MER&R）的参数冻结/微调分类、多智能体造数管线与基准对比",
-    "verified_date": "2026-12-20"
+    "verified_date": "2026-12-21",
+    "metadata_source": "arXiv API + DataCite DOI metadata"
   },
   {
     "id": "survey-04",
     "title": "Multimodal Emotion Recognition with Large Language Models",
-    "authors": "`null`（来源未显示完整作者）",
-    "venue": "IJCAI 2026 Survey Track（pp. 8088–8096）",
-    "identifier": "10.24963/ijcai.2026/897",
-    "url": "https://ijcai.org/proceedings/2026/897",
-    "related_urls": [],
+    "authors": "Hongrui Zhang, Daiqing Wu, Yangyang Li, Kuien Liu, Yuhui Wang, Yu Zhou, Sicheng Zhao",
+    "venue": "IJCAI 2026 Survey Track, pp. 8088–8096",
+    "identifier": "DOI: 10.24963/ijcai.2026/897",
+    "url": "https://doi.org/10.24963/ijcai.2026/897",
+    "related_urls": [
+      "https://ijcai.org/proceedings/2026/897"
+    ],
     "scope": "建立 MER-with-LLMs 三分支分类树，系统归档情感解释/幻觉与主观情感推理（含 MulCoT-RD、Facial-R1、AffectGPT-R1、EmoCaliber 等）",
-    "verified_date": "2026-12-20"
+    "verified_date": "2026-12-21",
+    "metadata_source": "IJCAI proceedings + Crossref DOI metadata"
   },
   {
     "id": "survey-05",
     "title": "Advances in Multimodal Adaptation and Generalization: From Traditional Approaches to Foundation Models",
-    "authors": null,
-    "venue": "IEEE TPAMI（2026，据配套仓库标注）",
-    "identifier": null,
-    "url": "https://github.com/donghao51/awesome-multimodal-adaptation",
-    "related_urls": [],
+    "authors": "Hao Dong, Moru Liu, Kaiyang Zhou, Eleni Chatzi, Juho Kannala, Cyrill Stachniss, Olga Fink",
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 48(5), pp. 5672–5691 · 2026-05",
+    "identifier": "DOI: 10.1109/TPAMI.2026.3651319",
+    "url": "https://doi.org/10.1109/TPAMI.2026.3651319",
+    "related_urls": [
+      "https://github.com/donghao51/awesome-multimodal-adaptation"
+    ],
     "scope": "梳理从传统方法到基础模型的多模态适应与泛化进展，为 MSA 的 TTA/OOD 研究提供上位视角",
-    "verified_date": "2026-12-20"
+    "verified_date": "2026-12-21",
+    "metadata_source": "Crossref DOI metadata + official companion repository"
   },
   {
     "id": "survey-06",
     "title": "Toward Multimodal Emotion Recognition and Generation with Large Language Models",
-    "authors": null,
-    "venue": "预印本/文章（ResearchGate #418643721，年份 `null`）",
-    "identifier": null,
-    "url": "https://www.researchgate.net/publication/418643721_Toward_Multimodal_Emotion_Recognition_and_Generation_with_Large_Language_Models",
-    "related_urls": [],
+    "authors": "Daiqing Wu, Hongrui Zhang, Yuman Wang, Siyuan Liu, Hangshek Lau, Shuo Lu, Guiguang Ding, Björn Schuller, Sicheng Zhao",
+    "venue": "arXiv preprint · 2026-11-30",
+    "identifier": "DOI: 10.48550/arXiv.2611.40573 · arXiv: 2611.40573",
+    "url": "https://doi.org/10.48550/arXiv.2611.40573",
+    "related_urls": [
+      "https://www.researchgate.net/publication/418643721_Toward_Multimodal_Emotion_Recognition_and_Generation_with_Large_Language_Models"
+    ],
     "scope": "沿 MER-with-LLMs 术语体系联合探讨多模态情感理解与情感生成（MEG）框架",
-    "verified_date": "2026-12-20"
+    "verified_date": "2026-12-21",
+    "metadata_source": "arXiv API + DataCite DOI metadata"
   },
   {
     "id": "survey-07",
     "title": "Multimodal Sentiment Analysis: A Survey of Methods, Trends, and Challenges",
-    "authors": null,
-    "venue": "ACM Computing Surveys（年份 `null`）",
-    "identifier": null,
-    "url": null,
+    "authors": "Ringki Das, Thoudam Doren Singh",
+    "venue": "ACM Computing Surveys 55(13s), pp. 1–38 · 2023",
+    "identifier": "DOI: 10.1145/3586075",
+    "url": "https://doi.org/10.1145/3586075",
     "related_urls": [],
     "scope": "梳理 MSA 从单模态到多模态融合的方法演进、趋势与挑战",
-    "verified_date": "2026-12-20"
+    "verified_date": "2026-12-21",
+    "metadata_source": "Crossref DOI metadata"
   },
   {
     "id": "survey-08",
     "title": "A Survey on Multimodal Aspect-Based Sentiment Analysis",
-    "authors": null,
-    "venue": null,
-    "identifier": null,
-    "url": null,
+    "authors": "Hua Zhao, Manyu Yang, Xueyang Bai, Han Liu",
+    "venue": "IEEE Access 12, pp. 12039–12052 · 2024",
+    "identifier": "DOI: 10.1109/ACCESS.2024.3354844",
+    "url": "https://doi.org/10.1109/ACCESS.2024.3354844",
     "related_urls": [],
     "scope": "专门综述图文多模态方面级情感分析（MABSA）任务的锚点综述线索",
-    "verified_date": "2026-12-20"
+    "verified_date": "2026-12-21",
+    "metadata_source": "Crossref DOI metadata"
   },
   {
     "id": "survey-09",
     "title": "State-of-the-art Multimodal Emotion Recognition: A comprehensive survey and taxonomy",
-    "authors": null,
-    "venue": "`null`（ResearchGate #401124263）",
-    "identifier": null,
-    "url": "https://www.researchgate.net/publication/401124263_State-of-the-art_Multimodal_Emotion_Recognition_A_comprehensive_survey_and_taxonomy",
-    "related_urls": [],
+    "authors": "Adnan Yazıcı, Tayfun Küçükyılmaz, Tansel Dökeroğlu, Aidana Sharipbay, Min-Ho Lee, Benjamin Tyler",
+    "venue": "Intelligent Systems with Applications 30, article 200642 · 2026-05",
+    "identifier": "DOI: 10.1016/j.iswa.2026.200642",
+    "url": "https://doi.org/10.1016/j.iswa.2026.200642",
+    "related_urls": [
+      "https://www.researchgate.net/publication/401124263_State-of-the-art_Multimodal_Emotion_Recognition_A_comprehensive_survey_and_taxonomy"
+    ],
     "scope": "汇总 MER 分类法与多模态情感特征融合路线",
-    "verified_date": "2026-12-20"
+    "verified_date": "2026-12-21",
+    "metadata_source": "Crossref DOI metadata + ResearchGate record"
   },
   {
     "id": "survey-10",
     "title": "A review of multimodal emotion recognition from datasets, preprocessing, features and fusion methods",
-    "authors": null,
-    "venue": "`null`（2023，据文档 URL）",
-    "identifier": null,
-    "url": null,
+    "authors": "Bei Pan, Kaoru Hirota, Zhiyang Jia, Yaping Dai",
+    "venue": "Neurocomputing 561, article 126866 · 2023-12",
+    "identifier": "DOI: 10.1016/j.neucom.2023.126866",
+    "url": "https://doi.org/10.1016/j.neucom.2023.126866",
     "related_urls": [],
     "scope": "从数据集、预处理、特征提取到融合方法回顾 MER 基础管线",
-    "verified_date": "2026-12-20"
+    "verified_date": "2026-12-21",
+    "metadata_source": "Crossref DOI metadata"
   }
 ]

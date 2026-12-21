@@ -9,7 +9,7 @@ import re
 import sys
 from pathlib import Path
 from typing import Any, Iterable
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "MMAC-Framework/Awesome-MLLM-MSA"
@@ -79,6 +79,22 @@ def cell(value: Any, fallback: str = "N/A") -> str:
 
 def safe_link_text(value: str) -> str:
     return value.replace("[", "\\[").replace("]", "\\]")
+
+
+def related_link_label(url: str) -> str:
+    """Return a compact, provenance-oriented label for a secondary link."""
+    host = urlparse(url).netloc.casefold()
+    if "arxiv.org" in host:
+        return "arXiv"
+    if "github.com" in host:
+        return "Code"
+    if "researchgate.net" in host:
+        return "ResearchGate"
+    if "ijcai.org" in host:
+        return "Proceedings"
+    if "doi.org" in host:
+        return "DOI"
+    return "Resource"
 
 
 def paper_links(paper: dict[str, Any]) -> str:
@@ -313,7 +329,7 @@ def surveys_table(surveys: list[dict[str, Any]]) -> str:
         link = f"[{title}]({url})" if url.startswith("http") else title
         related = survey.get("related_urls") or []
         if related:
-            link += " · " + " · ".join(f"[Resource {index}]({item})" for index, item in enumerate(related, start=1))
+            link += " · " + " · ".join(f"[{related_link_label(item)}]({item})" for item in related)
         lines.append(
             f"| {cell(survey.get('venue'))} | {link} | {cell(survey.get('authors'))} | "
             f"{cell(survey.get('identifier'))} | {cell(survey.get('scope'))} |"

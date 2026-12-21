@@ -284,6 +284,37 @@ class PipelineTests(unittest.TestCase):
         survey_links = [item for item in load("data/surveys.json") if item.get("url")]
         self.assertTrue(all(item["url"].startswith("https://") for item in survey_links))
 
+    def test_surveys_use_complete_verified_metadata(self):
+        surveys = load("data/surveys.json")
+        self.assertEqual(len(surveys), 10)
+        for survey in surveys:
+            with self.subTest(survey=survey["id"]):
+                for field in ("title", "authors", "venue", "identifier", "url"):
+                    self.assertTrue(survey.get(field), f"{field} is missing")
+                self.assertTrue(survey["url"].startswith("https://"))
+        expected_dois = {
+            "survey-01": "10.1109/TAFFC.2020.3038167",
+            "survey-02": "10.1007/s11432-024-4593-8",
+            "survey-03": "10.48550/arXiv.2509.24322",
+            "survey-04": "10.24963/ijcai.2026/897",
+            "survey-05": "10.1109/TPAMI.2026.3651319",
+            "survey-06": "10.48550/arXiv.2611.40573",
+            "survey-07": "10.1145/3586075",
+            "survey-08": "10.1109/ACCESS.2024.3354844",
+            "survey-09": "10.1016/j.iswa.2026.200642",
+            "survey-10": "10.1016/j.neucom.2023.126866",
+        }
+        for survey in surveys:
+            self.assertIn(expected_dois[survey["id"]], survey["identifier"])
+        readme = render_readme.generated_files()[ROOT / "README.md"]
+        section = readme.split("## Surveys & Anchor Papers", 1)[1].split("## Curated Paper Lists", 1)[0]
+        self.assertNotIn("null", section.casefold())
+        self.assertNotIn("N/A", section)
+        self.assertNotIn("[Resource 1]", section)
+        self.assertIn("[arXiv]", section)
+        self.assertIn("[Code]", section)
+        self.assertIn("[ResearchGate]", section)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

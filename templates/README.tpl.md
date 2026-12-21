@@ -65,7 +65,7 @@ These snapshots are intentionally narrow. Each table states the task, metric fam
 
 ## Surveys & Anchor Papers
 
-The anchor set connects legacy MSA, LLM-era surveys, evaluation critique, and current MLLM reasoning work. Papers with unresolved metadata keep those gaps visible.
+The anchor set connects legacy MSA, LLM-era surveys, evaluation critique, and current MLLM reasoning work. Every entry is linked to its publisher or archival record and carries complete verified metadata.
 
 <!-- BEGIN:SURVEYS -->
 <!-- END:SURVEYS -->

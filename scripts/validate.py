@@ -37,7 +37,7 @@ def check_urls(value: Any, path: str = "$") -> list[str]:
     if isinstance(value, dict):
         for key, child in value.items():
             child_path = f"{path}.{key}"
-            if key.endswith("_url") and child is not None:
+            if (key.endswith("_url") or key == "url") and child is not None:
                 parsed = urlparse(child) if isinstance(child, str) else None
                 if not parsed or parsed.scheme not in {"http", "https"} or not parsed.netloc:
                     errors.append(f"invalid URL at {child_path}: {child!r}")
@@ -90,6 +90,7 @@ def main() -> int:
     papers = load_json(ROOT / "data" / "papers.json")
     leaderboards = load_json(ROOT / "data" / "leaderboards.json")
     datasets = load_json(ROOT / "data" / "datasets.json")
+    surveys = load_json(ROOT / "data" / "surveys.json")
     for paper in papers:
         errors.extend(schema_errors(paper, ROOT / "schemas" / "paper.schema.json", f"paper {paper.get('id', '?')}"))
     errors.extend(schema_errors(leaderboards, ROOT / "schemas" / "leaderboard.schema.json", "leaderboard"))
@@ -135,9 +136,17 @@ def main() -> int:
     if not dimabsa or dimabsa.get("is_multimodal") is not False:
         errors.append("semeval2026_dimabsa must be explicitly marked is_multimodal=false")
 
+    for survey in surveys:
+        for field in ("title", "authors", "venue", "identifier", "url"):
+            if not survey.get(field):
+                errors.append(f"Survey {survey.get('id', '?')} is missing {field}")
+        if not str(survey.get("identifier", "")).startswith("DOI:"):
+            errors.append(f"Survey {survey.get('id', '?')} is missing a DOI identifier")
+
     errors.extend(check_urls(papers, "papers"))
     errors.extend(check_urls(leaderboards, "leaderboards"))
     errors.extend(check_urls(datasets, "datasets"))
+    errors.extend(check_urls(surveys, "surveys"))
     errors.extend(check_bibtex(ROOT / "bibtex" / "references.bib"))
 
     for svg in sorted((ROOT / "assets").glob("*.svg")):

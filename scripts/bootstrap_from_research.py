@@ -15,6 +15,8 @@ import unicodedata
 from pathlib import Path
 from typing import Any, Iterable
 
+import render_readme
+
 ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT / "research.md"
 VERIFIED_DATE = "2026-12-20"
@@ -695,6 +697,114 @@ def normalize_surveys(rows: list[dict[str, str]]) -> list[dict[str, Any]]:
                 "verified_date": VERIFIED_DATE,
             }
         )
+
+    # Survey metadata was rechecked against publisher/Crossref records and the
+    # arXiv/DataCite APIs on 2026-12-21. Keep these authoritative overrides in
+    # the generator so a forced rebuild cannot reintroduce the raw `null` cells.
+    verified_overrides: dict[str, dict[str, Any]] = {
+        "survey-01": {
+            "title": "Beneath the Tip of the Iceberg: Current Challenges and New Directions in Sentiment Analysis Research",
+            "authors": "Soujanya Poria, Devamanyu Hazarika, Navonil Majumder, Rada Mihalcea",
+            "venue": "IEEE Transactions on Affective Computing 14(1), pp. 108–132 · online 2020, issue 2023",
+            "identifier": "DOI: 10.1109/TAFFC.2020.3038167",
+            "url": "https://doi.org/10.1109/TAFFC.2020.3038167",
+            "related_urls": [],
+            "metadata_source": "Crossref DOI metadata",
+        },
+        "survey-02": {
+            "title": "Large Language Models Meet Text-Centric Multimodal Sentiment Analysis: A Survey",
+            "authors": "Hao Yang, Yanyan Zhao, Yang Wu, Shilong Wang, Tian Zheng, Hongbo Zhang, Zongyang Ma, Wanxiang Che, Shijin Wang, Si Wei, Bing Qin",
+            "venue": "Science China Information Sciences 68(10) · 2025",
+            "identifier": "DOI: 10.1007/s11432-024-4593-8 · arXiv: 2406.08068",
+            "url": "https://doi.org/10.1007/s11432-024-4593-8",
+            "related_urls": ["https://arxiv.org/abs/2406.08068"],
+            "metadata_source": "Crossref DOI metadata + arXiv API",
+        },
+        "survey-03": {
+            "title": "Multimodal Large Language Models Meet Multimodal Emotion Recognition and Reasoning: A Survey",
+            "authors": "Yuntao Shou, Tao Meng, Wei Ai, Keqin Li",
+            "venue": "arXiv preprint · 2025-09-29",
+            "identifier": "DOI: 10.48550/arXiv.2509.24322 · arXiv: 2509.24322",
+            "url": "https://doi.org/10.48550/arXiv.2509.24322",
+            "related_urls": [
+                "https://arxiv.org/abs/2509.24322",
+                "https://github.com/yuntaoshou/Awesome-Emotion-Reasoning",
+            ],
+            "metadata_source": "arXiv API + DataCite DOI metadata",
+        },
+        "survey-04": {
+            "title": "Multimodal Emotion Recognition with Large Language Models",
+            "authors": "Hongrui Zhang, Daiqing Wu, Yangyang Li, Kuien Liu, Yuhui Wang, Yu Zhou, Sicheng Zhao",
+            "venue": "IJCAI 2026 Survey Track, pp. 8088–8096",
+            "identifier": "DOI: 10.24963/ijcai.2026/897",
+            "url": "https://doi.org/10.24963/ijcai.2026/897",
+            "related_urls": ["https://ijcai.org/proceedings/2026/897"],
+            "metadata_source": "IJCAI proceedings + Crossref DOI metadata",
+        },
+        "survey-05": {
+            "title": "Advances in Multimodal Adaptation and Generalization: From Traditional Approaches to Foundation Models",
+            "authors": "Hao Dong, Moru Liu, Kaiyang Zhou, Eleni Chatzi, Juho Kannala, Cyrill Stachniss, Olga Fink",
+            "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 48(5), pp. 5672–5691 · 2026-05",
+            "identifier": "DOI: 10.1109/TPAMI.2026.3651319",
+            "url": "https://doi.org/10.1109/TPAMI.2026.3651319",
+            "related_urls": ["https://github.com/donghao51/awesome-multimodal-adaptation"],
+            "metadata_source": "Crossref DOI metadata + official companion repository",
+        },
+        "survey-06": {
+            "title": "Toward Multimodal Emotion Recognition and Generation with Large Language Models",
+            "authors": "Daiqing Wu, Hongrui Zhang, Yuman Wang, Siyuan Liu, Hangshek Lau, Shuo Lu, Guiguang Ding, Björn Schuller, Sicheng Zhao",
+            "venue": "arXiv preprint · 2026-11-30",
+            "identifier": "DOI: 10.48550/arXiv.2611.40573 · arXiv: 2611.40573",
+            "url": "https://doi.org/10.48550/arXiv.2611.40573",
+            "related_urls": [
+                "https://www.researchgate.net/publication/418643721_Toward_Multimodal_Emotion_Recognition_and_Generation_with_Large_Language_Models"
+            ],
+            "metadata_source": "arXiv API + DataCite DOI metadata",
+        },
+        "survey-07": {
+            "title": "Multimodal Sentiment Analysis: A Survey of Methods, Trends, and Challenges",
+            "authors": "Ringki Das, Thoudam Doren Singh",
+            "venue": "ACM Computing Surveys 55(13s), pp. 1–38 · 2023",
+            "identifier": "DOI: 10.1145/3586075",
+            "url": "https://doi.org/10.1145/3586075",
+            "related_urls": [],
+            "metadata_source": "Crossref DOI metadata",
+        },
+        "survey-08": {
+            "title": "A Survey on Multimodal Aspect-Based Sentiment Analysis",
+            "authors": "Hua Zhao, Manyu Yang, Xueyang Bai, Han Liu",
+            "venue": "IEEE Access 12, pp. 12039–12052 · 2024",
+            "identifier": "DOI: 10.1109/ACCESS.2024.3354844",
+            "url": "https://doi.org/10.1109/ACCESS.2024.3354844",
+            "related_urls": [],
+            "metadata_source": "Crossref DOI metadata",
+        },
+        "survey-09": {
+            "title": "State-of-the-art Multimodal Emotion Recognition: A comprehensive survey and taxonomy",
+            "authors": "Adnan Yazıcı, Tayfun Küçükyılmaz, Tansel Dökeroğlu, Aidana Sharipbay, Min-Ho Lee, Benjamin Tyler",
+            "venue": "Intelligent Systems with Applications 30, article 200642 · 2026-05",
+            "identifier": "DOI: 10.1016/j.iswa.2026.200642",
+            "url": "https://doi.org/10.1016/j.iswa.2026.200642",
+            "related_urls": [
+                "https://www.researchgate.net/publication/401124263_State-of-the-art_Multimodal_Emotion_Recognition_A_comprehensive_survey_and_taxonomy"
+            ],
+            "metadata_source": "Crossref DOI metadata + ResearchGate record",
+        },
+        "survey-10": {
+            "title": "A review of multimodal emotion recognition from datasets, preprocessing, features and fusion methods",
+            "authors": "Bei Pan, Kaoru Hirota, Zhiyang Jia, Yaping Dai",
+            "venue": "Neurocomputing 561, article 126866 · 2023-12",
+            "identifier": "DOI: 10.1016/j.neucom.2023.126866",
+            "url": "https://doi.org/10.1016/j.neucom.2023.126866",
+            "related_urls": [],
+            "metadata_source": "Crossref DOI metadata",
+        },
+    }
+    for survey in surveys:
+        override = verified_overrides.get(survey["id"])
+        if override:
+            survey.update(override)
+            survey["verified_date"] = "2026-12-21"
     return surveys
 
 
@@ -888,10 +998,10 @@ def main() -> int:
     ecosystem_doc = (
         "# Ecosystem and Survey Audit\n\n"
         f"> Generated from the verified research packet ({VERIFIED_DATE}). "
-        "This page preserves the source audit and does not assert unlisted metadata.\n\n"
+        "This page preserves the source audit and uses verified publisher metadata for the survey table.\n\n"
         + module1.replace("### 1.1 现有论文清单与工具框架审计表", "## Repository Audit", 1)
-        + "\n\n"
-        + module2.replace("## Module 2：综述与奠基性锚点论文（2020–2026）", "## Surveys and Anchor Papers", 1)
+        + "\n\n## Surveys and Anchor Papers\n\n"
+        + render_readme.surveys_table(final_surveys)
         + "\n\n## Naming Disambiguation\n\n"
         "- This project is not affiliated with `CMU-MMAC` (the activity dataset).\n"
         "- This project is not affiliated with `jknowles/merTools` (an R mixed-effects package).\n"
