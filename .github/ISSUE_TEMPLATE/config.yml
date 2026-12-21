@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Evaluation protocols and audit guide
+    url: https://github.com/MMAC-Framework/Awesome-MLLM-MSA/blob/main/docs/evaluation-protocols.md
+    about: Read the Has-0 / Non-0, alignment, feature-stack, and MABSA/MASC rules before submitting.
+  - name: Aplus 云组会 / MMAC community
+    url: https://github.com/Aplus-Nexus
+    about: Ask about reading sessions, contribution credit, or maintainer review.

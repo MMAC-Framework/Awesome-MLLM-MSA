@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MMAC-Framework/Awesome-MLLM-MSA/main/schemas/leaderboard.schema.json",
+  "title": "Protocol-separated leaderboard collection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "last_updated", "leaderboards", "missing_modality_intramodal", "pending_pass2", "leaderboard_notes"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "last_updated": {"type": "string", "format": "date"},
+    "leaderboards": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/leaderboard"}},
+    "missing_modality_intramodal": {"type": "array", "items": {"$ref": "#/$defs/leaderboard"}},
+    "pending_pass2": {"type": "array", "items": {"$ref": "#/$defs/pending"}},
+    "leaderboard_notes": {"type": "object"}
+  },
+  "$defs": {
+    "protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alignment", "acc2_protocol", "f1_protocol", "seed_count", "table_reference"],
+      "properties": {
+        "alignment": {"type": "string", "minLength": 1},
+        "acc2_protocol": {"type": "string", "enum": ["Has-0", "Non-0", "Both", "Not Stated", "N/A"]},
+        "f1_protocol": {"type": "string", "enum": ["Has-0", "Non-0", "Both", "Weighted-F1", "Macro-F1", "Not Stated", "N/A"]},
+        "seed_count": {"type": ["integer", "null"], "minimum": 1},
+        "table_reference": {"type": ["string", "null"]}
+      }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "year", "metrics", "seeds", "source"],
+      "properties": {
+        "model": {"type": "string", "minLength": 1},
+        "year": {"type": ["integer", "null"], "minimum": 1990, "maximum": 2100},
+        "metrics": {"type": "object", "minProperties": 1, "additionalProperties": {"type": ["number", "string", "null"]}},
+        "seeds": {"type": ["integer", "null"], "minimum": 1},
+        "source": {"type": "string", "minLength": 1},
+        "table_reference": {"type": ["string", "null"]},
+        "notes": {"type": ["string", "null"]}
+      }
+    },
+    "leaderboard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "dataset", "task", "metric", "protocol", "rows"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+        "dataset": {"type": "string", "minLength": 1},
+        "task": {"type": "string", "minLength": 1},
+        "metric": {"type": "string", "minLength": 1},
+        "protocol": {"$ref": "#/$defs/protocol"},
+        "rows": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/row"}}
+      }
+    },
+    "pending": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dataset", "split", "alignment", "acc2_protocol", "f1_protocol", "seed_count", "status", "reason"],
+      "properties": {
+        "dataset": {"type": "string"},
+        "split": {"type": "string"},
+        "alignment": {"type": "string"},
+        "acc2_protocol": {"type": "string", "enum": ["Has-0", "Non-0", "Both", "Not Stated", "N/A"]},
+        "f1_protocol": {"type": "string", "enum": ["Has-0", "Non-0", "Both", "Weighted-F1", "Macro-F1", "Not Stated", "N/A"]},
+        "seed_count": {"type": ["integer", "null"], "minimum": 1},
+        "status": {"type": "string", "enum": ["pending_pass2"]},
+        "reason": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+name: Monthly link health check
+
+on:
+  schedule:
+    - cron: "0 4 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  link-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check curated links while excluding bot-blocking publishers
+        id: linkcheck
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --exclude ieeexplore.ieee.org
+            --exclude dl.acm.org
+            --exclude sciencedirect.com
+            --exclude link.springer.com
+            --exclude researchgate.net
+            --exclude twitter.com
+            --exclude x.com
+            README.md CONTRIBUTING.md docs bibtex data
+          fail: false
+          output: lychee/out.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Open one confirmed broken-link report
+        if: steps.linkcheck.outputs.exit_code != 0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="Link health report $(date -u +%Y-%m-%d)"
+          if ! gh issue list --label broken-link --state open --search "$title" --json title --jq '.[].title' | grep -Fqx "$title"; then
+            gh issue create --title "$title" --body-file lychee/out.md --label broken-link
+          fi

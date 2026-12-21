@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MMAC-Framework/Awesome-MLLM-MSA/main/schemas/dataset.schema.json",
+  "title": "Dataset record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "year", "conference", "language", "modalities", "scale", "label_schema", "download_url", "is_multimodal", "caveats", "verification_status"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+    "name": {"type": "string", "minLength": 1},
+    "year": {"type": ["integer", "null"], "minimum": 1990, "maximum": 2100},
+    "conference": {"type": ["string", "null"]},
+    "language": {"type": ["string", "null"]},
+    "modalities": {"type": "array", "items": {"type": "string"}},
+    "scale": {"type": ["string", "null"]},
+    "label_schema": {"type": "string", "minLength": 1},
+    "download_url": {"anyOf": [{"type": "string", "pattern": "^https?://"}, {"type": "null"}]},
+    "is_multimodal": {"type": "boolean"},
+    "caveats": {"type": "string", "minLength": 1},
+    "verification_status": {"type": "string", "enum": ["structured", "table-only", "needs-pass2"]}
+  }
+}

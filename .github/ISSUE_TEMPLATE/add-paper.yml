@@ -1,0 +1,162 @@
+name: Add or correct a paper
+description: Submit a primary-source-verified LLM/MLLM multimodal sentiment paper.
+title: "[Paper] "
+labels: ["paper-submission", "needs-audit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not guess metadata. Missing fields should be left blank or marked `N/A`.
+        A maintainer reviews the primary source before adding `approved-for-pr`.
+  - type: input
+    id: paper-title
+    attributes:
+      label: Paper Title
+      description: Use the title exactly as printed in the primary source.
+    validations:
+      required: true
+  - type: input
+    id: authors
+    attributes:
+      label: Authors
+      description: Copy the author list from the primary source; use et al. only when the source does.
+      placeholder: Zadeh, AmirAli Bagher; Liang, Paul Pu; Poria, Soujanya; et al.
+    validations:
+      required: false
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - C1 — Classic Pre-LLM Bridge Baselines
+        - C2 — Prompting, ICL, Zero-Shot & Few-Shot
+        - C3 — Frozen-LLM Adapters, Plugins & PEFT/LoRA
+        - C4 — End-to-End Fine-Tuned MLLMs & Omni-Modal
+        - C5 — Reasoning, CoT, Distillation, Explanation & RL
+        - C6 — Robustness, Missing Modality, Noise & Shortcut
+        - C7 — Efficiency, TTA, Calibration & Continual
+        - C8 — MABSA, Sarcasm & Image-Text LLM-MSA
+        - C9 — Evaluation Critique, Bias, Cross-Cultural & Benchmarks
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: Year
+      placeholder: 2021
+    validations:
+      required: false
+  - type: input
+    id: venue
+    attributes:
+      label: Venue
+      placeholder: ACL 2026 / arXiv preprint
+    validations:
+      required: false
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      options: [Published, Accepted, Camera Ready, Preprint, Under Review, N/A]
+    validations:
+      required: true
+  - type: input
+    id: paper-url
+    attributes:
+      label: Paper URL
+      description: Primary publisher, ACL Anthology, CVF, OpenReview, AAAI, or arXiv page.
+      placeholder: https://...
+    validations:
+      required: false
+  - type: input
+    id: arxiv-id
+    attributes:
+      label: arXiv ID
+      placeholder: 2406.11161
+    validations:
+      required: false
+  - type: input
+    id: code-url
+    attributes:
+      label: GitHub Code URL
+      placeholder: https://github.com/...
+    validations:
+      required: false
+  - type: dropdown
+    id: paradigm
+    attributes:
+      label: Paradigm
+      options:
+        - Classic-Bridge
+        - Prompting/ICL
+        - Frozen-LLM+Adapter
+        - End-to-End MLLM
+        - Reasoning/CoT/RL
+        - Robustness/Missing-Modality
+        - Efficiency/TTA/Calibration
+        - Image-Text MABSA
+        - Analysis/Benchmark
+    validations:
+      required: true
+  - type: input
+    id: backbone-llm
+    attributes:
+      label: Backbone LLM / MLLM
+      description: Name the exact checkpoint only when stated in the paper.
+      placeholder: Qwen2.5-1.5B
+    validations:
+      required: false
+  - type: input
+    id: non-text-encoders
+    attributes:
+      label: Non-text Encoders
+      description: Audio/visual encoders and feature versions, including COVAREP, Facet, OpenFace, Whisper, CLIP, or raw.
+      placeholder: Whisper-large-v3 + CLIP ViT-L/14
+    validations:
+      required: false
+  - type: textarea
+    id: datasets
+    attributes:
+      label: Datasets
+      description: Comma-separated exact benchmark names.
+      placeholder: CMU-MOSI, CMU-MOSEI, CH-SIMS
+    validations:
+      required: true
+  - type: dropdown
+    id: alignment
+    attributes:
+      label: Alignment
+      options: [Aligned, Unaligned, Both, Image-Text, Not Stated, N/A]
+    validations:
+      required: true
+  - type: textarea
+    id: contribution
+    attributes:
+      label: One-line Contribution
+      description: State only what the primary source supports.
+    validations:
+      required: true
+  - type: textarea
+    id: caveat
+    attributes:
+      label: Known Limitation or Caveat
+      description: Include review status, indexing conflicts, overlap notices, or protocol ambiguity.
+    validations:
+      required: true
+  - type: input
+    id: aplus-session
+    attributes:
+      label: Aplus 云组会 Reading Session
+      description: Optional session date or issue number; does not imply academic authorship.
+      placeholder: 2026-12-27 / Session 12
+    validations:
+      required: false
+  - type: checkboxes
+    id: verification
+    attributes:
+      label: Verification
+      options:
+        - label: I checked the primary source and did not infer missing metadata, metrics, or protocols.
+          required: true
+        - label: I understand that repository contribution credit does not imply co-authorship of a paper.
+          required: true

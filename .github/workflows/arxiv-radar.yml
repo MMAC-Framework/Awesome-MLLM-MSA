@@ -1,0 +1,42 @@
+name: Weekly arXiv MLLM-MSA radar
+
+on:
+  schedule:
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Query and print candidates without changing GitHub state
+        required: true
+        default: true
+        type: boolean
+      create_draft_pr:
+        description: Create the staging ledger Draft PR when candidates are found
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Query arXiv and publish review candidates
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          RADAR_DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          RADAR_CREATE_DRAFT_PR: ${{ github.event.inputs.create_draft_pr || 'false' }}
+        run: python scripts/arxiv_radar.py

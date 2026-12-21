@@ -1,0 +1,18 @@
+[← Back to the main directory](../README.md)
+
+# C9 · Evaluation Critique, Bias, Cross-Cultural & Benchmarks
+
+Hallucination probes, benchmark suites, knowledge conflict, low-resource bias, and evaluation-governance work.
+
+**Verified records:** 8. Missing source details remain `null` or `N/A`; secondary-category cross-links are visible in [`data/papers.json`](../../data/papers.json).
+
+| Year | Paper & Links | Venue | Paradigm | Backbone | Key Takeaway / Caveat |
+| --- | --- | --- | --- | --- | --- |
+| 2025 | [Multi-Level Contrastive Learning: Hierarchical Alleviation of Heterogeneity in Multimodal Sentiment Analysis](https://openreview.net/profile?id=~Jun_Xue1)<br>[Paper](https://openreview.net/profile?id=~Jun_Xue1) | IEEE TAFFC 2025 | Classic-Bridge | N/A | Hierarchically alleviates heterogeneity in multimodal sentiment analysis via multi-level contrastive learning.<br><sub><strong>Caveat:</strong> IEEE Xplore URL and benchmark table not fetched.</sub> |
+| 2026 | [Benchmarking Multimodal Knowledge Conflict for Large Multimodal Models](https://openreview.net/search?term=~Heng-yang_Lu1&content=authors&group=all&source=forum&sort=cdate:desc)<br>[Paper](https://openreview.net/search?term=~Heng-yang_Lu1&content=authors&group=all&source=forum&sort=cdate:desc) | AAAI 2026 | Analysis/Benchmark | N/A | Evaluates multimodal knowledge conflict for large multimodal models (adjacent diagnostic lens for conflicting MSA).<br><sub><strong>Caveat:</strong> General LMM conflict benchmark rather than sentiment-specific corpus; exact modality pair not printed.</sub> |
+| 2026 | [EmoPrefer / EmoPrefer-Bench](#)<br>[Code](https://github.com/zeroQiaoba/AffectGPT) | ICLR 2026 | Analysis/Benchmark | N/A | Benchmarks MLLMs and prompting techniques on human emotion preference prediction.<br><sub><strong>Caveat:</strong> Bundled in zeroQiaoba/AffectGPT; full title not printed in excerpt.</sub> |
+| 2026 | [EmotionHallucer: Evaluating Emotion Hallucinations in Multimodal Large Language Models](#)<br>[Stub] | ICLR 2026 | Analysis/Benchmark | N/A | Evaluates emotion hallucinations in multimodal large language models.<br><sub><strong>Caveat:</strong> Cited via IJCAI 2026 survey; authors and OpenReview URL require Pass 2 fetch.</sub> |
+| 2026 | [HMER: Multi-Faceted Evaluation and Mitigation of Emotion Hallucinations in MLLMs](#)<br>[Stub] | arXiv | Analysis/Benchmark | N/A | Evaluates and mitigates emotion hallucinations in MLLMs across multiple facets.<br><sub><strong>Caveat:</strong> arXiv ID, authors, and URL not printed.</sub> |
+| 2026 | [MME-Emotion: A Holistic Evaluation Benchmark for Emotional Intelligence in Multimodal Large Language Models](#)<br>[Stub] | ICLR 2026 | Analysis/Benchmark | N/A | Holistic benchmark evaluating emotional intelligence across MLLMs.<br><sub><strong>Caveat:</strong> Listed in Awesome-Affective-Intelligence-in-MLLMs; authors/OpenReview URL pending.</sub> |
+| N/A | [MERBench: A Unified Evaluation Benchmark for Multimodal Emotion Recognition](#)<br>[Code](https://github.com/zeroqiaoba/mertools) · [Stub] | N/A | Analysis/Benchmark | N/A | Provides a unified evaluation benchmark for multimodal emotion recognition bundled in zeroQiaoba/MERTools.<br><sub><strong>Caveat:</strong> Categorical MER benchmark rather than CMU-MOSI/MOSEI continuous MSA; exact year/venue omitted in excerpt.</sub> |
+| N/A | [Multimodal Social Media Sentiment Analysis Methods under Small Samples](#)<br>[Code](https://github.com/ttrikn/MSMSA-SM) · [Stub] | N/A | Analysis/Benchmark | N/A | Releases small-sample social media MSA datasets and training code.<br><sub><strong>Caveat:</strong> Authors, year, venue, exact modality combination, and dataset scale not visible in GitHub README excerpt.</sub> |

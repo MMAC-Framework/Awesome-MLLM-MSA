@@ -1,0 +1,1985 @@
+{
+  "schema_version": "1.1",
+  "last_updated": "2026-12-20",
+  "leaderboards": [
+    {
+      "id": "twitter_mabsa_jmasa_f1",
+      "dataset": "Twitter-2015 / Twitter-2017",
+      "task": "End-to-End MABSA",
+      "metric": "Precision / Recall / F1",
+      "protocol": {
+        "alignment": "Image-Text",
+        "acc2_protocol": "N/A",
+        "f1_protocol": "Macro-F1",
+        "seed_count": null,
+        "table_reference": "ACER comparison table (13 rows)"
+      },
+      "rows": [
+        {
+          "model": "UMT",
+          "year": 2021,
+          "metrics": {
+            "t15_p": 58.4,
+            "t15_r": 61.3,
+            "t15_f1": 59.8,
+            "t17_p": 62.3,
+            "t17_r": 62.4,
+            "t17_f1": 62.4
+          },
+          "seeds": null,
+          "source": "arXiv:2612.00684v1",
+          "table_reference": "ACER comparison table (13 rows)",
+          "notes": null
+        },
+        {
+          "model": "JML",
+          "year": 2022,
+          "metrics": {
+            "t15_p": 65.0,
+            "t15_r": 63.2,
+            "t15_f1": 64.1,
+            "t17_p": 66.5,
+            "t17_r": 65.5,
+            "t17_f1": 66.0
+          },
+          "seeds": null,
+          "source": "arXiv:2612.00684v1",
+          "table_reference": "ACER comparison table (13 rows)",
+          "notes": null
+        },
+        {
+          "model": "VLP",
+          "year": 2022,
+          "metrics": {
+            "t15_p": 65.1,
+            "t15_r": 68.3,
+            "t15_f1": 66.6,
+            "t17_p": 66.9,
+            "t17_r": 69.2,
+            "t17_f1": 68.0
+          },
+          "seeds": null,
+          "source": "arXiv:2612.00684v1",
+          "table_reference": "ACER comparison table (13 rows)",
+          "notes": null
+        },
+        {
+          "model": "CMMT",
+          "year": 2022,
+          "metrics": {
+            "t15_p": 64.6,
+            "t15_r": 68.7,
+            "t15_f1": 66.5,
+            "t17_p": 67.6,
+            "t17_r": 69.4,
+            "t17_f1": 68.5
+          },
+          "seeds": null,
+          "source": "arXiv:2612.00684v1",
+          "table_reference": "ACER comparison table (13 rows)",
+          "notes": null
+        },
+        {
+          "model": "AoM",
+          "year": 2023,
+          "metrics": {
+            "t15_p": 67.9,
+            "t15_r": 69.3,
+            "t15_f1": 68.6,
+            "t17_p": 68.4,
+            "t17_r": 71.0,
+            "t17_f1": 69.7
+          },
+          "seeds": null,
+          "source": "arXiv:2612.00684v1",
+          "table_reference": "ACER comparison table (13 rows)",
+          "notes": null
+        },
+        {
+          "model": "DEQA",
+          "year": 2025,
+          "metrics": {
+            "t15_p": 64.0,
+            "t15_r": 64.7,
+            "t15_f1": 64.4,
+            "t17_p": 64.3,
+            "t17_r": 63.9,
+            "t17_f1": 64.1
+          },
+          "seeds": null,
+          "source": "arXiv:2612.00684v1",
+          "table_reference": "ACER comparison table (13 rows)",
+          "notes": null
+        },
+        {
+          "model": "CLAMP",
+          "year": 2025,
+          "metrics": {
+            "t15_p": 67.2,
+            "t15_r": 68.3,
+            "t15_f1": 67.7,
+            "t17_p": 68.2,
+            "t17_r": 69.7,
+            "t17_f1": 68.9
+          },
+          "seeds": null,
+          "source": "arXiv:2612.00684v1",
+          "table_reference": "ACER comparison table (13 rows)",
+          "notes": "standard deviation reported"
+        },
+        {
+          "model": "MABSA-RL",
+          "year": 2025,
+          "metrics": {
+            "t15_p": 70.3,
+            "t15_r": 71.7,
+            "t15_f1": 71.0,
+            "t17_p": 73.2,
+            "t17_r": 73.1,
+            "t17_f1": 73.1
+          },
+          "seeds": null,
+          "source": "arXiv:2612.00684v1",
+          "table_reference": "ACER comparison table (13 rows)",
+          "notes": null
+        },
+        {
+          "model": "AETS",
+          "year": 2025,
+          "metrics": {
+            "t15_p": 69.7,
+            "t15_r": 74.7,
+            "t15_f1": 72.1,
+            "t17_p": 72.6,
+            "t17_r": 73.7,
+            "t17_f1": 73.1
+          },
+          "seeds": null,
+          "source": "arXiv:2612.00684v1",
+          "table_reference": "ACER comparison table (13 rows)",
+          "notes": null
+        },
+        {
+          "model": "Qwen3.7-Plus",
+          "year": 2026,
+          "metrics": {
+            "t15_p": 50.2,
+            "t15_r": 53.4,
+            "t15_f1": 51.8,
+            "t17_p": 55.1,
+            "t17_r": 56.9,
+            "t17_f1": 56.0
+          },
+          "seeds": null,
+          "source": "arXiv:2612.00684v1",
+          "table_reference": "ACER comparison table (13 rows)",
+          "notes": null
+        },
+        {
+          "model": "Claude Opus 4.8",
+          "year": 2026,
+          "metrics": {
+            "t15_p": 53.7,
+            "t15_r": 59.7,
+            "t15_f1": 56.5,
+            "t17_p": 57.4,
+            "t17_r": 58.9,
+            "t17_f1": 58.1
+          },
+          "seeds": null,
+          "source": "arXiv:2612.00684v1",
+          "table_reference": "ACER comparison table (13 rows)",
+          "notes": null
+        },
+        {
+          "model": "GPT-5.5",
+          "year": 2026,
+          "metrics": {
+            "t15_p": 53.9,
+            "t15_r": 62.2,
+            "t15_f1": 57.8,
+            "t17_p": 58.2,
+            "t17_r": 60.7,
+            "t17_f1": 59.4
+          },
+          "seeds": null,
+          "source": "arXiv:2612.00684v1",
+          "table_reference": "ACER comparison table (13 rows)",
+          "notes": null
+        },
+        {
+          "model": "ACER",
+          "year": 2026,
+          "metrics": {
+            "t15_p": 73.6,
+            "t15_r": 75.6,
+            "t15_f1": 74.6,
+            "t17_p": 75.1,
+            "t17_r": 75.6,
+            "t17_f1": 75.4
+          },
+          "seeds": 3,
+          "source": "arXiv:2612.00684v1",
+          "table_reference": "ACER comparison table (13 rows)",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": "mr_bench_h_shortcut",
+      "dataset": "MR-Bench-H",
+      "task": "Language Shortcut Diagnosis",
+      "metric": "LS/NS Accuracy",
+      "protocol": {
+        "alignment": "Video-Audio-Text",
+        "acc2_protocol": "N/A",
+        "f1_protocol": "N/A",
+        "seed_count": null,
+        "table_reference": "CoVeR verified slice"
+      },
+      "rows": [
+        {
+          "model": "CoVeR (standard)",
+          "year": 2026,
+          "metrics": {
+            "ls_acc": 61.7,
+            "ns_acc": 93.6,
+            "text_added_err_ls": 30.1
+          },
+          "seeds": null,
+          "source": "arXiv:2611.20349",
+          "table_reference": "CoVeR verified slice",
+          "notes": null
+        },
+        {
+          "model": "CoVeR (robust)",
+          "year": 2026,
+          "metrics": {
+            "ls_acc": 63.0,
+            "ns_acc": 84.8,
+            "text_added_err_ls": null
+          },
+          "seeds": null,
+          "source": "arXiv:2611.20349",
+          "table_reference": "CoVeR verified slice",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": "ch_simsv2_unflagged_protocol",
+      "dataset": "CH-SIMSv2",
+      "task": "Frozen-LLM MSA Snapshot",
+      "metric": "Acc-2 / F1",
+      "protocol": {
+        "alignment": "Not Stated",
+        "acc2_protocol": "Not Stated",
+        "f1_protocol": "Not Stated",
+        "seed_count": null,
+        "table_reference": "MVFA arXiv excerpt"
+      },
+      "rows": [
+        {
+          "model": "MVFA",
+          "year": 2026,
+          "metrics": {
+            "acc2": 84.62,
+            "f1": 84.59
+          },
+          "seeds": null,
+          "source": "arXiv:2609.06188",
+          "table_reference": "MVFA arXiv excerpt",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": "cmu_mosi_unaligned",
+      "dataset": "CMU-MOSI",
+      "task": "Complete-modality regression (unaligned)",
+      "metric": "Acc-2 Has-0/Non-0 · F1 Has-0/Non-0 · Acc-5 · Acc-7 · MAE · Corr",
+      "protocol": {
+        "alignment": "Unaligned",
+        "acc2_protocol": "Both",
+        "f1_protocol": "Both",
+        "seed_count": null,
+        "table_reference": "arXiv:2612.29280v1 Table 1"
+      },
+      "rows": [
+        {
+          "model": "TFN",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 77.99,
+            "acc2_non0": 79.08,
+            "f1_has0": 77.95,
+            "f1_non0": 79.11,
+            "acc5": null,
+            "acc7": 34.46,
+            "mae": 0.947,
+            "corr": 0.673
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: *; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "LMF",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 77.9,
+            "acc2_non0": 79.18,
+            "f1_has0": 77.8,
+            "f1_non0": 79.15,
+            "acc5": null,
+            "acc7": 33.82,
+            "mae": 0.95,
+            "corr": 0.651
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: *; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "MulT",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 79.71,
+            "acc2_non0": 80.98,
+            "f1_has0": 79.63,
+            "f1_non0": 80.95,
+            "acc5": 42.68,
+            "acc7": 36.91,
+            "mae": 0.88,
+            "corr": 0.702
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: *; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "MISA",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 81.84,
+            "acc2_non0": 83.54,
+            "f1_has0": 81.82,
+            "f1_non0": 83.58,
+            "acc5": 47.08,
+            "acc7": 41.37,
+            "mae": 0.777,
+            "corr": 0.778
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: *; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "Self-MM",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 83.44,
+            "acc2_non0": 85.46,
+            "f1_has0": 83.36,
+            "f1_non0": 85.43,
+            "acc5": 53.47,
+            "acc7": 46.67,
+            "mae": 0.708,
+            "corr": 0.796
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: reproduced; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "ALMT",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 83.24,
+            "acc2_non0": 85.37,
+            "f1_has0": 83.41,
+            "f1_non0": 85.46,
+            "acc5": 50.29,
+            "acc7": 44.75,
+            "mae": 0.738,
+            "corr": 0.776
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: reproduced; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "EUAR",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 83.24,
+            "acc2_non0": 84.58,
+            "f1_has0": 84.22,
+            "f1_non0": 84.58,
+            "acc5": null,
+            "acc7": 48.18,
+            "mae": 0.711,
+            "corr": 0.789
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: original; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "DIB",
+          "year": null,
+          "metrics": {
+            "acc2_has0": null,
+            "acc2_non0": 85.6,
+            "f1_has0": null,
+            "f1_non0": 85.6,
+            "acc5": null,
+            "acc7": 47.4,
+            "mae": 0.715,
+            "corr": 0.8
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: original; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "DashFusion",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 84.26,
+            "acc2_non0": 85.82,
+            "f1_has0": 84.17,
+            "f1_non0": 85.78,
+            "acc5": null,
+            "acc7": 45.63,
+            "mae": 0.709,
+            "corr": 0.796
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: original; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "DLF",
+          "year": null,
+          "metrics": {
+            "acc2_has0": null,
+            "acc2_non0": 85.06,
+            "f1_has0": null,
+            "f1_non0": 85.04,
+            "acc5": 52.33,
+            "acc7": 47.08,
+            "mae": 0.731,
+            "corr": 0.781
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: original; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "SMCIR",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 83.15,
+            "acc2_non0": 84.82,
+            "f1_has0": 83.12,
+            "f1_non0": 84.8,
+            "acc5": null,
+            "acc7": null,
+            "mae": 0.696,
+            "corr": 0.804
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: original; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "FUSE-Net",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 83.53,
+            "acc2_non0": 85.83,
+            "f1_has0": 83.75,
+            "f1_non0": 85.96,
+            "acc5": null,
+            "acc7": 49.27,
+            "mae": 0.688,
+            "corr": 0.798
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: original; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "HCG-MoE",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 83.67,
+            "acc2_non0": 86.08,
+            "f1_has0": 83.49,
+            "f1_non0": 85.81,
+            "acc5": 56.85,
+            "acc7": 49.91,
+            "mae": 0.687,
+            "corr": 0.805
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: ours; features: BERT-base-uncased / librosa / OpenFace"
+        }
+      ]
+    },
+    {
+      "id": "cmu_mosei_unaligned",
+      "dataset": "CMU-MOSEI",
+      "task": "Complete-modality regression (unaligned)",
+      "metric": "Acc-2 Has-0/Non-0 · F1 Has-0/Non-0 · Acc-5 · Acc-7 · MAE · Corr",
+      "protocol": {
+        "alignment": "Unaligned",
+        "acc2_protocol": "Both",
+        "f1_protocol": "Both",
+        "seed_count": null,
+        "table_reference": "arXiv:2612.29280v1 Table 1"
+      },
+      "rows": [
+        {
+          "model": "TFN",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 78.5,
+            "acc2_non0": 81.89,
+            "f1_has0": 78.96,
+            "f1_non0": 81.74,
+            "acc5": null,
+            "acc7": 51.6,
+            "mae": 0.572,
+            "corr": 0.714
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: *; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "LMF",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 80.54,
+            "acc2_non0": 83.48,
+            "f1_has0": 80.94,
+            "f1_non0": 83.36,
+            "acc5": null,
+            "acc7": 51.59,
+            "mae": 0.575,
+            "corr": 0.716
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: *; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "MulT",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 81.15,
+            "acc2_non0": 84.63,
+            "f1_has0": 81.56,
+            "f1_non0": 84.52,
+            "acc5": 54.18,
+            "acc7": 52.84,
+            "mae": 0.559,
+            "corr": 0.733
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: *; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "MISA",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 80.67,
+            "acc2_non0": 84.67,
+            "f1_has0": 81.12,
+            "f1_non0": 84.66,
+            "acc5": 53.63,
+            "acc7": 52.05,
+            "mae": 0.557,
+            "corr": 0.751
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: *; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "Self-MM",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 82.09,
+            "acc2_non0": 84.76,
+            "f1_has0": 82.43,
+            "f1_non0": 84.67,
+            "acc5": 53.54,
+            "acc7": 53.65,
+            "mae": 0.535,
+            "corr": 0.761
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: reproduced; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "ALMT",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 82.34,
+            "acc2_non0": 85.94,
+            "f1_has0": 81.85,
+            "f1_non0": 85.93,
+            "acc5": 55.05,
+            "acc7": 53.32,
+            "mae": 0.534,
+            "corr": 0.771
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: reproduced; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "EUAR",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 82.2,
+            "acc2_non0": 85.64,
+            "f1_has0": 82.02,
+            "f1_non0": 85.46,
+            "acc5": null,
+            "acc7": 51.07,
+            "mae": 0.596,
+            "corr": 0.785
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: original; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "DIB",
+          "year": null,
+          "metrics": {
+            "acc2_has0": null,
+            "acc2_non0": 86.0,
+            "f1_has0": null,
+            "f1_non0": 86.0,
+            "acc5": null,
+            "acc7": 53.5,
+            "mae": 0.588,
+            "corr": 0.79
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: original; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "DashFusion",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 82.27,
+            "acc2_non0": 86.3,
+            "f1_has0": 82.7,
+            "f1_non0": 86.24,
+            "acc5": null,
+            "acc7": 53.12,
+            "mae": 0.524,
+            "corr": 0.784
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: original; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "DLF",
+          "year": null,
+          "metrics": {
+            "acc2_has0": null,
+            "acc2_non0": 85.42,
+            "f1_has0": null,
+            "f1_non0": 85.27,
+            "acc5": 55.7,
+            "acc7": 53.9,
+            "mae": 0.536,
+            "corr": 0.764
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: original; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "SMCIR",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 83.34,
+            "acc2_non0": 86.35,
+            "f1_has0": 83.76,
+            "f1_non0": 86.35,
+            "acc5": null,
+            "acc7": null,
+            "mae": 0.523,
+            "corr": 0.777
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: original; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "FUSE-Net",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 84.52,
+            "acc2_non0": 85.88,
+            "f1_has0": 84.5,
+            "f1_non0": 86.14,
+            "acc5": null,
+            "acc7": 54.32,
+            "mae": 0.527,
+            "corr": 0.772
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: original; features: BERT-base-uncased / librosa / OpenFace"
+        },
+        {
+          "model": "HCG-MoE",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 83.95,
+            "acc2_non0": 86.42,
+            "f1_has0": 84.04,
+            "f1_non0": 86.5,
+            "acc5": 55.91,
+            "acc7": 54.54,
+            "mae": 0.52,
+            "corr": 0.776
+          },
+          "seeds": null,
+          "source": "arXiv:2612.29280v1 Table 1",
+          "table_reference": "arXiv:2612.29280v1 Table 1",
+          "notes": "origin tag: ours; features: BERT-base-uncased / librosa / OpenFace"
+        }
+      ]
+    },
+    {
+      "id": "ch_sims_protocol_unspecified",
+      "dataset": "CH-SIMS",
+      "task": "Complete-modality regression (protocol unspecified)",
+      "metric": "Acc-2 · F1 · Acc-5 · MAE · Corr",
+      "protocol": {
+        "alignment": "Not Stated",
+        "acc2_protocol": "Not Stated",
+        "f1_protocol": "Not Stated",
+        "seed_count": null,
+        "table_reference": "arXiv:2608.16201 Table 2"
+      },
+      "rows": [
+        {
+          "model": "TFN",
+          "year": null,
+          "metrics": {
+            "acc2": 78.38,
+            "f1": 78.62,
+            "acc5": 39.3,
+            "mae": 0.432,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: Not Stated"
+        },
+        {
+          "model": "LMF",
+          "year": null,
+          "metrics": {
+            "acc2": 77.77,
+            "f1": 77.88,
+            "acc5": 40.53,
+            "mae": 0.441,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: Not Stated"
+        },
+        {
+          "model": "MulT",
+          "year": null,
+          "metrics": {
+            "acc2": 78.56,
+            "f1": 79.66,
+            "acc5": 37.94,
+            "mae": 0.453,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: Not Stated"
+        },
+        {
+          "model": "Self-MM",
+          "year": null,
+          "metrics": {
+            "acc2": 80.04,
+            "f1": 80.44,
+            "acc5": 41.53,
+            "mae": 0.425,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: Not Stated"
+        },
+        {
+          "model": "TETFN",
+          "year": null,
+          "metrics": {
+            "acc2": 81.18,
+            "f1": 80.24,
+            "acc5": 41.79,
+            "mae": 0.42,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: Not Stated"
+        },
+        {
+          "model": "CENet",
+          "year": null,
+          "metrics": {
+            "acc2": 77.9,
+            "f1": 77.53,
+            "acc5": 33.92,
+            "mae": 0.471,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: Not Stated"
+        },
+        {
+          "model": "Qwen2.5-7B (direct prompting)",
+          "year": null,
+          "metrics": {
+            "acc2": 76.59,
+            "f1": 77.23,
+            "acc5": 41.14,
+            "mae": 0.474,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: Qwen2.5-7B"
+        },
+        {
+          "model": "Qwen2.5-7B + MSE-Adapter",
+          "year": null,
+          "metrics": {
+            "acc2": 79.26,
+            "f1": 77.22,
+            "acc5": 44.9,
+            "mae": 0.393,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: Qwen2.5-7B"
+        },
+        {
+          "model": "Qwen2.5-7B + MGSI",
+          "year": null,
+          "metrics": {
+            "acc2": 81.93,
+            "f1": 81.26,
+            "acc5": 48.14,
+            "mae": 0.377,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: Qwen2.5-7B"
+        },
+        {
+          "model": "ChatGLM3-6B (direct prompting)",
+          "year": null,
+          "metrics": {
+            "acc2": 75.93,
+            "f1": 72.63,
+            "acc5": 33.05,
+            "mae": 0.471,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: ChatGLM3-6B"
+        },
+        {
+          "model": "ChatGLM3-6B + MSE-Adapter",
+          "year": null,
+          "metrics": {
+            "acc2": 79.3,
+            "f1": 76.95,
+            "acc5": 42.23,
+            "mae": 0.39,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: ChatGLM3-6B"
+        },
+        {
+          "model": "ChatGLM3-6B + MGSI",
+          "year": null,
+          "metrics": {
+            "acc2": 82.67,
+            "f1": 81.81,
+            "acc5": 46.92,
+            "mae": 0.359,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: ChatGLM3-6B"
+        }
+      ]
+    },
+    {
+      "id": "ch_simsv2_protocol_unspecified",
+      "dataset": "CH-SIMSv2",
+      "task": "Complete-modality regression (protocol unspecified)",
+      "metric": "Acc-2 · F1 · Acc-5 · MAE · Corr",
+      "protocol": {
+        "alignment": "Not Stated",
+        "acc2_protocol": "Not Stated",
+        "f1_protocol": "Not Stated",
+        "seed_count": null,
+        "table_reference": "arXiv:2608.16201 Table 2"
+      },
+      "rows": [
+        {
+          "model": "TFN",
+          "year": null,
+          "metrics": {
+            "acc2": 80.14,
+            "f1": 80.14,
+            "acc5": 52.55,
+            "mae": 0.303,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: Not Stated"
+        },
+        {
+          "model": "LMF",
+          "year": null,
+          "metrics": {
+            "acc2": 74.18,
+            "f1": 73.88,
+            "acc5": 47.79,
+            "mae": 0.367,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: Not Stated"
+        },
+        {
+          "model": "MulT",
+          "year": null,
+          "metrics": {
+            "acc2": 80.68,
+            "f1": 80.73,
+            "acc5": 54.81,
+            "mae": 0.291,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: Not Stated"
+        },
+        {
+          "model": "Self-MM",
+          "year": null,
+          "metrics": {
+            "acc2": 79.69,
+            "f1": 79.76,
+            "acc5": 52.77,
+            "mae": 0.311,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: Not Stated"
+        },
+        {
+          "model": "TETFN",
+          "year": null,
+          "metrics": {
+            "acc2": 79.73,
+            "f1": 79.81,
+            "acc5": 54.47,
+            "mae": 0.31,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: Not Stated"
+        },
+        {
+          "model": "CENet",
+          "year": null,
+          "metrics": {
+            "acc2": 79.56,
+            "f1": 79.63,
+            "acc5": 53.04,
+            "mae": 0.31,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: Not Stated"
+        },
+        {
+          "model": "Qwen2.5-7B (direct prompting)",
+          "year": null,
+          "metrics": {
+            "acc2": 78.63,
+            "f1": 78.72,
+            "acc5": 41.59,
+            "mae": 0.396,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: Qwen2.5-7B"
+        },
+        {
+          "model": "Qwen2.5-7B + MSE-Adapter",
+          "year": null,
+          "metrics": {
+            "acc2": 80.81,
+            "f1": 80.59,
+            "acc5": 55.57,
+            "mae": 0.293,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: Qwen2.5-7B"
+        },
+        {
+          "model": "Qwen2.5-7B + MGSI",
+          "year": null,
+          "metrics": {
+            "acc2": 81.53,
+            "f1": 81.34,
+            "acc5": 59.26,
+            "mae": 0.286,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: Qwen2.5-7B"
+        },
+        {
+          "model": "ChatGLM3-6B (direct prompting)",
+          "year": null,
+          "metrics": {
+            "acc2": 73.31,
+            "f1": 67.7,
+            "acc5": 44.49,
+            "mae": 0.37,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: ChatGLM3-6B"
+        },
+        {
+          "model": "ChatGLM3-6B + MSE-Adapter",
+          "year": null,
+          "metrics": {
+            "acc2": 81.39,
+            "f1": 81.1,
+            "acc5": 52.49,
+            "mae": 0.304,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: ChatGLM3-6B"
+        },
+        {
+          "model": "ChatGLM3-6B + MGSI",
+          "year": null,
+          "metrics": {
+            "acc2": 83.37,
+            "f1": 83.23,
+            "acc5": 61.49,
+            "mae": 0.267,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2608.16201 Table 2",
+          "table_reference": "arXiv:2608.16201 Table 2",
+          "notes": "backbone: ChatGLM3-6B"
+        }
+      ]
+    },
+    {
+      "id": "umc_complete_non0_weighted_f1",
+      "dataset": "CMU-MOSI / CMU-MOSEI / CH-SIMS / CH-SIMSv2",
+      "task": "Complete-modality regression",
+      "metric": "Acc-2 (Non-0) · Weighted-F1 · Acc-5 · Acc-7 · MAE · Corr",
+      "protocol": {
+        "alignment": "Not Stated",
+        "acc2_protocol": "Non-0",
+        "f1_protocol": "Weighted-F1",
+        "seed_count": null,
+        "table_reference": "arXiv:2510.20256 Table 1"
+      },
+      "rows": [
+        {
+          "model": "UMC",
+          "year": null,
+          "metrics": {
+            "dataset": "CMU-MOSI",
+            "acc2_non0": 86.59,
+            "f1_weighted": 86.52,
+            "acc5": 55.1,
+            "acc7": 47.81,
+            "mae": 0.7067,
+            "corr": 0.8074
+          },
+          "seeds": null,
+          "source": "arXiv:2510.20256 Table 1",
+          "table_reference": "arXiv:2510.20256 Table 1",
+          "notes": null
+        },
+        {
+          "model": "UMC",
+          "year": null,
+          "metrics": {
+            "dataset": "CMU-MOSEI",
+            "acc2_non0": 86.1,
+            "f1_weighted": 86.05,
+            "acc5": 56.58,
+            "acc7": 54.73,
+            "mae": 0.5248,
+            "corr": 0.7761
+          },
+          "seeds": null,
+          "source": "arXiv:2510.20256 Table 1",
+          "table_reference": "arXiv:2510.20256 Table 1",
+          "notes": null
+        },
+        {
+          "model": "UMC",
+          "year": null,
+          "metrics": {
+            "dataset": "CH-SIMS",
+            "acc2": 85.78,
+            "f1": 85.35,
+            "acc3": 74.18,
+            "acc5": 50.11,
+            "mae": 0.3632,
+            "corr": 0.7052
+          },
+          "seeds": null,
+          "source": "arXiv:2510.20256 Table 1",
+          "table_reference": "arXiv:2510.20256 Table 1",
+          "notes": null
+        },
+        {
+          "model": "UMC",
+          "year": null,
+          "metrics": {
+            "dataset": "CH-SIMSv2",
+            "acc2": 85.2,
+            "f1": 85.17,
+            "acc3": 77.27,
+            "acc5": 58.9,
+            "mae": 0.2627,
+            "corr": 0.7878
+          },
+          "seeds": null,
+          "source": "arXiv:2510.20256 Table 1",
+          "table_reference": "arXiv:2510.20256 Table 1",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": "ebmc_complete_reference_rows",
+      "dataset": "CMU-MOSI / CMU-MOSEI",
+      "task": "Complete-modality reference rows",
+      "metric": "Acc-2 raw · F1 raw · Acc-7 · MAE · Corr",
+      "protocol": {
+        "alignment": "Not Stated",
+        "acc2_protocol": "Not Stated",
+        "f1_protocol": "Not Stated",
+        "seed_count": null,
+        "table_reference": "arXiv:2604.12518v2 Table 1"
+      },
+      "rows": [
+        {
+          "model": "MulT",
+          "year": null,
+          "metrics": {
+            "dataset": "CMU-MOSI",
+            "acc2_raw": "79.51/80.47",
+            "f1_raw": "79.46/80.49",
+            "acc7": 36.74,
+            "mae": 0.892,
+            "corr": 0.667
+          },
+          "seeds": null,
+          "source": "arXiv:2604.12518v2 Table 1",
+          "table_reference": "arXiv:2604.12518v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "Self-MM",
+          "year": null,
+          "metrics": {
+            "dataset": "CMU-MOSI",
+            "acc2_raw": "82.54/84.77",
+            "f1_raw": "84.42/85.95",
+            "acc7": 45.79,
+            "mae": 0.712,
+            "corr": 0.795
+          },
+          "seeds": null,
+          "source": "arXiv:2604.12518v2 Table 1",
+          "table_reference": "arXiv:2604.12518v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "MulT",
+          "year": null,
+          "metrics": {
+            "dataset": "CMU-MOSEI",
+            "acc2_raw": "81.10/83.63",
+            "f1_raw": "81.05/83.46",
+            "acc7": 52.34,
+            "mae": 0.671,
+            "corr": 0.605
+          },
+          "seeds": null,
+          "source": "arXiv:2604.12518v2 Table 1",
+          "table_reference": "arXiv:2604.12518v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "Self-MM",
+          "year": null,
+          "metrics": {
+            "dataset": "CMU-MOSEI",
+            "acc2_raw": "82.68/84.96",
+            "f1_raw": "82.95/84.93",
+            "acc7": 53.46,
+            "mae": 0.529,
+            "corr": 0.767
+          },
+          "seeds": null,
+          "source": "arXiv:2604.12518v2 Table 1",
+          "table_reference": "arXiv:2604.12518v2 Table 1",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": "protocol_incomplete_single_metrics",
+      "dataset": "CMU-MOSI / CH-SIMS",
+      "task": "Single-metric protocol-incomplete rows",
+      "metric": "Acc-2 only",
+      "protocol": {
+        "alignment": "Not Stated",
+        "acc2_protocol": "Not Stated",
+        "f1_protocol": "Not Stated",
+        "seed_count": null,
+        "table_reference": "IEEE TAFFC 2026 Early Access 11662382"
+      },
+      "rows": [
+        {
+          "model": "SCEF",
+          "year": null,
+          "metrics": {
+            "dataset": "CMU-MOSI",
+            "acc2": 90.85,
+            "protocol": "Not Stated"
+          },
+          "seeds": null,
+          "source": "IEEE TAFFC 2026 Early Access 11662382",
+          "table_reference": "IEEE TAFFC 2026 Early Access 11662382",
+          "notes": null
+        },
+        {
+          "model": "SCEF",
+          "year": null,
+          "metrics": {
+            "dataset": "CH-SIMS",
+            "acc2": 83.0,
+            "protocol": "Not Stated"
+          },
+          "seeds": null,
+          "source": "IEEE TAFFC 2026 Early Access 11662382",
+          "table_reference": "IEEE TAFFC 2026 Early Access 11662382",
+          "notes": null
+        }
+      ]
+    }
+  ],
+  "missing_modality_intramodal": [
+    {
+      "id": "missing_modality_cmu_mosi",
+      "dataset": "CMU-MOSI",
+      "task": "Intra-modal missingness (isolated protocol)",
+      "metric": "Acc-2 Has-0/Non-0 · F1 Has-0/Non-0 · Acc-5 · Acc-7 · MAE · Corr",
+      "protocol": {
+        "alignment": "Not Stated",
+        "acc2_protocol": "Both",
+        "f1_protocol": "Both",
+        "seed_count": null,
+        "table_reference": "arXiv:2609.30238v2 Table 1"
+      },
+      "rows": [
+        {
+          "model": "MISA",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 70.33,
+            "acc2_non0": 71.49,
+            "f1_has0": 70.0,
+            "f1_non0": 71.28,
+            "acc5": 33.08,
+            "acc7": 29.85,
+            "mae": 1.085,
+            "corr": 0.524
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "Self-MM",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 69.26,
+            "acc2_non0": 70.51,
+            "f1_has0": 67.54,
+            "f1_non0": 66.6,
+            "acc5": 34.67,
+            "acc7": 29.55,
+            "mae": 1.07,
+            "corr": 0.512
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "MMIM",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 67.06,
+            "acc2_non0": 69.14,
+            "f1_has0": 64.04,
+            "f1_non0": 66.65,
+            "acc5": 33.77,
+            "acc7": 31.3,
+            "mae": 1.077,
+            "corr": 0.507
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "TETFN",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 67.68,
+            "acc2_non0": 69.76,
+            "f1_has0": 63.29,
+            "f1_non0": 65.69,
+            "acc5": 34.34,
+            "acc7": 30.3,
+            "mae": 1.087,
+            "corr": 0.507
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "TFR-Net",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 66.35,
+            "acc2_non0": 68.15,
+            "f1_has0": 60.06,
+            "f1_non0": 61.73,
+            "acc5": 34.67,
+            "acc7": 29.54,
+            "mae": 1.2,
+            "corr": 0.459
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "ALMT",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 68.39,
+            "acc2_non0": 70.4,
+            "f1_has0": 71.8,
+            "f1_non0": 72.57,
+            "acc5": 33.42,
+            "acc7": 30.3,
+            "mae": 1.083,
+            "corr": 0.498
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "LNLN",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 70.94,
+            "acc2_non0": 72.55,
+            "f1_has0": 71.25,
+            "f1_non0": 72.73,
+            "acc5": 38.27,
+            "acc7": 34.26,
+            "mae": 1.046,
+            "corr": 0.527
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "P-RMF",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 71.53,
+            "acc2_non0": 72.81,
+            "f1_has0": 71.69,
+            "f1_non0": 72.93,
+            "acc5": 38.5,
+            "acc7": 34.19,
+            "mae": 1.038,
+            "corr": 0.525
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "TF-Mamba",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 73.46,
+            "acc2_non0": 72.54,
+            "f1_has0": 73.59,
+            "f1_non0": 72.57,
+            "acc5": 37.74,
+            "acc7": 33.95,
+            "mae": 1.035,
+            "corr": 0.548
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "SemMSA",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 74.36,
+            "acc2_non0": 73.91,
+            "f1_has0": 74.18,
+            "f1_non0": 73.82,
+            "acc5": 40.93,
+            "acc7": 36.49,
+            "mae": 1.011,
+            "corr": 0.55
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": "missing_modality_cmu_mosei",
+      "dataset": "CMU-MOSEI",
+      "task": "Intra-modal missingness (isolated protocol)",
+      "metric": "Acc-2 Has-0/Non-0 · F1 Has-0/Non-0 · Acc-5 · Acc-7 · MAE · Corr",
+      "protocol": {
+        "alignment": "Not Stated",
+        "acc2_protocol": "Both",
+        "f1_protocol": "Both",
+        "seed_count": null,
+        "table_reference": "arXiv:2609.30238v2 Table 1"
+      },
+      "rows": [
+        {
+          "model": "MISA",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 75.82,
+            "acc2_non0": 71.27,
+            "f1_has0": 68.73,
+            "f1_non0": 63.85,
+            "acc5": 39.39,
+            "acc7": 40.84,
+            "mae": 0.78,
+            "corr": 0.503
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "Self-MM",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 77.42,
+            "acc2_non0": 73.89,
+            "f1_has0": 72.31,
+            "f1_non0": 68.92,
+            "acc5": 45.38,
+            "acc7": 44.7,
+            "mae": 0.695,
+            "corr": 0.498
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "MMIM",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 75.89,
+            "acc2_non0": 73.32,
+            "f1_has0": 70.32,
+            "f1_non0": 68.72,
+            "acc5": 41.74,
+            "acc7": 40.75,
+            "mae": 0.739,
+            "corr": 0.489
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "TETFN",
+          "year": null,
+          "metrics": {
+            "acc2_has0": null,
+            "acc2_non0": null,
+            "f1_has0": null,
+            "f1_non0": null,
+            "acc5": null,
+            "acc7": null,
+            "mae": null,
+            "corr": null
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "TFR-Net",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 77.23,
+            "acc2_non0": 73.62,
+            "f1_has0": 71.99,
+            "f1_non0": 68.8,
+            "acc5": 34.67,
+            "acc7": 46.83,
+            "mae": 0.697,
+            "corr": 0.489
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "ALMT",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 77.54,
+            "acc2_non0": 76.64,
+            "f1_has0": 78.03,
+            "f1_non0": 77.14,
+            "acc5": 41.64,
+            "acc7": 40.92,
+            "mae": 0.674,
+            "corr": 0.481
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "LNLN",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 78.19,
+            "acc2_non0": 76.3,
+            "f1_has0": 79.95,
+            "f1_non0": 77.77,
+            "acc5": 46.17,
+            "acc7": 45.42,
+            "mae": 0.692,
+            "corr": 0.53
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "P-RMF",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 78.83,
+            "acc2_non0": 78.14,
+            "f1_has0": 80.39,
+            "f1_non0": 79.33,
+            "acc5": 45.87,
+            "acc7": 44.63,
+            "mae": 0.658,
+            "corr": 0.589
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "TF-Mamba",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 77.34,
+            "acc2_non0": 77.61,
+            "f1_has0": 77.18,
+            "f1_non0": 77.43,
+            "acc5": 46.64,
+            "acc7": 45.66,
+            "mae": 0.673,
+            "corr": 0.578
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "SemMSA",
+          "year": null,
+          "metrics": {
+            "acc2_has0": 79.61,
+            "acc2_non0": 79.38,
+            "f1_has0": 80.62,
+            "f1_non0": 79.87,
+            "acc5": 48.12,
+            "acc7": 47.06,
+            "mae": 0.648,
+            "corr": 0.601
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": "missing_modality_ch_sims",
+      "dataset": "CH-SIMS",
+      "task": "Intra-modal missingness (isolated protocol)",
+      "metric": "Acc-2 Has-0/Non-0 · F1 Has-0/Non-0 · Acc-5 · Acc-7 · MAE · Corr",
+      "protocol": {
+        "alignment": "Not Stated",
+        "acc2_protocol": "Both",
+        "f1_protocol": "Both",
+        "seed_count": null,
+        "table_reference": "arXiv:2609.30238v2 Table 1"
+      },
+      "rows": [
+        {
+          "model": "MISA",
+          "year": null,
+          "metrics": {
+            "acc2": 72.71,
+            "f1": 66.3,
+            "acc3": 56.87,
+            "acc5": 31.53,
+            "mae": 0.539,
+            "corr": 0.348
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "Self-MM",
+          "year": null,
+          "metrics": {
+            "acc2": 72.81,
+            "f1": 68.43,
+            "acc3": 56.75,
+            "acc5": 32.28,
+            "mae": 0.508,
+            "corr": 0.376
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "MMIM",
+          "year": null,
+          "metrics": {
+            "acc2": 69.86,
+            "f1": 66.21,
+            "acc3": 56.76,
+            "acc5": 31.81,
+            "mae": 0.544,
+            "corr": 0.339
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "TETFN",
+          "year": null,
+          "metrics": {
+            "acc2": 73.58,
+            "f1": 68.67,
+            "acc3": 56.91,
+            "acc5": 33.42,
+            "mae": 0.505,
+            "corr": 0.387
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "TFR-Net",
+          "year": null,
+          "metrics": {
+            "acc2": 68.13,
+            "f1": 58.7,
+            "acc3": 52.89,
+            "acc5": 26.52,
+            "mae": 0.661,
+            "corr": 0.169
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "ALMT",
+          "year": null,
+          "metrics": {
+            "acc2": 71.85,
+            "f1": 76.21,
+            "acc3": 56.47,
+            "acc5": 34.16,
+            "mae": 0.509,
+            "corr": 0.372
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "LNLN",
+          "year": null,
+          "metrics": {
+            "acc2": 73.15,
+            "f1": 69.18,
+            "acc3": 57.32,
+            "acc5": 34.68,
+            "mae": 0.515,
+            "corr": 0.387
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "P-RMF",
+          "year": null,
+          "metrics": {
+            "acc2": 73.64,
+            "f1": 74.65,
+            "acc3": 54.75,
+            "acc5": 34.83,
+            "mae": 0.5,
+            "corr": 0.414
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "TF-Mamba",
+          "year": null,
+          "metrics": {
+            "acc2": 74.68,
+            "f1": 72.2,
+            "acc3": 55.51,
+            "acc5": 34.46,
+            "mae": 0.512,
+            "corr": 0.386
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        },
+        {
+          "model": "SemMSA",
+          "year": null,
+          "metrics": {
+            "acc2": 75.46,
+            "f1": 77.5,
+            "acc3": 58.84,
+            "acc5": 35.68,
+            "mae": 0.474,
+            "corr": 0.501
+          },
+          "seeds": null,
+          "source": "arXiv:2609.30238v2",
+          "table_reference": "arXiv:2609.30238v2 Table 1",
+          "notes": null
+        }
+      ]
+    }
+  ],
+  "pending_pass2": [
+    {
+      "dataset": "CMU-MOSI",
+      "split": "Aligned",
+      "alignment": "Aligned",
+      "acc2_protocol": "Not Stated",
+      "f1_protocol": "Not Stated",
+      "seed_count": null,
+      "status": "pending_pass2",
+      "reason": "Aligned source table still requires direct PDF verification; no inferred or mixed-protocol row is admitted."
+    },
+    {
+      "dataset": "CMU-MOSEI",
+      "split": "Aligned",
+      "alignment": "Aligned",
+      "acc2_protocol": "Not Stated",
+      "f1_protocol": "Not Stated",
+      "seed_count": null,
+      "status": "pending_pass2",
+      "reason": "Aligned source table still requires direct PDF verification; no inferred or mixed-protocol row is admitted."
+    }
+  ],
+  "leaderboard_notes": {
+    "twitter_masc_mulcot_remaining_rows": {
+      "emotion_llama": null,
+      "mulcot_rd": null,
+      "status": "Unavailable in retrieved HTML snapshot of arXiv:2508.05234v2"
+    },
+    "isolation_rule": "missing_modality_intramodal is never merged into complete-modality leaderboards."
+  }
+}

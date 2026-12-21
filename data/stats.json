@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "label": "verified papers",
+  "message": "109",
+  "color": "3730a3",
+  "counts": {
+    "papers": 109,
+    "papers_with_code": 30,
+    "papers_with_arxiv": 26,
+    "papers_full_verification": 61,
+    "papers_partial_verification": 15,
+    "leaderboard_sections": 10,
+    "benchmark_rows": 76,
+    "missing_modality_sections": 3,
+    "missing_modality_rows": 30,
+    "pending_pass2_slots": 2,
+    "datasets": 25,
+    "surveys": 10,
+    "ecosystem_projects": 18,
+    "reading_path_papers": 16,
+    "open_gaps": 8,
+    "venues_2027": 10
+  },
+  "last_updated": "2026-12-20"
+}

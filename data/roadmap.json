@@ -1,0 +1,237 @@
+{
+  "verified_date": "2026-12-20",
+  "reading_path": [
+    {
+      "step": 1,
+      "citation": "Poria et al. (IEEE TAFFC 2020)",
+      "title": "Poria et al. (IEEE TAFFC 2020)",
+      "description": "**Poria et al. (IEEE TAFFC 2020)** — *Beneath the Tip of the Iceberg*（理解前 LLM 时代情感分析挑战）。"
+    },
+    {
+      "step": 2,
+      "citation": "Bagher Zadeh et al. (ACL 2018)",
+      "title": "Bagher Zadeh et al. (ACL 2018)",
+      "description": "**Bagher Zadeh et al. (ACL 2018)** — *CMU-MOSEI & Graph-MFN*（确立连续强度 MSA 基准）。"
+    },
+    {
+      "step": 3,
+      "citation": "Tsai et al. (ACL 2019)",
+      "title": "Tsai et al. (ACL 2019)",
+      "description": "**Tsai et al. (ACL 2019)** — *MulT*（非对齐跨模态注意力范式基线）。"
+    },
+    {
+      "step": 4,
+      "citation": "Yu et al. (AAAI 2021)",
+      "title": "Yu et al. (AAAI 2021)",
+      "description": "**Yu et al. (AAAI 2021)** — *Self-MM*（自监督单模态伪标签标杆）。"
+    },
+    {
+      "step": 5,
+      "citation": "Liu et al. (ACM ICMI 2022)",
+      "title": "Liu et al. (ACM ICMI 2022)",
+      "description": "**Liu et al. (ACM ICMI 2022)** — *CH-SIMS v2.0 & AV-MC*（显式标注非文本线索的中文基准）。"
+    },
+    {
+      "step": 6,
+      "citation": "Yang et al. (arXiv:2406.08068, 2024)",
+      "title": "Yang et al. (arXiv:2406.08068, 2024)",
+      "description": "**Yang et al. (arXiv:2406.08068, 2024)** — 文本中心 LLM-MSA 综述（阅读时需留意官方文本重叠警示）。"
+    },
+    {
+      "step": 7,
+      "citation": "Shou et al. (arXiv:2509.24322, 2025)",
+      "title": "Shou et al. (arXiv:2509.24322, 2025)",
+      "description": "**Shou et al. (arXiv:2509.24322, 2025)** — MLLM 情感识别与推理综述（配套 `Awesome-Emotion-Reasoning`）。"
+    },
+    {
+      "step": 8,
+      "citation": "IJCAI 2026 Survey Track (10.24963/ijcai.2026/897)",
+      "title": "IJCAI 2026 Survey Track (`10.24963/ijcai.2026/897`)",
+      "description": "**IJCAI 2026 Survey Track (`10.24963/ijcai.2026/897`)** — MER-with-LLMs 推理与幻觉分类树 。"
+    },
+    {
+      "step": 9,
+      "citation": "Cheng et al. (NeurIPS 2024, arXiv:2406.11161)",
+      "title": "Cheng et al. (NeurIPS 2024, `arXiv:2406.11161`)",
+      "description": "**Cheng et al. (NeurIPS 2024, `arXiv:2406.11161`)** — *Emotion-LLaMA*（端到端 MLLM + MERR 解释数据集）。"
+    },
+    {
+      "step": 10,
+      "citation": "Yang et al. (AAAI 2025)",
+      "title": "Yang et al. (AAAI 2025)",
+      "description": "**Yang et al. (AAAI 2025)** — *MSE-Adapter*（轻量冻结 LLM 插件代表作）。"
+    },
+    {
+      "step": 11,
+      "citation": "Lin et al. (NLPCC 2026 / arXiv:2608.16201)",
+      "title": "Lin et al. (NLPCC 2026 / `arXiv:2608.16201`)",
+      "description": "**Lin et al. (NLPCC 2026 / `arXiv:2608.16201`)** — *MGSI*（多粒度时序结构编码 + 冻结 LLM 伪 token）。"
+    },
+    {
+      "step": 12,
+      "citation": "Zhao et al. (CVPR 2026 Highlight)",
+      "title": "Zhao et al. (CVPR 2026 Highlight)",
+      "description": "**Zhao et al. (CVPR 2026 Highlight)** — *Prototype-as-Prompt*（情感原型提示驱动 LLM）。"
+    },
+    {
+      "step": 13,
+      "citation": "Shangguan et al. (Findings ACL 2026, arXiv:2508.05234)",
+      "title": "Shangguan et al. (Findings ACL 2026, `arXiv:2508.05234`)",
+      "description": "**Shangguan et al. (Findings ACL 2026, `arXiv:2508.05234`)** — *MulCoT-RD*（教师-助教-学生 CoT 蒸馏至 3B）。"
+    },
+    {
+      "step": 14,
+      "citation": "Luo et al. (arXiv:2604.00013, 2026)",
+      "title": "Luo et al. (`arXiv:2604.00013`, 2026)",
+      "description": "**Luo et al. (`arXiv:2604.00013`, 2026)** — *MSA-Thinker*（Hint-GRPO 解决连续情感 RL 稀疏奖励）。"
+    },
+    {
+      "step": 15,
+      "citation": "Xu et al. (Findings ACL 2026, arXiv:2508.09145)",
+      "title": "Xu et al. (Findings ACL 2026, `arXiv:2508.09145`)",
+      "description": "**Xu et al. (Findings ACL 2026, `arXiv:2508.09145`)** — *MoLAN / MoLAN+*（模态感知分块动态去噪）。"
+    },
+    {
+      "step": 16,
+      "citation": "CoVeR (arXiv:2611.20349, 2026-11)",
+      "title": "CoVeR (`arXiv:2611.20349`, 2026-11)",
+      "description": "**CoVeR (`arXiv:2611.20349`, 2026-11)** — *Words Speak Louder?*（语言捷径诊断基准 MR-Bench-A/H 与 LS/NS 权衡）。"
+    }
+  ],
+  "open_gaps": [
+    {
+      "number": 1,
+      "title": "打破 LS/NS 权衡困境",
+      "description": "`CoVeR` 在鲁棒模式下仅把语言捷径（LS）准确率从 `61.7%` 提到 `63.0%`（`+1.3` 点），却伴随非捷径（NS）准确率从 `93.6%` 跌至 `84.8%`（`-8.8` 点），且加入文本仍破坏超过 30% 原本纯非文本可解的样本 。如何在不损伤正常样本的前提下实现条件化反捷径推理仍待突破。"
+    },
+    {
+      "number": 2,
+      "title": "弥合 LLM 在连续维度情感回归上的短板",
+      "description": "`SemEval-2026 DimASR` 表明即便推理型与微调型大模型（Kimi-K2 Thinking、QLoRA Qwen-3 14B）仍显著落后轻量编码器 `XLM-R` 达 31%–63%，且强负向情感易向正向均值回归 。"
+    },
+    {
+      "number": 3,
+      "title": "隐状态判别读出 vs 自回归生成解码",
+      "description": "`arXiv:2606.05713` 探索用原生全模态 LLM 隐状态直接做判别读出而非生成式解码 ；这一范式在解释性与精度间的边界尚待大规模验证。"
+    },
+    {
+      "number": 4,
+      "title": "未见模态组合与长程异步时序建模",
+      "description": "现实部署普遍遭遇训练未见的模态缺失组合（IMSAUMC ）与跨模态异步情绪滞后/惯性（`arXiv:2509.24322` ）。"
+    },
+    {
+      "number": 5,
+      "title": "情感推理链的忠实度与金标准评测缺失",
+      "description": "`MulCoT-RD` 揭示公共测试集无黄金 CoT ，同时 `EmotionHallucer`、`ERV` 与 `EmoCaliber` 指出幻觉与校准仍是 MLLM 可靠性瓶颈 。"
+    },
+    {
+      "number": 6,
+      "title": "轻量级（3B 及以下乃至 sub-1B）端侧部署",
+      "description": "`Light-MER` 探索了 sub-1B 规模（`Qwen3-0.6B`，SWD 蒸馏 + GRPO），`SentiLLM`（`Qwen2.5-1.5B`） 与 `MulCoT-RD`（`3B`） 推进了 1.5B–3B 资源受限部署，但这类紧凑模型在连续强度与重度噪声下的性能下界尚不清晰。"
+    },
+    {
+      "number": 7,
+      "title": "跨文化、低资源多模态情感偏见审计",
+      "description": "已有论文坦言当前基准偏重中英双语 ；据 `laugustyniak/awesome-sentiment-analysis`（2026-07 刷新版）转述的受控基准，四款多语言 Transformer 在方言分层的孟加拉语-英语平行对上，某蒸馏多语言模型出现高达 `28.7%` 的跨语言情感反转率 （系二手 README 摘要，原文待直验），多模态语料上的跨文化失配亟待建库。"
+    },
+    {
+      "number": 8,
+      "title": "彻底消除评估污染的自动化基准治理",
+      "description": "如本报告所实证，特征版次（GloVe/BERT/COVAREP vs 原生多模态）、`Has-0`/`Non-0` 与引用漂移使横向排行榜频现矛盾（如 `MulT` MOSI `79.51/80.47` vs `83.0`）。"
+    }
+  ],
+  "venues_2027": [
+    {
+      "conference": "**ICML 2027**",
+      "status": "**开放中**",
+      "abstract_deadline": "**2027-01-14** AoE（锁作者名单）",
+      "full_paper_deadline": "**2027-01-22** AoE（站点 01-08 开放）",
+      "notification_venue": "一阶段拒稿 02-23；终审 **05-03**；Camera-ready **05-28**；会期 **2027-07-31 至 08-06**（里约热内卢）",
+      "source_reliability": "**官方** (`icml.cc/Conferences/2027/CallForPapers`, `/Dates`, `/AuthorInstructions`)"
+    },
+    {
+      "conference": "**ACL 2027 (ARR)**",
+      "status": "**开放中**",
+      "abstract_deadline": "无独立摘要",
+      "full_paper_deadline": "**ARR: 2027-01-04** AoE",
+      "notification_venue": "Commitment 与通知官方均为 `TBD`（第三方称 03-15 未证实）；会期 **2027-08-17 至 08-22**（京都）",
+      "source_reliability": "**官方** (`aclweb.org/portal/content/acl-2027-first-call-papers`)；Commitment 第三方未证实"
+    },
+    {
+      "conference": "**ICLR 2027**",
+      "status": "**已截止**",
+      "abstract_deadline": "2026-09-18",
+      "full_paper_deadline": "2026-09-25",
+      "notification_venue": "评审 2026-11-05；终审 2026-12-16；会期 **2027-04-26 至 04-30**（旧金山，建议复核场馆）",
+      "source_reliability": "第三方汇总 (`saiconference.com`, `opencurious.com`)"
+    },
+    {
+      "conference": "**ICLR 2028**",
+      "status": "未公布",
+      "abstract_deadline": null,
+      "full_paper_deadline": null,
+      "notification_venue": null,
+      "source_reliability": "无官方公告"
+    },
+    {
+      "conference": "**NeurIPS 2027**",
+      "status": "**未公布**",
+      "abstract_deadline": null,
+      "full_paper_deadline": "`null`（第三方按去年推算 2027-05-21，非官方）",
+      "notification_venue": "去年参照：05-04 摘要 / 05-06 全文；传欧洲举办城市待定",
+      "source_reliability": "官方未发 CfP (`saiconference.com`, `opencurious.com`)"
+    },
+    {
+      "conference": "**ACM MM 2027**",
+      "status": "**未公布**",
+      "abstract_deadline": null,
+      "full_paper_deadline": "`null`（`trybibby` 估 `[EST.]` **2027-04-09 11:59 UTC**）",
+      "notification_venue": "估 2027-10/11，地点待定",
+      "source_reliability": "非官方预估 (`trybibby.com`)"
+    },
+    {
+      "conference": "**ICCV 2027**",
+      "status": "未检索到",
+      "abstract_deadline": null,
+      "full_paper_deadline": null,
+      "notification_venue": null,
+      "source_reliability": "本次未命中（提示：`trybibby` 误标 `ECCV 2027 [EST.]`，奇偶年可疑，已剔除）"
+    },
+    {
+      "conference": "**EMNLP 2027**",
+      "status": "**未公布**",
+      "abstract_deadline": null,
+      "full_paper_deadline": null,
+      "notification_venue": null,
+      "source_reliability": "无 2027 官方公告"
+    },
+    {
+      "conference": "**IJCAI 2027**（邻近）",
+      "status": "**开放中**",
+      "abstract_deadline": "**2027-01-04**",
+      "full_paper_deadline": "**2027-01-11**",
+      "notification_venue": "会期 **2027-08-07 至 08-13**（京都）",
+      "source_reliability": "第三方汇总 (`saiconference.com`)"
+    },
+    {
+      "conference": "**AAAI-27 / CVPR 2027**（邻近）",
+      "status": "**已截止**",
+      "abstract_deadline": "2026-07-21 / 11-10",
+      "full_paper_deadline": "2026-07-28 / 11-16",
+      "notification_venue": "AAAI 2027-02-16 蒙特利尔；CVPR 终审 02-25，2027-06-20 西雅图",
+      "source_reliability": "第三方汇总 (`saiconference.com`, `opencurious.com`)"
+    }
+  ],
+  "pass2_protocol_notes": "### 4.1 缺失模态、噪声与 TTA/持续学习协议核验\n\n- **`CMPL`（`arXiv:2608.20019`）— IMSAUMC 未见模态组合协议**：定义 7 种非空模态子集提示：单模态 $P_u = \\{\\hat{P}_1, \\hat{P}_2, \\hat{P}_3\\}$、双模态 $P_d = \\{\\hat{P}_4, \\hat{P}_5, \\hat{P}_6\\}$、全模态 $P_f = \\{\\hat{P}_7\\}$，用于测试训练阶段隐藏某些组合（如 `{A,V}` 与 `{T,A,V}`）时推理期的泛化能力；具体 $\\eta$ 扫描值 `null` 。\n- **`MoLAN`（Findings ACL 2026）— 模态分块动态去噪**：按 $P = m_v / k^*_v, Q = n_v / j^*_v$ 将视觉/声学张量分块，动态赋予去噪强度并注入跨模态注意力掩码；具体 SNR / 丢弃率表格 `null` 。\n- **`SemMSA`（`arXiv:2609.30238v2`）— 模态内缺失（Intra-Modal Missingness）**：在模态内部随机腐蚀部分 token、视频帧或声学片段（完整定量表已写入 `leaderboards_patch.json` 的 `missing_modality_intramodal`）；表头对应的确切缺失率 $\\eta$ 数值在摘要中未显示 。\n- **Reliability-Aware MSA（2026, RG#412268889）**：在 `CMU-MOSI` / `CMU-MOSEI` 官方说话人独立划分下提出统一协议（`Non-0` 二分类、固定缺失模式、分级腐蚀、未见算子、校准与选择性预测），但具体数值表未获取 。\n- **`MPLMM`（ACL 2024）、`RCAP`（AAAI 2026）、`UCEA`（Findings ACL 2026）**：具体 $\\eta$ 扫描表与 SNR/dB 分档表在本次摘录中均未暴露（`null`）。\n- **TTA 与持续学习指标（`TTA-MSA` AAAI 2025、`Smoothing the Shift` ICLR 2025、`Continual Prompt` NAACL 2025、`MM-TTA` CVPR 2026）**：论文元数据已确认，但具体的 `AIA`、`BWT` / 遗忘率、端到端适应延迟数值均不在检索摘要中（`null`）。\n\n",
+  "pass2_wanted": [
+    "CMU-MOSI complete aligned table",
+    "CMU-MOSEI complete aligned table",
+    "OV-MERD / MER-Caption metadata",
+    "MMSD / MMSD2.0 metadata",
+    "HFM metadata",
+    "Memotion / Memotion 2 metadata",
+    "UR-FUNNY metadata",
+    "MUStARD metadata",
+    "Missing TTA/continual-learning AIA/BWT rows"
+  ]
+}

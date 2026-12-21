@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
+  <title id="title">C1 to C9 MLLM-MSA research taxonomy</title>
+  <desc id="desc">A four-stage progression from classic bridges to prompting, native MLLMs, reasoning, robustness, and evaluation audit.</desc>
+  <rect width="1200" height="340" rx="18" fill="#F8FAFC"/>
+  <g opacity=".06" stroke="#0F172A">
+    <path d="M0 60H1200M0 120H1200M0 180H1200M0 240H1200M0 300H1200"/>
+    <path d="M60 0V340M120 0V340M180 0V340M240 0V340M300 0V340M360 0V340M420 0V340M480 0V340M540 0V340M600 0V340M660 0V340M720 0V340M780 0V340M840 0V340M900 0V340M960 0V340M1020 0V340M1080 0V340M1140 0V340"/>
+  </g>
+  <text x="56" y="52" fill="#0F172A" font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="24" font-weight="700">Paradigm progression, not a single ranking</text>
+  <text x="56" y="78" fill="#64748B" font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="14">Each stage changes the input stack and evaluation assumptions as well as the model architecture.</text>
+  <path d="M82 180H1118" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+  <path d="M1106 171L1122 180L1106 189" fill="none" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, sans-serif">
+    <g transform="translate(56 106)">
+      <rect width="246" height="174" rx="14" fill="#EEF2FF" stroke="#C7D2FE"/>
+      <circle cx="26" cy="30" r="8" fill="#3730A3"/>
+      <text x="46" y="36" fill="#312E81" font-size="18" font-weight="700">Classic bridges</text>
+      <text x="20" y="70" fill="#4338CA" font-size="15" font-weight="700">C1</text>
+      <text x="20" y="98" fill="#334155" font-size="14">TFN · LMF · MFN · MulT</text>
+      <text x="20" y="122" fill="#334155" font-size="14">Self-MM · MMIM · UniMSE</text>
+      <text x="20" y="151" fill="#64748B" font-size="12">Aligned / unaligned protocol roots</text>
+    </g>
+    <g transform="translate(326 106)">
+      <rect width="246" height="174" rx="14" fill="#F0FDFA" stroke="#99F6E4"/>
+      <circle cx="26" cy="30" r="8" fill="#0D9488"/>
+      <text x="46" y="36" fill="#115E59" font-size="18" font-weight="700">Prompt &amp; adapt</text>
+      <text x="20" y="70" fill="#0F766E" font-size="15" font-weight="700">C2 / C3</text>
+      <text x="20" y="98" fill="#334155" font-size="14">ICL · Few-shot · LoRA</text>
+      <text x="20" y="122" fill="#334155" font-size="14">Frozen LLM · PEFT · Plugins</text>
+      <text x="20" y="151" fill="#64748B" font-size="12">Text priors meet lightweight fusion</text>
+    </g>
+    <g transform="translate(596 106)">
+      <rect width="246" height="174" rx="14" fill="#FFFBEB" stroke="#FDE68A"/>
+      <circle cx="26" cy="30" r="8" fill="#D97706"/>
+      <text x="46" y="36" fill="#92400E" font-size="18" font-weight="700">Native &amp; reason</text>
+      <text x="20" y="70" fill="#B45309" font-size="15" font-weight="700">C4 / C5</text>
+      <text x="20" y="98" fill="#334155" font-size="14">End-to-end MLLM · Omni-modal</text>
+      <text x="20" y="122" fill="#334155" font-size="14">CoT · Distillation · RL</text>
+      <text x="20" y="151" fill="#64748B" font-size="12">More native inputs, harder explanations</text>
+    </g>
+    <g transform="translate(866 106)">
+      <rect width="252" height="174" rx="14" fill="#F1F5F9" stroke="#CBD5E1"/>
+      <circle cx="26" cy="30" r="8" fill="#475569"/>
+      <text x="46" y="36" fill="#1E293B" font-size="18" font-weight="700">Robustness &amp; audit</text>
+      <text x="20" y="70" fill="#334155" font-size="15" font-weight="700">C6–C9</text>
+      <text x="20" y="98" fill="#334155" font-size="14">Missing modality · Shortcut · TTA</text>
+      <text x="20" y="122" fill="#334155" font-size="14">MABSA · Calibration · Benchmarks</text>
+      <text x="20" y="151" fill="#64748B" font-size="12">Diagnosis is part of the method</text>
+    </g>
+  </g>
+  <g fill="#64748B" font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="11">
+    <text x="56" y="315">Pre-LLM foundations</text>
+    <text x="326" y="315">LLM-era efficiency</text>
+    <text x="596" y="315">Native multimodal frontier</text>
+    <text x="866" y="315">Reliability and governance</text>
+  </g>
+</svg>
