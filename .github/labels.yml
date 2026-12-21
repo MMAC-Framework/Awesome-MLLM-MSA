@@ -28,3 +28,6 @@ pass2-wanted:
 broken-link:
   color: "B91C1C"
   description: Confirmed dead or redirected link
+dependencies:
+  color: "0366D6"
+  description: Dependency or GitHub Actions update

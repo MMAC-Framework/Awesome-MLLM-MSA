@@ -259,6 +259,8 @@ class PipelineTests(unittest.TestCase):
                 yaml.safe_load(path.read_text(encoding="utf-8"))
         paper_form = yaml.safe_load((ROOT / ".github/ISSUE_TEMPLATE/add-paper.yml").read_text(encoding="utf-8"))
         self.assertEqual(len(paper_form["body"]), 19)
+        labels = yaml.safe_load((ROOT / ".github/labels.yml").read_text(encoding="utf-8"))
+        self.assertTrue(all(isinstance(config["color"], str) for config in labels.values()))
 
     def test_svg_well_formedness(self):
         svgs = list((ROOT / "assets").glob("*.svg"))
