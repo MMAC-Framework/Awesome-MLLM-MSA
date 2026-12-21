@@ -92,6 +92,7 @@ def main() -> int:
     datasets = load_json(ROOT / "data" / "datasets.json")
     surveys = load_json(ROOT / "data" / "surveys.json")
     link_registry = load_json(ROOT / "data" / "verified_paper_links.json")
+    metadata_registry = load_json(ROOT / "data" / "verified_paper_metadata.json")
     for paper in papers:
         errors.extend(schema_errors(paper, ROOT / "schemas" / "paper.schema.json", f"paper {paper.get('id', '?')}"))
     errors.extend(schema_errors(leaderboards, ROOT / "schemas" / "leaderboard.schema.json", "leaderboard"))
@@ -161,6 +162,38 @@ def main() -> int:
                 or "researchgate.net" in url
             ):
                 errors.append(f"Non-direct {field} in verified link registry: {paper_id}")
+
+    audit_report = metadata_registry.get("audit_report")
+    if audit_report and not (ROOT / audit_report).exists():
+        errors.append(f"Verified paper-metadata audit report is missing: {audit_report}")
+    allowed_metadata_fields = {"title", "authors", "year", "venue", "doi", "paper_url", "key_boundary_or_caveat"}
+    for paper_id, entry in metadata_registry.get("entries", {}).items():
+        if paper_id not in paper_ids:
+            errors.append(f"Verified paper-metadata target does not exist: {paper_id}")
+        if not isinstance(entry.get("audit_entry"), int):
+            errors.append(f"Verified paper-metadata entry lacks audit_entry: {paper_id}")
+        if entry.get("verdict") not in {"MINOR", "MISMATCH"}:
+            errors.append(f"Verified paper-metadata entry has invalid verdict: {paper_id}")
+        if not entry.get("metadata_source") or not entry.get("verified_date"):
+            errors.append(f"Verified paper-metadata entry lacks provenance: {paper_id}")
+        fields = entry.get("fields")
+        if not isinstance(fields, dict) or not fields:
+            errors.append(f"Verified paper-metadata entry has no correction fields: {paper_id}")
+        elif unknown := sorted(set(fields) - allowed_metadata_fields):
+            errors.append(f"Unsupported verified paper-metadata fields on {paper_id}: {', '.join(unknown)}")
+
+    audited_unverifiable = {"tie2026", "msmsasm"}
+    for paper in papers:
+        title = str(paper.get("title") or "")
+        authors = paper.get("authors")
+        if "full title not printed" in title.casefold() or "title not printed" in title.casefold():
+            errors.append(f"Paper {paper['id']} still has a placeholder title")
+        if isinstance(authors, str) and re.search(r"\bet al\b|等", authors, re.IGNORECASE):
+            errors.append(f"Paper {paper['id']} still has a truncated author list")
+        if paper["id"] not in audited_unverifiable:
+            for field in ("authors", "year", "venue"):
+                if not paper.get(field):
+                    errors.append(f"Audited paper {paper['id']} is missing {field}")
 
     errors.extend(check_urls(papers, "papers"))
     errors.extend(check_urls(leaderboards, "leaderboards"))

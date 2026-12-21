@@ -27,10 +27,10 @@ def load(relative: str):
 
 
 PAPER_ISSUE = """### Paper Title
-MSA-Thinker: Discrimination-Calibration Reasoning with Hint-Guided Reinforcement Learning for Multimodal Sentiment Analysis
+C2F-Thinker: Coarse-to-Fine Reasoning with Hint-Guided Reinforcement Learning for Multimodal Sentiment Analysis
 
 ### Authors
-Luo, Miaosen; Yang, Zhenhao; Long, Jieshen; et al.
+Luo, Miaosen; Yang, Zhenhao; Long, Jieshen; Sun, Jinghu; Liu, Yichu; Mai, Sijie
 
 ### Category
 C5 — Reasoning, CoT, Distillation, Explanation & RL
@@ -351,6 +351,69 @@ class PipelineTests(unittest.TestCase):
         self.assertNotIn("openreview.net/search", readme)
         self.assertIn("[arXiv:2612.29280v1](https://arxiv.org/abs/2612.29280v1)", readme)
         self.assertIn("Multi-Faceted Evaluation and Mitigation of Emotion Hallucinations in MLLMs", readme)
+
+    def test_independent_paper_audit_metadata_is_structured_and_applied(self):
+        registry = load("data/verified_paper_metadata.json")
+        entries = registry["entries"]
+        papers = {paper["id"]: paper for paper in load("data/papers.json")}
+        self.assertEqual(registry["verified_date"], "2026-12-21")
+        self.assertEqual(registry["audit_report"], "docs/independent-paper-audit.md")
+        self.assertTrue((ROOT / registry["audit_report"]).exists())
+        self.assertEqual(len(entries), 60)
+        allowed_fields = {"title", "authors", "year", "venue", "doi", "paper_url", "key_boundary_or_caveat"}
+        for paper_id, entry in entries.items():
+            with self.subTest(paper_id=paper_id):
+                self.assertIn(paper_id, papers)
+                self.assertIsInstance(entry.get("audit_entry"), int)
+                self.assertIn(entry.get("verdict"), {"MINOR", "MISMATCH"})
+                self.assertTrue(entry.get("evidence_url", "").startswith("https://"))
+                self.assertTrue(entry.get("metadata_source"))
+                self.assertEqual(entry.get("verified_date"), "2026-12-21")
+                self.assertTrue(entry.get("fields"))
+                self.assertLessEqual(set(entry["fields"]), allowed_fields)
+                for field, value in entry["fields"].items():
+                    self.assertEqual(papers[paper_id][field], value)
+
+        unverifiable = {"tie2026", "msmsasm"}
+        self.assertEqual(
+            by_id := {paper_id for paper_id, paper in papers.items() if not paper.get("authors")},
+            unverifiable,
+        )
+        for paper in papers.values():
+            with self.subTest(paper_id=paper["id"]):
+                self.assertNotIn("full title not printed", paper["title"].casefold())
+                self.assertNotIn("title not printed", paper["title"].casefold())
+                self.assertNotRegex(paper.get("authors") or "", r"\bet al\b|等")
+                if paper["id"] not in unverifiable:
+                    self.assertTrue(paper.get("year"))
+                    self.assertTrue(paper.get("venue"))
+
+        self.assertEqual(
+            papers["luo2026msathinker"]["title"],
+            "C2F-Thinker: Coarse-to-Fine Reasoning with Hint-Guided Reinforcement Learning for Multimodal Sentiment Analysis",
+        )
+        self.assertEqual(
+            papers["dimasr2026xlmr"]["title"],
+            "NCL-BU at SemEval-2026 Task 3: Fine-tuning XLM-RoBERTa for Multilingual Dimensional Sentiment Regression",
+        )
+        former_placeholder_titles = {
+            "htrn2025": "HTRN (full title not printed in excerpt)",
+            "kdmsa2025": "KD-MSA / KAN-MSA (full title not printed)",
+            "lagcauot2026": "LA-GCA-UOT (full title not printed)",
+            "scef2026": "SCEF (full title not printed)",
+            "eanet2026": "EaNet (full title not printed in IEEE CSDL preview)",
+            "madsc2026": "MADSC (full title not printed in ORO PDF excerpt)",
+            "symmetry2026lvlm": "Parameter-Efficient LVLM Adaptation for MABSA (Symmetry 2026, full title not printed)",
+        }
+        for paper_id, placeholder in former_placeholder_titles.items():
+            self.assertNotEqual(papers[paper_id]["title"], placeholder)
+        self.assertEqual(
+            papers["zhao2026pap"]["paper_url"],
+            "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhao_Prototype-as-Prompt_Multimodal_Sentiment_Prototypes_Endowing_Large_Language_Models_the_Capability_CVPR_2026_paper.pdf",
+        )
+        readme = render_readme.generated_files()[ROOT / "README.md"]
+        self.assertIn("C2F-Thinker: Coarse-to-Fine Reasoning", readme)
+        self.assertNotIn("MSA-Thinker", readme)
 
 
 if __name__ == "__main__":

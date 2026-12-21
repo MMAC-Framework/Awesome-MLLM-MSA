@@ -194,6 +194,9 @@ LIVE_PAPER_OVERRIDES: dict[str, dict[str, Any]] = {
 PAPER_LINK_REGISTRY = json.loads(
     (ROOT / "data" / "verified_paper_links.json").read_text(encoding="utf-8")
 )
+PAPER_METADATA_REGISTRY = json.loads(
+    (ROOT / "data" / "verified_paper_metadata.json").read_text(encoding="utf-8")
+)
 
 
 def apply_paper_patches(base: list[dict[str, Any]], patch: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, int]]:
@@ -249,6 +252,16 @@ def apply_paper_patches(base: list[dict[str, Any]], patch: list[dict[str, Any]])
         if patch_id not in by_id:
             raise ValueError(f"Verified paper-link target not found: {patch_id}")
         by_id[patch_id].update(fields)
+    for patch_id, entry in PAPER_METADATA_REGISTRY["entries"].items():
+        if patch_id not in by_id:
+            raise ValueError(f"Verified paper-metadata target not found: {patch_id}")
+        by_id[patch_id].update(entry["fields"])
+        by_id[patch_id].update(
+            {
+                "metadata_source": entry["metadata_source"],
+                "verified_date": entry["verified_date"],
+            }
+        )
     enriched = enrich_papers(list(by_id.values()))
     return enriched, {"updated": updated, "added": added, "skipped_nonpaper_groups": skipped}
 

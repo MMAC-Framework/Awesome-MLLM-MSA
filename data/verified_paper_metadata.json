@@ -1,0 +1,665 @@
+{
+  "schema_version": "1.0",
+  "verified_date": "2026-12-21",
+  "audit_report": "docs/independent-paper-audit.md",
+  "description": "Exact metadata corrections verified against primary paper sources. Each entry links to the numbered audit row and its original evidence URL.",
+  "entries": {
+    "zadeh2017tfn": {
+      "audit_entry": 1,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.18653/v1/d17-1115",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Amir Zadeh, Minghai Chen, Soujanya Poria, Erik Cambria, Louis-Philippe Morency"
+      }
+    },
+    "lmf2018": {
+      "audit_entry": 2,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.18653/v1/p18-1209",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Zhun Liu, Ying Shen, Varun Bharadhwaj Lakshminarasimhan, Paul Pu Liang, AmirAli Bagher Zadeh, Louis-Philippe Morency"
+      }
+    },
+    "mfn2018": {
+      "audit_entry": 3,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1609/aaai.v32i1.12021",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Amir Zadeh, Paul Pu Liang, Navonil Mazumder, Soujanya Poria, Erik Cambria, Louis-Philippe Morency"
+      }
+    },
+    "zadeh2018mosei": {
+      "audit_entry": 4,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.18653/v1/p18-1208",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "AmirAli Bagher Zadeh, Paul Pu Liang, Soujanya Poria, Erik Cambria, Louis-Philippe Morency"
+      }
+    },
+    "tsai2019mult": {
+      "audit_entry": 5,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.18653/v1/p19-1656",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Yao-Hung Hubert Tsai, Shaojie Bai, Paul Pu Liang, J. Zico Kolter, Louis-Philippe Morency, Ruslan Salakhutdinov"
+      }
+    },
+    "han2021mmim": {
+      "audit_entry": 7,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.18653/v1/2021.emnlp-main.723",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Wei Han, Hui Chen, Soujanya Poria"
+      }
+    },
+    "cenet": {
+      "audit_entry": 9,
+      "verdict": "MINOR",
+      "evidence_url": "https://doi.org/10.1109/TMM.2022.3183830",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "year": 2023
+      }
+    },
+    "sun2022cubemlp": {
+      "audit_entry": 10,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1145/3503161.3548025",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Hao Sun, Hongyi Wang, Jiaqing Liu, Yen-Wei Chen, Lanfen Lin",
+        "venue": "ACM MM 2022"
+      }
+    },
+    "liu2022chsimsv2": {
+      "audit_entry": 11,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1145/3536221.3556630",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Yihe Liu, Ziqi Yuan, Huisheng Mao, Zhiyun Liang, Wanqiuyue Yang, Yuanzhe Qiu, Tie Cheng, Xiaoteng Li, Hua Xu, Kai Gao"
+      }
+    },
+    "yang2023confede": {
+      "audit_entry": 13,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.18653/v1/2023.acl-long.421",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Jiuding Yang, Yakun Yu, Di Niu, Weidong Guo, Yu Xu",
+        "venue": "ACL 2023"
+      }
+    },
+    "wang2023tetfn": {
+      "audit_entry": 16,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1016/j.patcog.2022.109259",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Di Wang, Xutong Guo, Yumin Tian, Jinhui Liu, LiHuo He, Xuemei Luo",
+        "venue": "Pattern Recognition"
+      }
+    },
+    "huang2024tmbl": {
+      "audit_entry": 17,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1016/j.knosys.2023.111346",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Jiehui Huang, Jun Zhou, Zhenchao Tang, Jiaying Lin, Calvin Yu-Chian Chen",
+        "venue": "Knowledge-Based Systems"
+      }
+    },
+    "htrn2025": {
+      "audit_entry": 18,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.3390/e27080834",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "title": "Hierarchical Text-Guided Refinement Network for Multimodal Sentiment Analysis",
+        "authors": "Yue Su, Xuying Zhao",
+        "doi": "10.3390/e27080834",
+        "key_boundary_or_caveat": "Primary MDPI metadata confirms the exact title and full author list; the Has-0/Non-0 protocol remains unspecified in the audited source."
+      }
+    },
+    "kdmsa2025": {
+      "audit_entry": 19,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.3390/sym17091401",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "title": "KD-MSA: A Multimodal Implicit Sentiment Analysis Approach Based on KAN and Asymmetric Contribution-Aware Dynamic Fusion",
+        "authors": "Zhiyuan Hou, Qiang Zhang, Ziwei Lei, Zheng Zeng, Ruijun Jia",
+        "doi": "10.3390/sym17091401",
+        "key_boundary_or_caveat": "Primary MDPI metadata confirms the exact title and full author list; alignment and F1 definitions still require direct table review."
+      }
+    },
+    "mpid2025": {
+      "audit_entry": 20,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://aclanthology.org/2025.coling-main.291/",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Tianyi Li, Daming Liu",
+        "key_boundary_or_caveat": "ACL Anthology metadata confirms the exact title and full author list; full table headers and protocol details still require direct paper review."
+      }
+    },
+    "hcgmoe2026": {
+      "audit_entry": 22,
+      "verdict": "MINOR",
+      "evidence_url": "https://github.com/lz0513/HCG-MoE",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "year": 2027,
+        "key_boundary_or_caveat": "Accepted at AAAI 2027; the arXiv preprint is dated 2026. Non-LLM MoE baseline."
+      }
+    },
+    "lagcauot2026": {
+      "audit_entry": 23,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.3390/e28101062",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "title": "Label-Aware Entropic Distributional Contrastive Alignment for Multimodal Sentiment Analysis",
+        "authors": "Mengyao Wang, Xiuyang Meng, Chunling Wang",
+        "doi": "10.3390/e28101062",
+        "key_boundary_or_caveat": "Primary MDPI metadata confirms the exact title and full author list; protocol and metric definitions still require direct table review."
+      }
+    },
+    "scef2026": {
+      "audit_entry": 25,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://ieeexplore.ieee.org/document/11662382/",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "title": "Semantic Purification and Time-Causal Stabilization With Energy-Inspired Arbitration for Multimodal Sentiment Analysis",
+        "authors": "Minghui Zhu, Yushan Pan, Zuhe Li, Yihong Wang, Di Wu, Kaiwei Wang",
+        "doi": "10.1109/TAFFC.2026.3726054",
+        "key_boundary_or_caveat": "Primary IEEE metadata confirms the exact title and full author list; feature details and the Has-0/Non-0 protocol remain unverified in the audited preview."
+      }
+    },
+    "lu2024twostage": {
+      "audit_entry": 26,
+      "verdict": "MINOR",
+      "evidence_url": "https://doi.org/10.1007/978-981-96-0119-6_41",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "year": 2025,
+        "venue": "PRICAI 2024 (LNCS)"
+      }
+    },
+    "wu2025icldemo": {
+      "audit_entry": 27,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://arxiv.org/abs/2505.16193v1",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Daiqing Wu, Dongbao Yang, Sicheng Zhao, Can Ma, Yu Zhou"
+      }
+    },
+    "wu2026openvocab": {
+      "audit_entry": 29,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://arxiv.org/abs/2509.21950v3",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Daiqing Wu, Dongbao Yang, Sicheng Zhao, Can Ma, Yu Zhou"
+      }
+    },
+    "meera2026": {
+      "audit_entry": 35,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1016/j.patcog.2026.113922",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Fuqiang Niu, Yong Liao, Xiaojiang Peng, Hu Huang, Bowen Zhang",
+        "venue": "Pattern Recognition"
+      }
+    },
+    "zhao2026pap": {
+      "audit_entry": 38,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://cvpr.thecvf.com/virtual/2026/poster/36299",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "paper_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhao_Prototype-as-Prompt_Multimodal_Sentiment_Prototypes_Endowing_Large_Language_Models_the_Capability_CVPR_2026_paper.pdf",
+        "key_boundary_or_caveat": "The direct CVF Open Access PDF is verified; backbone details and benchmark tables still require direct paper review."
+      }
+    },
+    "cheng2024emotionllama": {
+      "audit_entry": 40,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://arxiv.org/abs/2406.11161",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Zebang Cheng, Zhi-Qi Cheng, Jun-Yan He, Jingdong Sun, Kai Wang, Yuxiang Lin, Zheng Lian, Xiaojiang Peng, Alexander Hauptmann"
+      }
+    },
+    "xu2024secap": {
+      "audit_entry": 41,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1609/aaai.v38i17.29902",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Yaoxun Xu, Hangting Chen, Jianwei Yu, Qiaochu Huang, Zhiyong Wu, Shi-Xiong Zhang, Guangzhi Li, Yi Luo, Rongzhi Gu",
+        "venue": "AAAI 2024"
+      }
+    },
+    "lian2025affectgpt": {
+      "audit_entry": 42,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://proceedings.mlr.press/v267/lian25a.html",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Zheng Lian, Haoyu Chen, Lan Chen, Haiyang Sun, Licai Sun, Yong Ren, Zebang Cheng, Bin Liu, Rui Liu, Xiaojiang Peng, Jiangyan Yi, Jianhua Tao",
+        "paper_url": "https://proceedings.mlr.press/v267/lian25a.html"
+      }
+    },
+    "feallm2025": {
+      "audit_entry": 43,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1145/3746027.3755352",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Zhuozhao Hu, Kaishen Yuan, Xin Liu, Zitong Yu, Yuan Zong, Jingang Shi, Huanjing Yue, Jingyu Yang",
+        "key_boundary_or_caveat": "Primary ACM/DOI metadata confirms the exact title, full author list, venue, and paper URL; a paper-specific code release is not asserted."
+      }
+    },
+    "emochat2025": {
+      "audit_entry": 44,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1145/3746027.3754762",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Qinfu Xu, Liyuan Pan, Shaozu Yuan, Yiwei Wei, Chunlei Wu"
+      }
+    },
+    "graphemo2026": {
+      "audit_entry": 49,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1145/3805712.3809910",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "title": "A Graph-Enhanced MLLM for Hierarchical Multimodal Emotion Understanding and Support in Conversations",
+        "authors": "Geng Tu, Taiyu Niu, Xi Zeng, Ruifeng Xu, Min Zhang"
+      }
+    },
+    "affectivecot2025": {
+      "audit_entry": 52,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1145/3746027.3762009",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Yuesheng Huang, Jinming Liu, Jiajia Chen, Yihang Lin, Yanmei Chen, Jianwei Dong",
+        "key_boundary_or_caveat": "Primary ACM/DOI metadata confirms the exact title, full author list, venue, and paper URL; a paper-specific code release is not asserted."
+      }
+    },
+    "agentmer2025": {
+      "audit_entry": 53,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1145/3746027.3762011",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Zhengqin Lai, Zhilin Zhu, Xiaopeng Hong, Yaowei Wang"
+      }
+    },
+    "fires2025": {
+      "audit_entry": 54,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://aclanthology.org/2025.findings-emnlp.70/",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "title": "Flexible Thinking for Multimodal Emotional Support Conversation via Reinforcement Learning",
+        "authors": "Fanfan Wang, Xiangqing Shen, Jianfei Yu, Rui Xia"
+      }
+    },
+    "mermaid2025": {
+      "audit_entry": 55,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.18653/v1/2025.emnlp-main.1252",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Zhongyu Yang, Junhao Song, Siyang Song, Wei Pang, Yingfang Yuan"
+      }
+    },
+    "cera2026": {
+      "audit_entry": 59,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1145/3805622.3810634",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Kejun Liu, Yuanyuan Liu, Ke Wang, Jiahao Zhang, Lei Xu, Chang Tang, Zhe Chen, Yibing Zhan"
+      }
+    },
+    "rha2026erv": {
+      "audit_entry": 60,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1609/aaai.v40i3.37184",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Hyeongseop Rha, Jeong Hun Yeo, Yeonju Kim, Yong Man Ro"
+      }
+    },
+    "zhao2026emotionreasoner": {
+      "audit_entry": 61,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1109/taffc.2026.3700274",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Sicheng Zhao, Hongrui Zhang, Daiqing Wu, Duo Huang, Weicheng Hong, Jianyang Sun, Yifeng Chen, Yu Zhou, Guiguang Ding",
+        "venue": "IEEE Transactions on Affective Computing"
+      }
+    },
+    "wu2026facialr1": {
+      "audit_entry": 62,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1609/aaai.v40i32.39906",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Jiulong Wu, Yucheng Shen, Lingyong Yan, Haixin Sun, Deguo Xia, Jizhou Huang, Min Cao",
+        "venue": "AAAI 2026"
+      }
+    },
+    "luo2026msathinker": {
+      "audit_entry": 65,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://arxiv.org/abs/2604.00013",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "title": "C2F-Thinker: Coarse-to-Fine Reasoning with Hint-Guided Reinforcement Learning for Multimodal Sentiment Analysis",
+        "key_boundary_or_caveat": "The official arXiv title is C2F-Thinker; model backbone details and complete ID/OOD tables still require full-text review, and the arXiv timestamp remains inconsistent with the 2604 ID."
+      }
+    },
+    "han_merr1": {
+      "audit_entry": 67,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://arxiv.org/abs/2606.27652v1",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Zhiyuan Han, Beier Zhu, Wenwen Tong, Chengwei Qin, Xinyi Wang, Jiayu Zhang, Jiangnan Chen, Hewei Guo, Dongchuan Ran, Lewei Lu, Xun Yang",
+        "venue": "arXiv"
+      }
+    },
+    "guo2024mplmm": {
+      "audit_entry": 68,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.18653/v1/2024.acl-long.94",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Zirun Guo, Tao Jin, Zhou Zhao"
+      }
+    },
+    "mosear2025": {
+      "audit_entry": 69,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1145/3746027.3754856",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Zhiyuan Han, Beier Zhu, Yanlong Xu, Peipei Song, Xun Yang"
+      }
+    },
+    "he2026ebmc": {
+      "audit_entry": 73,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/He_Enhance-then-Balance_Modality_Collaboration_for_Robust_Multimodal_Sentiment_Analysis_CVPR_2026_paper.pdf",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Kang He, Yuzhe Ding, Xinrong Wang, Fei Li, Chong Teng, Donghong Ji"
+      }
+    },
+    "liu2026fine": {
+      "audit_entry": 74,
+      "verdict": "MINOR",
+      "evidence_url": "https://ojs.aaai.org/index.php/AAAI/article/view/37176",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "doi": "10.1609/aaai.v40i3.37176"
+      }
+    },
+    "midas2026": {
+      "audit_entry": 75,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1109/tpami.2026.3713694",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Yuhua Wen, Yingying Zhou, Qifei Li, Yingming Gao, Zhengqi Wen, Jianhua Tao, Ya Li"
+      }
+    },
+    "qamoe2026": {
+      "audit_entry": 77,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.18653/v1/2026.acl-long.1461",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Yitong Zhu, Yuxuan Jiang, Guanxuan Jiang, Bojing Hou, Peng Yuan Zhou, Ge Lin, Yuyang Wang",
+        "venue": "ACL 2026"
+      }
+    },
+    "huang2026rcap": {
+      "audit_entry": 78,
+      "verdict": "MINOR",
+      "evidence_url": "https://ojs.aaai.org/index.php/AAAI/article/view/39349",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "doi": "10.1609/aaai.v40i26.39349"
+      }
+    },
+    "he2026ucea": {
+      "audit_entry": 81,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://aclanthology.org/2026.findings-acl.260/",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Kang He, Yuzhe Ding, Rao Fu, Yukang Feng, Kaipeng Zhang, Yiming Liu, Fei Li, Chong Teng, Donghong Ji",
+        "doi": "10.18653/v1/2026.findings-acl.260"
+      }
+    },
+    "peng_beyond_invariance": {
+      "audit_entry": 83,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://arxiv.org/abs/2610.21403v2",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Guimin Hu, Qiwei Peng, Boyan Xu, Ruichu Cai",
+        "venue": "arXiv"
+      }
+    },
+    "liu_fsrf": {
+      "audit_entry": 84,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1109/icme59968.2025.11210154",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "year": 2025,
+        "venue": "IEEE International Conference on Multimedia and Expo (ICME) 2025"
+      }
+    },
+    "zhang2024analytic_ctta": {
+      "audit_entry": 85,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1145/3746027.3755545",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Yufei Zhang, Yicheng Xu, Hongxin Wei, Zhiping Lin, Xiaofeng Zou, Cen Chen, Huiping Zhuang",
+        "year": 2025,
+        "venue": "ACM MM 2025"
+      }
+    },
+    "tracestreaming2026": {
+      "audit_entry": 94,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://aclanthology.org/2026.emnlp-main.554/",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "title": "Emotion Understanding in Streaming Video with Trajectory-Aware Reliability",
+        "authors": "Qingsong Wang, Qigong Lei, Zitong Wang, Bohan Yu, Zhiang Dong, Jian Liu, Weiqiang Wang, Chang Yao, Jingyuan Chen",
+        "key_boundary_or_caveat": "Crossref confirms the exact EMNLP 2026 title and DOI; TRACE-Streaming is not part of the official paper title."
+      }
+    },
+    "eanet2026": {
+      "audit_entry": 95,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://ieeexplore.ieee.org/document/11175556/",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "title": "EaNet: Enhanced Multimodal Awareness Alignment Network for Multimodal Aspect-Based Sentiment Analysis",
+        "authors": "Aoqiang Zhu, Min Hu, Xiaohua Wang, Yan Xing, Yiming Tang, Jiaoyun Yang",
+        "doi": "10.1109/TAFFC.2025.3612991",
+        "key_boundary_or_caveat": "Primary IEEE/DOI metadata confirms the exact title and full author list; clean absolute F1 values still require direct PDF/table review."
+      }
+    },
+    "madsc2026": {
+      "audit_entry": 96,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://oro.open.ac.uk/109854/",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "title": "MADSC: Aspect-aware description and calibrated alignment for unified Multimodal Aspect-Based Sentiment Analysis",
+        "authors": "Tianyu Zhao, Ling-Ang Meng, Dawei Song",
+        "doi": "10.1016/j.patcog.2026.113712",
+        "key_boundary_or_caveat": "DOI and Crossref metadata confirm the exact title, full author list, year, and venue in Pattern Recognition; numerical scores still require direct table review.",
+        "venue": "Pattern Recognition"
+      }
+    },
+    "symmetry2026lvlm": {
+      "audit_entry": 97,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.3390/sym18091467",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "title": "Parameter-Efficient Adaptation and Benchmarking of Large Vision-Language Models for Multimodal Aspect-Based Sentiment Analysis",
+        "authors": "Ismail Ifakir, El Habib Nfaoui, Abderrahim Zannou",
+        "doi": "10.3390/sym18091467",
+        "key_boundary_or_caveat": "MDPI metadata confirms the exact title and full author list; Table 3/4 scores still require direct table review."
+      }
+    },
+    "dimasr2026xlmr": {
+      "audit_entry": 98,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://arxiv.org/abs/2604.08923",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "title": "NCL-BU at SemEval-2026 Task 3: Fine-tuning XLM-RoBERTa for Multilingual Dimensional Sentiment Regression"
+      }
+    },
+    "yu2026dimabsa": {
+      "audit_entry": 99,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://aclanthology.org/2026.semeval-1.452/",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Liang-Chih Yu, Jonas Becker, Shamsuddeen Hassan Muhammad, Idris Abdulmumin, Lung-Hao Lee, Ying-Lung Lin, Jin Wang, Jan Philip Wahle, Terry Ruas, Natalia Loukachevitch, Alexander Panchenko, Ilseyar Alimova, Lilian Wanzare, Nelson Odhiambo, Bela Gipp, Kai-Wei Chang, Saif M. Mohammad"
+      }
+    },
+    "narendiran_gcmf": {
+      "audit_entry": 100,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1109/access.2025.3613694",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "B. S. Narendiran, Srividya, N. Sumith",
+        "year": 2025,
+        "venue": "IEEE Access"
+      }
+    },
+    "semcap_mabsa": {
+      "audit_entry": 101,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1007/978-981-96-6599-0_16",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Jun Cao, Jiyi Li, Ziwei Yang, Renjie Zhou",
+        "year": 2025,
+        "venue": "Neural Information Processing (LNCS)",
+        "key_boundary_or_caveat": "Springer DOI metadata confirms the exact title, full author list, year, and venue; benchmark F1 scores still require direct table review."
+      }
+    },
+    "jia2026conflict": {
+      "audit_entry": 103,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1609/aaai.v40i27.39385",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Yifan Jia, Yuntao Du, Kailin Jiang, Yuyang Liang, Qihan Ren, Yi Xin, Rui Yang, Fenze Feng, MingCai Chen, Hengyang Lu, Haozhe Wang, Xiaoye Qu, Qian Li, Dongrui Liu"
+      }
+    },
+    "merbench": {
+      "audit_entry": 108,
+      "verdict": "MISMATCH",
+      "evidence_url": "https://doi.org/10.1109/TPAMI.2026.3653457",
+      "metadata_source": "Independent paper-source audit (2026-12-21); primary publisher/arXiv metadata",
+      "verified_date": "2026-12-21",
+      "fields": {
+        "authors": "Zheng Lian, Licai Sun, Yong Ren, Hao Gu, Haiyang Sun, Lan Chen, Bin Liu, Jianhua Tao",
+        "year": 2026,
+        "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+        "key_boundary_or_caveat": "Categorical MER benchmark rather than CMU-MOSI/MOSEI continuous MSA; DOI metadata verifies the year and venue, while the task mismatch remains the key boundary."
+      }
+    }
+  }
+}

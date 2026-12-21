@@ -66,7 +66,7 @@
 | C2 Prompting, ICL, Zero-Shot & Few-Shot | 6 | MAF, Wu-ICML25, Lu-PRICAI24, FMSA, U-ACS, Wu-ICLR26 | GPT-4o/DeepSeek-R1 在 MOSI/MOSEI 上的独立零样本评测表 |
 | C3 Frozen-LLM Adapters, Plugins & PEFT/LoRA | 8 | MSE-Adapter, MGSI, MVFA, SentiLLM, Prototype-as-Prompt, OmniReadout, LSMA, MEERA | LAPM-RA, LLM-Harmony（仅确认 2026, 10(9) 刊期与 DOI）, VLCLNet |
 | C4 End-to-End Fine-Tuned MLLMs & Omni-Modal | 6 | Emotion-LLaMA, AffectGPT, EmoChat, Omni-Emotion, Light-MER, SECap | Emotion-LLaMAv2, Nano-EmoX（CVPR 2026）, OneEmo, Qwen-Audio/SALMONN（通用基座） |
-| C5 Reasoning, CoT, Distillation, Explanation & RL | 9 | MulCoT-RD, MSA-Thinker, FRSR, MER-R1, AffectGPT-R1, Facial-R1, EmotionReasoner, ERV, ACER | ERAS Benchmark / Concept-Guided RL（2026-11 会议提及）, AlignCap/FIRES/MultiMood |
+| C5 Reasoning, CoT, Distillation, Explanation & RL | 9 | MulCoT-RD, C2F-Thinker, FRSR, MER-R1, AffectGPT-R1, Facial-R1, EmotionReasoner, ERV, ACER | ERAS Benchmark / Concept-Guided RL（2026-11 会议提及）, AlignCap/FIRES/MultiMood |
 | C6 Robustness, Missing Modality, Noise & Shortcut | 14 | CoVeR, TIE, MoLAN, CMPL, UCEA, RCAP, EBMC, MPLMM, MIDAS, FINE, SemMSA, CMC, QA-MoE, FSRF | TF-Mamba（2025）, Robust-MSA（AAAI 2023）, MRCF（未检索到）、DAMME（未核实） |
 | C7 Efficiency, TTA, Calibration & Continual | 7 | TTA-MSA, Smoothing-the-Shift, Continual-Prompt, MM-TTA-Decouple, EmoCaliber, Co-SA, GSB | LA-GCA-UOT（Entropy 2026）, Beyond Sharpness（通用 CL，AAAI 2026）, 零回放持续 LLM-MSA 专文 |
 | C8 MABSA, Sarcasm & Image-Text LLM-MSA | 7 | EaNet, MADSC, SemCap, Symmetry26-LVLM, DimABSA（邻近纯文本）, DimASR-XLMR（邻近纯文本）, GCMF | 经典 MABSA（TomBERT, ESAFN, CapTrBERT, JML, VLP-MABSA, CMMT, AoM, AETS, MABSA-RL, DEQA, CLAMP）；多模态讽刺 TOMM 2026 |
@@ -743,7 +743,7 @@
     "id": "luo2026msathinker",
     "category": "C5",
     "secondary_categories": [],
-    "title": "MSA-Thinker: Discrimination-Calibration Reasoning with Hint-Guided Reinforcement Learning for Multimodal Sentiment Analysis",
+    "title": "C2F-Thinker: Coarse-to-Fine Reasoning with Hint-Guided Reinforcement Learning for Multimodal Sentiment Analysis",
     "authors": "Miaosen Luo, Zhenhao Yang, Jieshen Long, Jinghu Sun, Yichu Liu, Sijie Mai",
     "year": 2026,
     "venue": "arXiv",
@@ -1778,7 +1778,7 @@
 11. **Lin et al. (NLPCC 2026 / `arXiv:2608.16201`)** — *MGSI*（多粒度时序结构编码 + 冻结 LLM 伪 token）。
 12. **Zhao et al. (CVPR 2026 Highlight)** — *Prototype-as-Prompt*（情感原型提示驱动 LLM）。
 13. **Shangguan et al. (Findings ACL 2026, `arXiv:2508.05234`)** — *MulCoT-RD*（教师-助教-学生 CoT 蒸馏至 3B）。
-14. **Luo et al. (`arXiv:2604.00013`, 2026)** — *MSA-Thinker*（Hint-GRPO 解决连续情感 RL 稀疏奖励）。
+14. **Luo et al. (`arXiv:2604.00013`, 2026)** — *C2F-Thinker*（Hint-GRPO 解决连续情感 RL 稀疏奖励）。
 15. **Xu et al. (Findings ACL 2026, `arXiv:2508.09145`)** — *MoLAN / MoLAN+*（模态感知分块动态去噪）。
 16. **CoVeR (`arXiv:2611.20349`, 2026-11)** — *Words Speak Louder?*（语言捷径诊断基准 MR-Bench-A/H 与 LS/NS 权衡）。
 
@@ -1954,7 +1954,7 @@
 }
 
 @article{luo2026msathinker,
-  title={MSA-Thinker: Discrimination-Calibration Reasoning with Hint-Guided Reinforcement Learning for Multimodal Sentiment Analysis},
+  title={C2F-Thinker: Coarse-to-Fine Reasoning with Hint-Guided Reinforcement Learning for Multimodal Sentiment Analysis},
   author={Luo, Miaosen and Yang, Zhenhao and Long, Jieshen and Sun, Jinghu and Liu, Yichu and Mai, Sijie},
   journal={arXiv preprint arXiv:2604.00013},
   year={2026}
