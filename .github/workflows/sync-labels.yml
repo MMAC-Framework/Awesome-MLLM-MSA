@@ -49,7 +49,7 @@ jobs:
               method="GET",
           )
           with urllib.request.urlopen(existing_request, timeout=20) as response:
-              existing = {label["name"] for label in json.loads(response.read().decode("utf-8"))}
+              existing = {label["name"]: label for label in json.loads(response.read().decode("utf-8"))}
           for name, config in labels.items():
               payload = json.dumps({
                   "name": name,
@@ -57,6 +57,9 @@ jobs:
                   "description": config["description"],
               }).encode("utf-8")
               if name in existing:
+                  if existing[name].get("color", "").upper() == config["color"].upper() and existing[name].get("description", "") == config["description"]:
+                      print(f"unchanged {name}")
+                      continue
                   path = f"{base}/{urllib.parse.quote(name, safe='')}"
                   request = urllib.request.Request(path, data=payload, headers=headers, method="PATCH")
                   urllib.request.urlopen(request, timeout=20).read()
