@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" role="img" aria-labelledby="title desc">
+  <title id="title">Automated contribution pipeline</title>
+  <desc id="desc">Issue forms or weekly arXiv radar feed maintainer approval, a bot pull request, CI protocol audit, and auto-rendered documentation.</desc>
+  <rect width="1200" height="220" rx="18" fill="#F8FAFC"/>
+  <g opacity=".06" stroke="#3730A3">
+    <path d="M0 44H1200M0 88H1200M0 132H1200M0 176H1200"/>
+    <path d="M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220M360 0V220M420 0V220M480 0V220M540 0V220M600 0V220M660 0V220M720 0V220M780 0V220M840 0V220M900 0V220M960 0V220M1020 0V220M1080 0V220M1140 0V220"/>
+  </g>
+  <text x="44" y="41" fill="#0F172A" font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Human-reviewed automation</text>
+  <g font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, sans-serif">
+    <g transform="translate(44 70)">
+      <rect width="236" height="102" rx="14" fill="#EEF2FF" stroke="#C7D2FE"/>
+      <rect x="18" y="20" width="28" height="28" rx="7" fill="#3730A3"/>
+      <path d="M26 34H38M32 28V40" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="58" y="40" fill="#312E81" font-size="16" font-weight="700">Issue form / radar</text>
+      <text x="18" y="70" fill="#475569" font-size="13">Structured paper or benchmark</text>
+      <text x="18" y="88" fill="#475569" font-size="13">candidate; no auto-merge.</text>
+    </g>
+    <g transform="translate(318 70)">
+      <rect width="236" height="102" rx="14" fill="#F0FDFA" stroke="#99F6E4"/>
+      <rect x="18" y="20" width="28" height="28" rx="7" fill="#0D9488"/>
+      <path d="M25 34L31 40L40 29" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="58" y="40" fill="#115E59" font-size="16" font-weight="700">Maintainer audit</text>
+      <text x="18" y="70" fill="#475569" font-size="13">Adds approved-for-pr after</text>
+      <text x="18" y="88" fill="#475569" font-size="13">source and protocol review.</text>
+    </g>
+    <g transform="translate(592 70)">
+      <rect width="236" height="102" rx="14" fill="#FFFBEB" stroke="#FDE68A"/>
+      <rect x="18" y="20" width="28" height="28" rx="7" fill="#D97706"/>
+      <path d="M27 32H37M27 38H37M27 44H34" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="58" y="40" fill="#92400E" font-size="16" font-weight="700">Bot PR + CI</text>
+      <text x="18" y="70" fill="#475569" font-size="13">JSON validation, schema, tests,</text>
+      <text x="18" y="88" fill="#475569" font-size="13">BibTeX, YAML and SVG checks.</text>
+    </g>
+    <g transform="translate(866 70)">
+      <rect width="286" height="102" rx="14" fill="#F1F5F9" stroke="#CBD5E1"/>
+      <rect x="18" y="20" width="28" height="28" rx="7" fill="#475569"/>
+      <path d="M26 29H38V41H26ZM32 35H44" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="58" y="40" fill="#1E293B" font-size="16" font-weight="700">Render + publish</text>
+      <text x="18" y="70" fill="#475569" font-size="13">README, category pages, reading</text>
+      <text x="18" y="88" fill="#475569" font-size="13">path and endpoint stats stay synced.</text>
+    </g>
+    <g fill="none" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M286 121H310M302 113L310 121L302 129"/>
+      <path d="M560 121H584M576 113L584 121L576 129"/>
+      <path d="M834 121H858M850 113L858 121L850 129"/>
+    </g>
+  </g>
+  <text x="44" y="199" fill="#64748B" font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="12">Unverified radar results remain staging candidates. Human maintainers decide what enters the curated corpus.</text>
+</svg>

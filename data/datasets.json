@@ -1,0 +1,443 @@
+[
+  {
+    "id": "ch_sims",
+    "name": "CH-SIMS",
+    "year": 2020,
+    "conference": "2020 / ACL 2020",
+    "language": "ZH",
+    "modalities": [
+      "text",
+      "audio",
+      "video"
+    ],
+    "scale": "1368 / 456 / 457 (2281 total; 60 raw videos)",
+    "label_schema": "多模态 + 独立单模态 `[-1, 1]`",
+    "download_url": "https://github.com/thuiar/MMSA",
+    "is_multimodal": true,
+    "caveats": "可切分语义一致（Dmsc）与冲突（Dmsi）子集；二分类常为 `≤0 vs >0` Source: Entropy 2025, 27(8):834 Table 2.",
+    "verification_status": "structured"
+  },
+  {
+    "id": "ch_simsv2",
+    "name": "CH-SIMSv2（v2.0）",
+    "year": 2022,
+    "conference": "2022 / ACM ICMI 2022",
+    "language": "ZH",
+    "modalities": [
+      "text",
+      "audio",
+      "video"
+    ],
+    "scale": "4,403 有标注（2,722/647/1,034）+ 10,161 无标注，11 类日常场景",
+    "label_schema": "多模态 + 独立单模态 `[-1, 1]`",
+    "download_url": "https://huggingface.co/datasets/THUIAR/MMLA-Datasets",
+    "is_multimodal": true,
+    "caveats": "**文献勘误**：有 ACL 2025 论文误写为“2121 段”（疑混淆增量 `4,403-2,281=2,122` 与总量）",
+    "verification_status": "structured"
+  },
+  {
+    "id": "cherma",
+    "name": "CHERMA",
+    "year": null,
+    "conference": null,
+    "language": "zh",
+    "modalities": [
+      "text",
+      "audio",
+      "video"
+    ],
+    "scale": null,
+    "label_schema": "discrete emotions (ERC)",
+    "download_url": null,
+    "is_multimodal": true,
+    "caveats": "缺规模与官网 URL 核验 Cited via MSE-Adapter (Sun et al.); exact year, counts, and download URL not verified.",
+    "verification_status": "needs-pass2"
+  },
+  {
+    "id": "cmu_mosei",
+    "name": "CMU-MOSEI",
+    "year": 2018,
+    "conference": "2018 / ACL 2018",
+    "language": "EN",
+    "modalities": [
+      "text",
+      "audio",
+      "video"
+    ],
+    "scale": "16326 / 1871 / 4659 (22856 total; 23453 raw clips in 3228 videos, 1000 speakers)",
+    "label_schema": "连续 `[-3, 3]` + 离散情感",
+    "download_url": "https://github.com/thuiar/MMSA",
+    "is_multimodal": true,
+    "caveats": "同样受 COVAREP/Facet 与 BERT/GloVe 特征版本混杂影响 Discrepancy between 23,453 raw annotated clips and 22,856 standard split sum. Source: Entropy 2025, 27(8):834 Table 2.",
+    "verification_status": "structured"
+  },
+  {
+    "id": "cmu_mosei_ood",
+    "name": "CMU-MOSEI-OOD",
+    "year": 2025,
+    "conference": "Science Data Bank V1",
+    "language": "en",
+    "modalities": [
+      "text",
+      "audio",
+      "video"
+    ],
+    "scale": null,
+    "label_schema": "OOD test partitions for Acc-2 (CMU-MOSEI*) and Acc-7 (CMU-MOSEI**)",
+    "download_url": "https://cstr.cn/31253.11.sciencedb.j00133.00608",
+    "is_multimodal": true,
+    "caveats": "Constructed via adaptive simulated annealing to shift word-emotion correlation.",
+    "verification_status": "needs-pass2"
+  },
+  {
+    "id": "cmu_mosi",
+    "name": "CMU-MOSI",
+    "year": 2016,
+    "conference": "2016（Zadeh et al.）",
+    "language": "EN",
+    "modalities": [
+      "text",
+      "audio",
+      "video"
+    ],
+    "scale": "1284 / 229 / 686 (2199 total; 93 vlogs; 89 speakers)",
+    "label_schema": "连续 `[-3, 3]`",
+    "download_url": "https://github.com/thuiar/MMSA",
+    "is_multimodal": true,
+    "caveats": "规模小；历史特征有 GloVe 与 BERT 两版混用；Has-0/Non-0 口径分化 Source: Entropy 2025, 27(8):834 Table 2.",
+    "verification_status": "structured"
+  },
+  {
+    "id": "emoworld_130k",
+    "name": "EmoWorld-130K",
+    "year": 2026,
+    "conference": "arXiv:2608.06013",
+    "language": null,
+    "modalities": [
+      "text",
+      "audio",
+      "video"
+    ],
+    "scale": "130K (implied by name; split breakdown null)",
+    "label_schema": "multi-task emotion perception, understanding, and interaction",
+    "download_url": "https://github.com/waHAHJIAHAO/OneEmo",
+    "is_multimodal": true,
+    "caveats": "Requires conversion into ms-swift multimodal message format.",
+    "verification_status": "structured"
+  },
+  {
+    "id": "iemocap",
+    "name": "IEMOCAP",
+    "year": null,
+    "conference": null,
+    "language": "en",
+    "modalities": [
+      "text",
+      "audio",
+      "video"
+    ],
+    "scale": null,
+    "label_schema": "categorical emotions (>=3 annotators) + SAMs",
+    "download_url": null,
+    "is_multimodal": true,
+    "caveats": "同上；表演数据域分布异于 YouTube 独白 Acted dyadic conversations (domain differs from YouTube monologues); exact counts and USC URL not verified in excerpt.",
+    "verification_status": "needs-pass2"
+  },
+  {
+    "id": "masad",
+    "name": "MASAD",
+    "year": null,
+    "conference": null,
+    "language": null,
+    "modalities": [
+      "image",
+      "text"
+    ],
+    "scale": null,
+    "label_schema": "binary {negative, positive} aspect-level",
+    "download_url": null,
+    "is_multimodal": true,
+    "caveats": "仅在 Symmetry 2026 研究中核验存在，缺规模与官网链接 Exact counts, year, and URL not verified.",
+    "verification_status": "needs-pass2"
+  },
+  {
+    "id": "mc_eiu",
+    "name": "MC-EIU",
+    "year": null,
+    "conference": null,
+    "language": null,
+    "modalities": [
+      "text",
+      "audio",
+      "video"
+    ],
+    "scale": null,
+    "label_schema": "joint emotion and intent understanding",
+    "download_url": null,
+    "is_multimodal": true,
+    "caveats": "Reference name only; exact stats and URL not verified.",
+    "verification_status": "needs-pass2"
+  },
+  {
+    "id": "meld",
+    "name": "MELD",
+    "year": 2018,
+    "conference": "arXiv:1810.02508",
+    "language": "en",
+    "modalities": [
+      "text",
+      "audio",
+      "video"
+    ],
+    "scale": ">1400 dialogues, >13000 utterances (exact 13708 / train-dev-test counts not in excerpt)",
+    "label_schema": "discrete emotions (3 annotators watching video) + 3-class sentiment (pos/neg/neu)",
+    "download_url": "https://github.com/declare-lab/MELD",
+    "is_multimodal": true,
+    "caveats": "属 ERC 邻近任务，不可与 MOSI/MOSEI 回归榜混排 GPL-3.0; Friends sitcom multi-party dialogues; 89 utterances (11 dialogues) dropped on full disagreement; original EmotionLines text-only Fleiss kappa = 0.34.",
+    "verification_status": "needs-pass2"
+  },
+  {
+    "id": "mer_2023",
+    "name": "MER2023",
+    "year": 2023,
+    "conference": "2023 / MER Challenge",
+    "language": null,
+    "modalities": [
+      "text",
+      "audio",
+      "video"
+    ],
+    "scale": null,
+    "label_schema": "多标签 / 鲁棒 / 半监督情绪",
+    "download_url": "https://huggingface.co/datasets/MERChallenge/MER2023",
+    "is_multimodal": true,
+    "caveats": "严格 EULA：仅限学术研究，禁止修改或再上传样本",
+    "verification_status": "needs-pass2"
+  },
+  {
+    "id": "mer_2024",
+    "name": "MER2024",
+    "year": 2024,
+    "conference": "2024 / MER Challenge",
+    "language": null,
+    "modalities": [
+      "text",
+      "audio",
+      "video"
+    ],
+    "scale": null,
+    "label_schema": "半监督 / 噪声鲁棒 / 开放词汇（OV-MER）",
+    "download_url": "https://huggingface.co/datasets/MERChallenge/MER2024",
+    "is_multimodal": true,
+    "caveats": "同上 EULA 限制",
+    "verification_status": "needs-pass2"
+  },
+  {
+    "id": "mer_2025",
+    "name": "MER2025",
+    "year": 2025,
+    "conference": "2025 / MER Challenge",
+    "language": null,
+    "modalities": [
+      "text",
+      "audio",
+      "video"
+    ],
+    "scale": null,
+    "label_schema": "当情感计算遇上 LLM",
+    "download_url": "https://huggingface.co/datasets/MERChallenge/MER2025",
+    "is_multimodal": true,
+    "caveats": "同上 EULA 限制",
+    "verification_status": "needs-pass2"
+  },
+  {
+    "id": "mer_2026",
+    "name": "MER2026",
+    "year": 2026,
+    "conference": "2026 / MER Challenge",
+    "language": null,
+    "modalities": [
+      "text",
+      "audio",
+      "video"
+    ],
+    "scale": null,
+    "label_schema": "从判别式识别到生成式理解",
+    "download_url": "https://huggingface.co/datasets/MERChallenge/MER2026",
+    "is_multimodal": true,
+    "caveats": "同上 EULA 限制",
+    "verification_status": "needs-pass2"
+  },
+  {
+    "id": "merr",
+    "name": "MERR",
+    "year": 2024,
+    "conference": "2024 / NeurIPS 2024",
+    "language": null,
+    "modalities": [
+      "text",
+      "audio",
+      "video"
+    ],
+    "scale": "28,618 粗粒度 + 4,487 细粒度标注",
+    "label_schema": "情绪类别 + 自然语言解释 + AU/峰值",
+    "download_url": "https://github.com/ZebangCheng/Emotion-LLaMA",
+    "is_multimodal": true,
+    "caveats": "面向 MER 推理；MER-Factory 已内置其格式导出",
+    "verification_status": "structured"
+  },
+  {
+    "id": "mmeverse",
+    "name": "MMEVerse",
+    "year": 2026,
+    "conference": "arXiv:2601.16449",
+    "language": null,
+    "modalities": [
+      "text",
+      "audio",
+      "video"
+    ],
+    "scale": "130k training clips / 36k testing clips across 18 evaluation benchmarks (12 aggregated datasets)",
+    "label_schema": "unified multimodal descriptions (audio, visual clues, AUs) + categorical emotions",
+    "download_url": "https://github.com/ooochen-30/Emotion-LLaMA-v2",
+    "is_multimodal": true,
+    "caveats": "Original train splits -> MMEVerse-Train; val/test -> MMEVerse-Bench. Scale corrected by the Dec 20, 2026 manual spot-check.",
+    "verification_status": "structured"
+  },
+  {
+    "id": "mr_bench_a",
+    "name": "MR-Bench-A",
+    "year": 2026,
+    "conference": "arXiv:2611.20349",
+    "language": "en/zh",
+    "modalities": [
+      "text",
+      "audio",
+      "video"
+    ],
+    "scale": "Every test sample of CMU-MOSI, CMU-MOSEI, CH-SIMS, CH-SIMSv2",
+    "label_schema": "LS vs NS typed via unimodal confidence |u| >= kappa (0.2 on [-1,1]; 0.5 on [-3,3])",
+    "download_url": "https://peacelwh.github.io/CoVeR/",
+    "is_multimodal": true,
+    "caveats": "Diagnostic partition overlaid on existing test sets.",
+    "verification_status": "structured"
+  },
+  {
+    "id": "mr_bench_h",
+    "name": "MR-Bench-A / MR-Bench-H",
+    "year": 2026,
+    "conference": "2026-11 / `arXiv:2611.20349`",
+    "language": "多源（含 EN/ZH）",
+    "modalities": [
+      "text",
+      "audio",
+      "video"
+    ],
+    "scale": "A：标注 MOSI/MOSEI/SIMS/SIMSv2 测试集；H：900 人工核验剪辑（620 LS + 280 NS，7 来源）",
+    "label_schema": "语言捷径（LS）vs 非捷径（NS）分层",
+    "download_url": "https://peacelwh.github.io/CoVeR/",
+    "is_multimodal": true,
+    "caveats": "基于单模态判断阈值 `κ`（`[-1,1]` 上 `0.2`，`[-3,3]` 上 `0.5`）划分",
+    "verification_status": "structured"
+  },
+  {
+    "id": "msmsa_sm_dataset",
+    "name": "MSMSA-SM-Dataset",
+    "year": null,
+    "conference": null,
+    "language": null,
+    "modalities": [
+      "`null`（社交媒体小样本）"
+    ],
+    "scale": null,
+    "label_schema": "社交媒体多模态情感",
+    "download_url": "https://github.com/ttrikn/MSMSA-SM",
+    "is_multimodal": true,
+    "caveats": "缺语言/模态明细/总量/许可信息",
+    "verification_status": "needs-pass2"
+  },
+  {
+    "id": "mvsa_multiple",
+    "name": "MVSA-Multiple",
+    "year": null,
+    "conference": null,
+    "language": "EN",
+    "modalities": [
+      "image",
+      "text"
+    ],
+    "scale": "13,619 train / 1,702 dev / 1,702 test（合计 17,023）",
+    "label_schema": "极性分类（评估常报 Weighted-F1）",
+    "download_url": null,
+    "is_multimodal": true,
+    "caveats": "同上",
+    "verification_status": "structured"
+  },
+  {
+    "id": "mvsa_single",
+    "name": "MVSA-Single",
+    "year": null,
+    "conference": null,
+    "language": "EN",
+    "modalities": [
+      "image",
+      "text"
+    ],
+    "scale": "3,608 train / 451 dev / 452 test（合计 4,511）",
+    "label_schema": "极性分类（评估常报 Weighted-F1）",
+    "download_url": null,
+    "is_multimodal": true,
+    "caveats": "需区分 MulCoT-RD（Liu et al. 2024 预处理）与早期划分",
+    "verification_status": "structured"
+  },
+  {
+    "id": "semeval2026_dimabsa",
+    "name": "SemEval-2026 Task 3（DimABSA）",
+    "year": 2026,
+    "conference": "2026 / SemEval-2026",
+    "language": "eng/zho/jpn/rus/tat/ukr",
+    "modalities": [
+      "仅文本（非多模态）"
+    ],
+    "scale": "`null`（多域：laptop/restaurant/finance/hotel）",
+    "label_schema": "连续效价-唤醒度 VA `[1.00, 9.00]`",
+    "download_url": "https://www.codabench.org/competitions/10918/",
+    "is_multimodal": false,
+    "caveats": "**重要核验**：非多模态基准，仅作连续维度情感邻近参考",
+    "verification_status": "structured"
+  },
+  {
+    "id": "twitter_2015",
+    "name": "Twitter-2015",
+    "year": 2019,
+    "conference": "2019（Yu & Jiang）",
+    "language": "EN",
+    "modalities": [
+      "image",
+      "text"
+    ],
+    "scale": "3,179 train / 1,122 dev / 1,037 test（合计 5,338）",
+    "label_schema": "方面级 `{neg, neu, pos}`",
+    "download_url": null,
+    "is_multimodal": true,
+    "caveats": "评估易混 `MABSA (P/R/F1)` 与 `MASC (Acc/Macro-F1)`；图像噪声大",
+    "verification_status": "structured"
+  },
+  {
+    "id": "twitter_2017",
+    "name": "Twitter-2017",
+    "year": 2019,
+    "conference": "2019（Yu & Jiang）",
+    "language": "EN",
+    "modalities": [
+      "image",
+      "text"
+    ],
+    "scale": "3,562 train / 1,176 dev / 1,234 test（合计 5,972）",
+    "label_schema": "方面级 `{neg, neu, pos}`",
+    "download_url": null,
+    "is_multimodal": true,
+    "caveats": "同上；评估报 Macro-F1 而非 Weighted-F1",
+    "verification_status": "structured"
+  }
+]

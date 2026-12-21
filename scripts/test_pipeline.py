@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""Offline-safe tests for schemas, issue parsing, radar dedup, and repository syntax."""
+
+from __future__ import annotations
+
+import copy
+import json
+import sys
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import yaml
+from jsonschema import Draft202012Validator, FormatChecker
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import arxiv_radar
+import issue_to_pr
+import render_readme
+import validate
+
+
+def load(relative: str):
+    return json.loads((ROOT / relative).read_text(encoding="utf-8"))
+
+
+PAPER_ISSUE = """### Paper Title
+MSA-Thinker: Discrimination-Calibration Reasoning with Hint-Guided Reinforcement Learning for Multimodal Sentiment Analysis
+
+### Authors
+Luo, Miaosen; Yang, Zhenhao; Long, Jieshen; et al.
+
+### Category
+C5 — Reasoning, CoT, Distillation, Explanation & RL
+
+### Year
+2026
+
+### Venue
+arXiv preprint
+
+### Status
+Preprint
+
+### Paper URL
+https://arxiv.org/abs/2604.00013
+
+### arXiv ID
+2604.00013
+
+### GitHub Code URL
+_No response_
+
+### Paradigm
+Reasoning/CoT/RL
+
+### Backbone LLM / MLLM
+Qwen2.5
+
+### Non-text Encoders
+_No response_
+
+### Datasets
+CMU-MOSI, CMU-MOSEI
+
+### Alignment
+Not Stated
+
+### One-line Contribution
+Adds hint-guided RL for continuous multimodal sentiment reasoning.
+
+### Known Limitation or Caveat
+Reasoning-chain gold labels remain unavailable.
+
+### Aplus 云组会 Reading Session
+Session 12
+
+### Verification
+- [x] I checked the primary source and did not infer missing metadata, metrics, or protocols.
+- [x] I understand that repository contribution credit does not imply co-authorship of a paper.
+"""
+
+LEADERBOARD_ISSUE = """### Dataset
+CMU-MOSI
+
+### Task / Sub-track
+MOSI Aligned
+
+### Model
+Example-MSA
+
+### Year
+2026
+
+### Acc-2 Protocol
+Non-0
+
+### F1 Protocol
+Non-0
+
+### Metrics
+Acc-2=83.2; F1=82.9
+
+### Seed Count
+3
+
+### Primary Table Reference
+Table 2, PDF p.6
+
+### Primary Source URL
+https://example.org/paper
+
+### Protocol Notes
+BERT features; mean over seeds.
+
+### Verification
+- [x] I checked the metric directly against the cited primary table and page.
+"""
+
+
+class PipelineTests(unittest.TestCase):
+    def test_invalid_paper_is_rejected_by_schema(self):
+        paper = load("data/papers.json")[0]
+        invalid = copy.deepcopy(paper)
+        invalid.pop("title")
+        validator = Draft202012Validator(
+            load("schemas/paper.schema.json"),
+            format_checker=FormatChecker(),
+        )
+        self.assertTrue(list(validator.iter_errors(invalid)))
+
+    def test_protocol_missing_leaderboard_is_rejected(self):
+        boards = {
+            "schema_version": "1.0",
+            "last_updated": "2026-12-20",
+            "leaderboards": [
+                {
+                    "id": "bad-cmu",
+                    "dataset": "CMU-MOSI",
+                    "task": "Aligned",
+                    "metric": "Acc-2",
+                    "protocol": {
+                        "alignment": "Aligned",
+                        "f1_protocol": "Non-0",
+                        "seed_count": 1,
+                        "table_reference": "Table 1",
+                    },
+                    "rows": [
+                        {
+                            "model": "bad",
+                            "year": 2026,
+                            "metrics": {"acc2": 80.0},
+                            "seeds": 1,
+                            "source": "https://example.org/source",
+                        }
+                    ],
+                }
+            ],
+            "missing_modality_intramodal": [],
+            "pending_pass2": [],
+            "leaderboard_notes": {},
+        }
+        validator = Draft202012Validator(
+            load("schemas/leaderboard.schema.json"),
+            format_checker=FormatChecker(),
+        )
+        self.assertTrue(list(validator.iter_errors(boards)))
+
+    def test_add_paper_issue_form_parses_and_validates(self):
+        paper = issue_to_pr.paper_from_issue(PAPER_ISSUE, issue_number=42, hydrate=False)
+        self.assertEqual(paper["category"], "C5")
+        self.assertEqual(paper["arxiv_id"], "2604.00013")
+        self.assertEqual(paper["datasets"], ["CMU-MOSI", "CMU-MOSEI"])
+        validator = Draft202012Validator(load("schemas/paper.schema.json"))
+        self.assertFalse(list(validator.iter_errors(paper)))
+
+    def test_add_leaderboard_issue_form_parses_and_validates(self):
+        board = issue_to_pr.leaderboard_from_issue(LEADERBOARD_ISSUE, issue_number=43)
+        self.assertEqual(board["protocol"]["acc2_protocol"], "Non-0")
+        self.assertEqual(board["protocol"]["alignment"], "Aligned")
+        self.assertEqual(board["rows"][0]["seeds"], 3)
+        document = {
+            "schema_version": "1.0",
+            "last_updated": "2026-12-20",
+            "leaderboards": [board],
+            "missing_modality_intramodal": [],
+            "pending_pass2": [],
+            "leaderboard_notes": {},
+        }
+        validator = Draft202012Validator(load("schemas/leaderboard.schema.json"))
+        self.assertFalse(list(validator.iter_errors(document)))
+
+    def test_cmu_issue_without_acc2_protocol_is_rejected(self):
+        body = LEADERBOARD_ISSUE.replace("### Acc-2 Protocol\nNon-0", "### Acc-2 Protocol\nN/A")
+        with self.assertRaisesRegex(ValueError, "explicit Has-0 or Non-0"):
+            issue_to_pr.leaderboard_from_issue(body, issue_number=44)
+
+    def test_radar_deduplicates_ids_and_normalized_titles(self):
+        papers = [
+            {"arxiv_id": "2601.00001", "title": "Existing Paper: A Study"},
+        ]
+        seen = {
+            "arxiv_ids": ["2601.00002"],
+            "normalized_titles": ["ledger paper a survey"],
+        }
+        candidates = [
+            {"arxiv_id": "2601.00001", "title": "Different Display Title"},
+            {"arxiv_id": "2601.00002", "title": "Another Display Title"},
+            {"arxiv_id": "2601.00003", "title": "Ledger Paper: A Survey"},
+            {"arxiv_id": "2601.00004", "title": "Genuinely New MLLM-MSA Work"},
+        ]
+        filtered = arxiv_radar.filter_candidates(candidates, papers, seen)
+        self.assertEqual([item["arxiv_id"] for item in filtered], ["2601.00004"])
+
+    def test_pass2_merge_and_verified_overrides(self):
+        papers = load("data/papers.json")
+        by_id = {paper["id"]: paper for paper in papers}
+        self.assertEqual(len(papers), 109)
+        self.assertNotIn("mabsa_legacy_bridges", by_id)
+        self.assertEqual(
+            by_id["yang2025mseadapter"]["datasets"],
+            ["CMU-MOSEI", "MELD", "CH-SIMSv2", "CHERMA"],
+        )
+        self.assertEqual(by_id["hcgmoe2026"]["title"], "HCG-MoE: A Harsanyi Coalition Game Framework for Multimodal Sentiment Analysis")
+        self.assertEqual(by_id["semmsa2026"]["authors"], "Wenhao Li, Zhibin Wu, Chong Xiao, Qiangchang Wang")
+        self.assertEqual(by_id["nanoemox2026"]["title"], "Nano-EmoX: Unifying Multimodal Emotional Intelligence from Perception to Empathy")
+        self.assertEqual(by_id["oneemo2026"]["authors"], "Jiahao Huang, Zheng Lian, Jingyi Zhang, Zhide Chen, Xiaojiang Peng, Shaonan Wang")
+        self.assertEqual(by_id["affectagent2026"]["code_url"], "https://github.com/Wz1h1NG1/AffectAgent")
+        self.assertIn("seeds 1111, 1112, 1113", by_id["semmsa2026"]["protocol_notes"])
+
+    def test_leaderboard_isolation_and_full_cmu_tables(self):
+        boards = load("data/leaderboards.json")
+        complete = {board["id"]: board for board in boards["leaderboards"]}
+        missing = {board["id"]: board for board in boards["missing_modality_intramodal"]}
+        self.assertEqual(len(complete["cmu_mosi_unaligned"]["rows"]), 13)
+        self.assertEqual(len(complete["cmu_mosei_unaligned"]["rows"]), 13)
+        self.assertEqual(len(complete["twitter_mabsa_jmasa_f1"]["rows"]), 13)
+        self.assertEqual(sum(len(board["rows"]) for board in missing.values()), 30)
+        self.assertNotIn("missing_modality_cmu_mosi", complete)
+        self.assertEqual(set(missing), {"missing_modality_cmu_mosi", "missing_modality_cmu_mosei", "missing_modality_ch_sims"})
+
+    def test_pass2_dataset_corrections_and_calendar(self):
+        datasets = {dataset["id"]: dataset for dataset in load("data/datasets.json")}
+        self.assertEqual(datasets["mmeverse"]["scale"], "130k training clips / 36k testing clips across 18 evaluation benchmarks (12 aggregated datasets)")
+        self.assertEqual(datasets["meld"]["download_url"], "https://github.com/declare-lab/MELD")
+        venues = load("data/roadmap.json")["venues_2027"]
+        venue_text = " ".join(item["conference"] for item in venues)
+        self.assertIn("ICML 2027", venue_text)
+        self.assertIn("ACL 2027 (ARR)", venue_text)
+        self.assertIn("IJCAI 2027", venue_text)
+
+    def test_yaml_syntax_and_issue_form_structure(self):
+        files = list((ROOT / ".github").rglob("*.yml"))
+        self.assertGreaterEqual(len(files), 9)
+        for path in files:
+            with self.subTest(path=path):
+                yaml.safe_load(path.read_text(encoding="utf-8"))
+        paper_form = yaml.safe_load((ROOT / ".github/ISSUE_TEMPLATE/add-paper.yml").read_text(encoding="utf-8"))
+        self.assertEqual(len(paper_form["body"]), 19)
+
+    def test_svg_well_formedness(self):
+        svgs = list((ROOT / "assets").glob("*.svg"))
+        self.assertEqual(len(svgs), 6)
+        for path in svgs:
+            with self.subTest(path=path):
+                ET.parse(path)
+
+    def test_bibtex_structure_and_renderer_slots(self):
+        self.assertEqual(validate.check_bibtex(ROOT / "bibtex/references.bib"), [])
+        readme = render_readme.generated_files()[ROOT / "README.md"]
+        self.assertNotIn("<!-- BEGIN:", readme)
+        self.assertNotIn("<!-- END:", readme)
+        self.assertIn("Twitter-2015 / 2017 End-to-End MABSA", readme)
+        self.assertIn("C9 · Evaluation Critique", readme)
+        self.assertIn("Missing-Modality / Intra-Modal Missingness Benchmarks (Isolated Protocol)", readme)
+        self.assertIn("CMU-MOSI Unaligned", readme)
+        self.assertIn("2027 Top-Venue Calendar", readme)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

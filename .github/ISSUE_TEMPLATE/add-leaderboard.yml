@@ -1,0 +1,107 @@
+name: Add a protocol-audited benchmark row
+description: Submit one metric row with explicit dataset, task, alignment, metric protocol, seed count, and PDF table reference.
+title: "[Benchmark] "
+labels: ["leaderboard-submission", "needs-audit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One row must belong to one task and one protocol. Never combine Aligned/Unaligned,
+        Has-0/Non-0, MABSA/MASC, or legacy/foundation feature stacks in one row.
+  - type: input
+    id: dataset
+    attributes:
+      label: Dataset
+      placeholder: Twitter-2015
+    validations:
+      required: true
+  - type: dropdown
+    id: task-subtrack
+    attributes:
+      label: Task / Sub-track
+      options:
+        - MOSI Aligned
+        - MOSI Unaligned
+        - MOSEI Aligned
+        - MOSEI Unaligned
+        - CH-SIMS
+        - CH-SIMSv2
+        - Twitter-2015 / 2017 JMASA
+        - Twitter-2015 / 2017 MASC
+        - MR-Bench-H
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: ACER
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: Year
+      placeholder: 2026
+    validations:
+      required: false
+  - type: dropdown
+    id: acc2-protocol
+    attributes:
+      label: Acc-2 Protocol
+      description: Required for CMU-MOSI/MOSEI; choose both only when both values are reported separately.
+      options: [Has-0, Non-0, Both, N/A]
+    validations:
+      required: true
+  - type: dropdown
+    id: f1-protocol
+    attributes:
+      label: F1 Protocol
+      options: [Has-0, Non-0, Both, Weighted-F1, Macro-F1, N/A]
+    validations:
+      required: true
+  - type: input
+    id: metrics
+    attributes:
+      label: Metrics
+      description: Paste exact metric names and values, separated by semicolons.
+      placeholder: Acc-2=84.62; F1=84.59
+    validations:
+      required: true
+  - type: input
+    id: seed-count
+    attributes:
+      label: Seed Count
+      description: Number of seeds, or N/A when not stated. Never infer from variance notation elsewhere.
+      placeholder: 3
+    validations:
+      required: true
+  - type: input
+    id: table-reference
+    attributes:
+      label: Primary Table Reference
+      description: Table number and PDF page, for example Table 2, PDF p.6.
+      placeholder: Table 2, PDF p.6
+    validations:
+      required: true
+  - type: input
+    id: source-url
+    attributes:
+      label: Primary Source URL
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Protocol Notes
+      description: Feature stack, aggregation, and any footnote needed to reproduce the row.
+    validations:
+      required: false
+  - type: checkboxes
+    id: verification
+    attributes:
+      label: Verification
+      options:
+        - label: I checked the metric directly against the cited primary table and page.
+          required: true

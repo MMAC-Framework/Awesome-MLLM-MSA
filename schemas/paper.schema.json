@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MMAC-Framework/Awesome-MLLM-MSA/main/schemas/paper.schema.json",
+  "title": "Paper record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "category", "secondary_categories", "title", "authors", "year",
+    "venue", "status", "paper_url", "arxiv_id", "code_url", "paradigm",
+    "backbone_llm", "non_text_encoders", "datasets", "alignment",
+    "one_line_contribution", "key_boundary_or_caveat"
+  ],
+  "properties": {
+    "id": {"type": "string", "minLength": 2, "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+    "category": {"type": "string", "enum": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"]},
+    "secondary_categories": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"]},
+      "uniqueItems": true
+    },
+    "title": {"type": "string", "minLength": 3},
+    "authors": {"type": ["string", "null"]},
+    "year": {"type": ["integer", "null"], "minimum": 1990, "maximum": 2100},
+    "venue": {"type": ["string", "null"]},
+    "status": {"type": "string", "minLength": 1},
+    "paper_url": {"anyOf": [{"type": "string", "pattern": "^https?://"}, {"type": "null"}]},
+    "arxiv_id": {"anyOf": [{"type": "string", "pattern": "^[0-9]{4}\\.([0-9]{4,5})(?:v[0-9]+)?$"}, {"type": "null"}]},
+    "code_url": {"anyOf": [{"type": "string", "pattern": "^https?://"}, {"type": "null"}]},
+    "paradigm": {"type": ["string", "null"], "minLength": 1},
+    "backbone_llm": {"type": ["string", "null"]},
+    "non_text_encoders": {"type": ["string", "null"]},
+    "datasets": {"type": "array", "items": {"type": "string"}},
+    "alignment": {"type": "string", "minLength": 1},
+    "one_line_contribution": {"type": "string", "minLength": 1},
+    "key_boundary_or_caveat": {"type": "string", "minLength": 1},
+    "metadata_source": {"type": ["string", "null"]},
+    "verified_date": {"anyOf": [{"type": "string", "format": "date"}, {"type": "null"}]},
+    "verification_tier": {"type": "string", "enum": ["full", "partial", "stub"]},
+    "aplus_session": {"type": ["string", "null"]},
+    "protocol_notes": {"type": ["string", "null"]}
+  }
+}

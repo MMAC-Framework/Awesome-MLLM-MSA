@@ -1,0 +1,39 @@
+name: Auto-render curated Markdown
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/**
+      - templates/**
+      - scripts/render_readme.py
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Render all derived Markdown and stats
+        run: python scripts/render_readme.py
+      - name: Commit generated output
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md data/stats.json docs/by-category docs/reading-path.md
+          if git diff --cached --quiet; then
+            echo "No rendered changes"
+          else
+            git commit -m "chore(auto): re-render README and category pages [skip ci]"
+            git push
+          fi

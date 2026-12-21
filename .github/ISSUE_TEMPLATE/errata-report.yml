@@ -1,0 +1,47 @@
+name: Report an erratum
+description: Flag a hallucinated link, arithmetic mismatch, protocol drift, overlap notice, retraction, or corrected metadata.
+title: "[Errata] "
+labels: ["errata", "needs-audit"]
+body:
+  - type: dropdown
+    id: errata-type
+    attributes:
+      label: Erratum Type
+      options:
+        - Broken or hallucinated link
+        - Incorrect metadata
+        - Metric or arithmetic mismatch
+        - Missing or ambiguous protocol
+        - arXiv overlap or indexing conflict
+        - Retraction or correction notice
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: affected-record
+    attributes:
+      label: Affected Record
+      description: Paper ID, model row, or dataset ID when known.
+      placeholder: cover2026 / twitter_mabsa_jmasa_f1 / cmu_mosi
+    validations:
+      required: true
+  - type: textarea
+    id: current-claim
+    attributes:
+      label: Current Repository Claim
+    validations:
+      required: true
+  - type: textarea
+    id: corrected-claim
+    attributes:
+      label: Correction and Primary Evidence
+      description: Include the exact source URL, table/page, and corrected value. Do not guess.
+    validations:
+      required: true
+  - type: checkboxes
+    id: verification
+    attributes:
+      label: Verification
+      options:
+        - label: I checked the correction against a primary or official source.
+          required: true
