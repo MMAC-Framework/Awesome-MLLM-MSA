@@ -38,5 +38,5 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           RADAR_DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
-          RADAR_CREATE_DRAFT_PR: ${{ github.event.inputs.create_draft_pr || 'false' }}
+          RADAR_CREATE_DRAFT_PR: ${{ github.event_name == 'schedule' || github.event.inputs.create_draft_pr == 'true' }}
         run: python scripts/arxiv_radar.py
