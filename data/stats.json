@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "label": "verified papers",
-  "message": "109",
+  "message": "107",
   "color": "3730a3",
   "counts": {
-    "papers": 109,
-    "papers_with_code": 31,
+    "papers": 107,
+    "papers_with_code": 30,
     "papers_with_arxiv": 42,
     "papers_full_verification": 107,
-    "papers_partial_verification": 2,
+    "papers_partial_verification": 0,
     "leaderboard_sections": 10,
     "benchmark_rows": 76,
     "missing_modality_sections": 3,

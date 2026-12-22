@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="shell">
+    <p class="eyebrow">Protocol-separated results</p>
+    <h1>Multimodal sentiment analysis leaderboards</h1>
+    <p class="lede">Compare CMU-MOSI, CMU-MOSEI, CH-SIMS, CH-SIMSv2, MABSA, and missing-modality results without collapsing incompatible evaluation protocols into one ranking.</p>
+    <div class="page-hero-meta"><a class="tag tag-coral" href="{{ url('/protocols/') }}">Read protocol checklist</a><a class="tag tag-teal" href="{{ url('/guides/cmu-mosi-mosei-benchmarks/') }}">CMU guide</a><a class="tag tag-gold" href="{{ url('/guides/missing-modality/') }}">Missing modality</a></div>
+  </div>
+</section>
+<section class="section">
+  <div class="shell">
+    <p class="notice">A higher number is not automatically a stronger result. Alignment, Has-0/Non-0 label boundaries, feature extractors, seeds, and source tables must match before comparison.</p>
+    {% for board in boards %}
+    <article class="leaderboard-card" id="{{ board.id }}">
+      <span class="tag">{{ board.dataset }}</span>
+      <h2>{{ board.task }}</h2>
+      <p class="muted">{{ board.metric }}</p>
+      <dl class="protocol-strip">
+        <div><dt>Alignment</dt><dd>{{ board.protocol.alignment }}</dd></div>
+        <div><dt>Acc-2</dt><dd>{{ board.protocol.acc2_protocol }}</dd></div>
+        <div><dt>F1</dt><dd>{{ board.protocol.f1_protocol }}</dd></div>
+        <div><dt>Source table</dt><dd>{{ board.protocol.table_reference or 'Not stated' }}</dd></div>
+      </dl>
+      <div class="table-wrap">{{ board.table_html|safe }}</div>
+    </article>
+    {% endfor %}
+    {% if missing_boards %}
+    <div class="divider"></div>
+    <p class="kicker">Isolated protocol</p>
+    <h2>Intra-modal missingness benchmarks</h2>
+    <p class="muted">These SemMSA rows test missingness inside individual modalities. They are intentionally isolated from complete-modality tables.</p>
+    {% for board in missing_boards %}
+    <article class="leaderboard-card" id="{{ board.id }}">
+      <span class="tag tag-teal">{{ board.dataset }}</span>
+      <h2>{{ board.task }}</h2>
+      <dl class="protocol-strip">
+        <div><dt>Alignment</dt><dd>{{ board.protocol.alignment }}</dd></div>
+        <div><dt>Acc-2</dt><dd>{{ board.protocol.acc2_protocol }}</dd></div>
+        <div><dt>F1</dt><dd>{{ board.protocol.f1_protocol }}</dd></div>
+        <div><dt>Source table</dt><dd>{{ board.protocol.table_reference or 'Not stated' }}</dd></div>
+      </dl>
+      <div class="table-wrap">{{ board.table_html|safe }}</div>
+    </article>
+    {% endfor %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

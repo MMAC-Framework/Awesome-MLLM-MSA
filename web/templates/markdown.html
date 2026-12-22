@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="shell"><p class="eyebrow">{{ eyebrow }}</p><h1>{{ h1 }}</h1><p class="lede">{{ description }}</p></div>
+</section>
+<section class="section"><div class="shell"><article class="prose">{{ body_html|safe }}</article></div></section>
+{% endblock %}

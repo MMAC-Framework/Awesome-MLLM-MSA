@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="shell hero-grid">
+    <div>
+      <p class="eyebrow">Multimodal sentiment analysis · 2022–2026+</p>
+      <h1>Find the paper. Check the protocol. Compare what is comparable.</h1>
+      <p class="hero-lede">A source-audited research index for LLM and MLLM multimodal sentiment analysis, spanning CMU-MOSI and CMU-MOSEI benchmarks, CH-SIMS, MABSA, missing-modality evaluation, test-time adaptation, and multimodal emotion reasoning.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="{{ url('/papers/') }}">Browse {{ counts.papers }} verified papers</a>
+        <a class="button button-secondary" href="{{ url('/protocols/') }}">Read the protocol guide</a>
+      </div>
+    </div>
+    <aside class="evidence-panel" aria-label="Repository evidence summary">
+      <p class="evidence-label">Current audited snapshot</p>
+      <p class="evidence-number">{{ counts.papers }}</p>
+      <p>papers with traceable primary sources and complete title, author, year, and venue metadata.</p>
+      <div class="evidence-grid">
+        <div class="evidence-stat"><strong>{{ counts.benchmark_rows }}</strong><span>benchmark rows</span></div>
+        <div class="evidence-stat"><strong>{{ counts.datasets }}</strong><span>datasets</span></div>
+        <div class="evidence-stat"><strong>{{ counts.papers_with_code }}</strong><span>with linked code</span></div>
+      </div>
+      <ul class="evidence-list">
+        <li><a href="{{ url('/leaderboards/') }}"><span>Separated leaderboards</span><span>→</span></a></li>
+        <li><a href="{{ url('/guides/cmu-mosi-mosei-benchmarks/') }}"><span>CMU-MOSI / MOSEI guide</span><span>→</span></a></li>
+        <li><a href="{{ url('/guides/missing-modality/') }}"><span>Missing-modality caveats</span><span>→</span></a></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="stats-band" aria-label="Repository statistics">
+  <div class="shell stats-grid">
+    <div class="stat"><strong>{{ counts.surveys }}</strong><span>verified surveys and anchors</span></div>
+    <div class="stat"><strong>{{ counts.missing_modality_rows }}</strong><span>isolated missing-modality rows</span></div>
+    <div class="stat"><strong>{{ counts.ecosystem_projects }}</strong><span>ecosystem projects audited</span></div>
+    <div class="stat"><strong>{{ last_updated }}</strong><span>latest data audit</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="section-heading">
+      <div><p class="kicker">Research map</p><h2>Nine categories, one evidence standard</h2></div>
+      <p>The taxonomy separates architectural changes from robustness, efficiency, and evaluation critique. Each category links directly to its audited paper set.</p>
+    </div>
+    <div class="card-grid">
+      {% for category in categories %}
+      <a class="category-card" href="{{ category.url }}" style="--accent: {{ category.color }}">
+        <span class="category-code">{{ category.code }} · {{ category.count }} papers</span>
+        <h3>{{ category.short_title }}</h3>
+        <p>{{ category.description }}</p>
+        <span class="category-meta">Open category index →</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="shell">
+    <div class="section-heading">
+      <div><p class="kicker">Protocol-first benchmarks</p><h2>Numbers are grouped by evaluation assumptions—not forced into one leaderboard</h2></div>
+      <p>Alignment, Has-0 versus Non-0 Acc-2, input features, metric aggregation, and seed handling stay attached to the result.</p>
+    </div>
+    <div class="card-grid">
+      {% for board in featured_boards %}
+      <article class="feature-card">
+        <span class="tag tag-coral">{{ board.dataset }}</span>
+        <h3>{{ board.task }}</h3>
+        <p>{{ board.metric }}</p>
+        <p><strong>{{ board.row_count }} rows.</strong> Alignment: {{ board.protocol.alignment }}. Acc-2: {{ board.protocol.acc2_protocol }}.</p>
+        <a class="button button-small button-secondary" href="{{ url('/leaderboards/#' + board.id) }}">Inspect protocol</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="section-heading">
+      <div><p class="kicker">Recently indexed</p><h2>Current work across reasoning, robustness, and adaptation</h2></div>
+      <p>Every record opens to a dedicated page with authors, venue, datasets, primary links, contribution, and known boundary conditions.</p>
+    </div>
+    <div class="paper-list">
+      {% for paper in recent_papers %}
+      <a class="paper-row" href="{{ paper.url }}">
+        <span class="paper-year">{{ paper.year }}</span>
+        <div><h3>{{ paper.title }}</h3><p>{{ paper.authors }}</p></div>
+        <span class="paper-category">{{ paper.category }} · {{ paper.venue }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <p style="margin-top: 24px"><a class="button button-secondary" href="{{ url('/papers/') }}">View the complete paper index</a></p>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="shell">
+    <div class="section-heading">
+      <div><p class="kicker">Before you compare</p><h2>Six fields decide whether two results are actually comparable</h2></div>
+      <p>This is the shortest useful checklist distilled from the evaluation protocol audit.</p>
+    </div>
+    <div class="card-grid">
+      <article class="feature-card"><span class="tag tag-teal">01</span><h3>Alignment</h3><p>Aligned and unaligned settings use different sequence assumptions and must not share one table.</p></article>
+      <article class="feature-card"><span class="tag tag-teal">02</span><h3>Binary protocol</h3><p>Has-0 and Non-0 change the label boundary and therefore the reported Acc-2 and F1.</p></article>
+      <article class="feature-card"><span class="tag tag-teal">03</span><h3>Input stack</h3><p>GloVe, BERT, COVAREP, Facet, OpenFace, CLIP, and raw encoders create different feature regimes.</p></article>
+    </div>
+    <p style="margin-top: 30px"><a class="button button-secondary" href="{{ url('/protocols/') }}">Open the full evaluation protocol guide</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="section-heading">
+      <div><p class="kicker">Common questions</p><h2>What researchers ask before using this index</h2></div>
+      <p>Answers are written for search and for actual use; the detailed evidence remains in the linked paper and protocol pages.</p>
+    </div>
+    <div class="faq-grid">
+      {% for faq in faqs %}
+      <details class="faq-item"><summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p></details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="shell author-feature">
+    <img src="{{ asset_url('logo.svg') }}" width="180" height="180" alt="Awesome-MLLM-MSA research directory mark">
+    <div>
+      <p class="kicker">Author &amp; maintenance</p>
+      <h2>Built by the people maintaining the data</h2>
+      <p>Awesome-MLLM-MSA is maintained by <a href="https://github.com/Aplus-Nexus">Aplus-Nexus</a> and the <a href="https://github.com/MMAC-Framework">MMAC-Framework</a> research community. The index grew out of the Aplus 云组会 reading group as a practical way to keep protocol assumptions attached to every benchmark claim.</p>
+      <p>Corrections require a primary source. Authorship credit for repository maintenance does not imply authorship of any indexed paper.</p>
+      <a class="button button-secondary" href="{{ url('/about/') }}">Read the project and author bio</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

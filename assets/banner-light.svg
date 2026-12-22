@@ -1,37 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" role="img" aria-labelledby="title desc">
   <title id="title">Awesome-MLLM-MSA</title>
-  <desc id="desc">Protocol-audited papers, benchmarks and radar for LLM and MLLM multimodal sentiment analysis.</desc>
-  <rect width="1280" height="320" fill="#F8FAFC"/>
-  <g opacity=".075" stroke="#3730A3">
-    <path d="M760 0V320M810 0V320M860 0V320M910 0V320M960 0V320M1010 0V320M1060 0V320M1110 0V320M1160 0V320M1210 0V320"/>
-    <path d="M700 40H1280M700 80H1280M700 120H1280M700 160H1280M700 200H1280M700 240H1280M700 280H1280"/>
+  <desc id="desc">A protocol-audited research directory for LLM and MLLM multimodal sentiment analysis.</desc>
+  <rect width="1280" height="320" fill="#F5F1E8"/>
+  <g opacity=".24" fill="#102A43">
+    <circle cx="748" cy="42" r="1.6"/><circle cx="784" cy="42" r="1.6"/><circle cx="820" cy="42" r="1.6"/><circle cx="856" cy="42" r="1.6"/>
+    <circle cx="748" cy="76" r="1.6"/><circle cx="784" cy="76" r="1.6"/><circle cx="820" cy="76" r="1.6"/><circle cx="856" cy="76" r="1.6"/>
+    <circle cx="748" cy="110" r="1.6"/><circle cx="784" cy="110" r="1.6"/><circle cx="820" cy="110" r="1.6"/><circle cx="856" cy="110" r="1.6"/>
   </g>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M54 154 C90 154 118 178 138 196" stroke="#3730A3" stroke-width="10"/>
-    <path d="M54 204 H134" stroke="#0D9488" stroke-width="10"/>
-    <path d="M54 254 C90 254 118 230 138 212" stroke="#D97706" stroke-width="10"/>
-    <path d="M144 190 L172 204 L144 218" stroke="#0F172A" stroke-width="5"/>
-    <path d="M172 204 H204" stroke="#0F172A" stroke-width="5"/>
-    <path d="M204 204 L232 180 L254 204 L232 228 Z" stroke="#0F172A" stroke-width="8"/>
-    <path d="M216 204 H242" stroke="#0D9488" stroke-width="5"/>
-    <circle cx="232" cy="204" r="4" fill="#D97706" stroke="none"/>
+  <g transform="translate(48 48) scale(.82)">
+    <rect x="8" y="8" width="240" height="240" rx="58" fill="#102A43"/>
+    <path d="M52 181V96Q52 82 63 92L104 134V181" fill="none" stroke="#EF6A5B" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M104 181V134L145 92Q156 82 156 96V181" fill="none" stroke="#49B7A8" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M87 207Q128 226 169 207" fill="none" stroke="#E7B34B" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="190" cy="62" r="8" fill="#E7B34B"/>
   </g>
-  <text x="292" y="128" fill="#0F172A" font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="48" font-weight="760" letter-spacing="-1.6">Awesome-MLLM-MSA</text>
-  <text x="294" y="173" fill="#334155" font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="500">Protocol-Audited Papers, Benchmarks &amp; Radar for</text>
-  <text x="294" y="201" fill="#334155" font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="500">LLM/MLLM Multimodal Sentiment Analysis</text>
-  <g font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600">
-    <rect x="294" y="236" width="304" height="34" rx="17" fill="#EEF2FF" stroke="#C7D2FE"/>
-    <text x="446" y="258" fill="#3730A3" text-anchor="middle">MMAC-Framework · Aplus Reading Group</text>
-    <rect x="612" y="236" width="176" height="34" rx="17" fill="#E6FFFB" stroke="#99F6E4"/>
-    <text x="700" y="258" fill="#0F766E" text-anchor="middle">2022–2026+</text>
-    <rect x="802" y="236" width="254" height="34" rx="17" fill="#FFF7E6" stroke="#FED7AA"/>
-    <text x="929" y="258" fill="#B45309" text-anchor="middle">Anti-Hallucination Verified</text>
-  </g>
-  <g fill="none" opacity=".12" stroke="#3730A3" stroke-width="2">
-    <path d="M760 280 C850 280 880 80 1000 80 C1110 80 1120 250 1280 250"/>
-    <path d="M760 300 C875 300 900 120 1020 120 C1140 120 1150 280 1280 280"/>
-  </g>
-  <g opacity=".15" stroke="#0D9488">
-    <circle cx="1000" cy="80" r="7"/><circle cx="1020" cy="120" r="7"/><circle cx="1120" cy="250" r="7"/>
+  <text x="300" y="126" fill="#102A43" font-family="Georgia, 'Times New Roman', serif" font-size="50" font-weight="700" letter-spacing="-1.4">Awesome-MLLM-MSA</text>
+  <text x="303" y="171" fill="#35546D" font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="500">A protocol-audited field guide to multimodal sentiment analysis</text>
+  <path d="M303 211H560" stroke="#EF6A5B" stroke-width="6"/><path d="M566 211H666" stroke="#49B7A8" stroke-width="6"/><path d="M672 211H735" stroke="#E7B34B" stroke-width="6"/>
+  <g font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, sans-serif">
+    <rect x="906" y="56" width="294" height="210" rx="18" fill="#FFFDF9" stroke="#D8D1C3"/>
+    <text x="936" y="94" fill="#102A43" font-size="14" font-weight="700" letter-spacing="1.2">CURATED + AUDITED</text>
+    <text x="936" y="142" fill="#102A43" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700">107 papers</text>
+    <text x="936" y="176" fill="#35546D" font-size="16">76 benchmark rows · 25 datasets</text>
+    <line x1="936" y1="198" x2="1170" y2="198" stroke="#D8D1C3"/>
+    <text x="936" y="229" fill="#35546D" font-size="15">LLM · MLLM · MABSA · TTA · MER</text>
   </g>
 </svg>

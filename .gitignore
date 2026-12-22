@@ -7,3 +7,5 @@ venv/
 Thumbs.db
 radar_body.md
 data/staging/*.json.tmp
+_site/
+_site-local/

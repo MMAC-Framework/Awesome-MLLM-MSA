@@ -304,7 +304,7 @@
     "one_line_contribution": "Unifies multimodal sentiment analysis and emotion recognition tasks under a single modeling framework.",
     "key_boundary_or_caveat": "Exact authors, datasets list, and backbone not printed in retrieved excerpts; verify directly on arXiv.",
     "metadata_source": "arxiv_api",
-    "verified_date": "2026-12-21",
+    "verified_date": "2026-12-22",
     "verification_tier": "full",
     "aplus_session": null
   },
@@ -787,7 +787,7 @@
     "one_line_contribution": "Routes samples via uncertainty estimates between a fast small multimodal model and an MLLM cascade.",
     "key_boundary_or_caveat": "Exact formal paper title, authors, and table values not printed in retrieved HTML excerpt.",
     "metadata_source": "arxiv_api",
-    "verified_date": "2026-12-21",
+    "verified_date": "2026-12-22",
     "verification_tier": "full",
     "aplus_session": null
   },
@@ -948,7 +948,7 @@
     "one_line_contribution": "Replaces generative decoding with discriminative hidden-state readout on a native omni-modal LLM for MSA.",
     "key_boundary_or_caveat": "Authors, exact omni backbone name, and benchmark numbers not visible in title-only abstract excerpt.",
     "metadata_source": "arxiv_api",
-    "verified_date": "2026-12-21",
+    "verified_date": "2026-12-22",
     "verification_tier": "full",
     "aplus_session": null
   },
@@ -1031,7 +1031,7 @@
     "one_line_contribution": "Constructs complementary text views to guide cross-modal interaction and compresses features via ENQF into a frozen LLM.",
     "key_boundary_or_caveat": "Authors list and exact backbone LLM name omitted in the retrieved HTML excerpt. The previously listed GitHub URL returned 404 during the Dec 21, 2026 link audit, so no code link is asserted.",
     "metadata_source": "arxiv_api",
-    "verified_date": "2026-12-21",
+    "verified_date": "2026-12-22",
     "verification_tier": "full",
     "aplus_session": null
   },
@@ -1084,7 +1084,7 @@
     "one_line_contribution": "Combines contextual temporal encoding and dual-stream salience-context calibration to translate features into Qwen2.5-1.5B.",
     "key_boundary_or_caveat": "Full paper title and authors not printed in excerpts; reported Acc-2 Has-0/Non-0 type unspecified.",
     "metadata_source": "arxiv_api",
-    "verified_date": "2026-12-21",
+    "verified_date": "2026-12-22",
     "verification_tier": "full",
     "aplus_session": null
   },
@@ -1243,7 +1243,7 @@
     "one_line_contribution": "Extends video MLLMs with detailed facial and acoustic modeling for multimodal emotion analysis.",
     "key_boundary_or_caveat": "Full title, authors, year, and URL not retrieved.",
     "metadata_source": "arxiv_api",
-    "verified_date": "2026-12-21",
+    "verified_date": "2026-12-22",
     "verification_tier": "full",
     "aplus_session": null
   },
@@ -1297,7 +1297,7 @@
     "one_line_contribution": "Distills an 8B teacher into Qwen3-0.6B using Sliced Wasserstein Distance and composite-reward GRPO across 9 benchmarks.",
     "key_boundary_or_caveat": "Exact title, authors, and per-dataset scores not included in retrieved HTML excerpt.",
     "metadata_source": "arxiv_api",
-    "verified_date": "2026-12-21",
+    "verified_date": "2026-12-22",
     "verification_tier": "full",
     "aplus_session": null
   },
@@ -1321,7 +1321,7 @@
     "one_line_contribution": "Bridges emotional understanding and expressive generation in omni-modal LLMs.",
     "key_boundary_or_caveat": "arXiv ID, authors, and URL not printed in awesome list.",
     "metadata_source": "arxiv_api",
-    "verified_date": "2026-12-21",
+    "verified_date": "2026-12-22",
     "aplus_session": null,
     "verification_tier": "full"
   },
@@ -1349,7 +1349,7 @@
     "one_line_contribution": "Introduces MMEVerse consolidating 12 emotion datasets and a Perception-to-Cognition training framework.",
     "key_boundary_or_caveat": "Authors and LLM backbone name not printed in retrieved excerpt.",
     "metadata_source": "arxiv_api",
-    "verified_date": "2026-12-21",
+    "verified_date": "2026-12-22",
     "aplus_session": null,
     "verification_tier": "full"
   },
@@ -1532,7 +1532,7 @@
     "one_line_contribution": "Uses offline LLM/MLLM teachers for structured aspect evidence annotation, hitting 74.6/75.4 F1 on Twitter-15/17.",
     "key_boundary_or_caveat": "Exact title, authors, and student architecture not visible in retrieved HTML excerpt.",
     "metadata_source": "arxiv_api",
-    "verified_date": "2026-12-21",
+    "verified_date": "2026-12-22",
     "verification_tier": "full",
     "aplus_session": null
   },
@@ -1768,7 +1768,7 @@
     "one_line_contribution": "Extends MLLM emotion understanding and reasoning to long-form videos.",
     "key_boundary_or_caveat": "arXiv ID, authors, and URL not printed.",
     "metadata_source": "arxiv_api",
-    "verified_date": "2026-12-21",
+    "verified_date": "2026-12-22",
     "aplus_session": null,
     "verification_tier": "full"
   },
@@ -1824,7 +1824,7 @@
     "one_line_contribution": "Explores slow-fast thinking synergy for multimodal emotion reasoning.",
     "key_boundary_or_caveat": "Year, venue, URL, and datasets not printed in retrieved secondary listing.",
     "metadata_source": "arxiv_api",
-    "verified_date": "2026-12-21",
+    "verified_date": "2026-12-22",
     "verification_tier": "full",
     "aplus_session": null
   },
@@ -1910,7 +1910,7 @@
     "one_line_contribution": "Splits CH-SIMS/v2 test sets into semantic consistent (Dmsc) vs inconsistent (Dmsi) subsets and applies softmax modality consensus.",
     "key_boundary_or_caveat": "arXiv:2510.20256v1 names method CMC while unversioned HTML names method UMC; pin version before citing.",
     "metadata_source": "arxiv_api",
-    "verified_date": "2026-12-21",
+    "verified_date": "2026-12-22",
     "verification_tier": "full",
     "aplus_session": null
   },
@@ -1987,7 +1987,7 @@
     "one_line_contribution": "Defines IMSAUMC (unseen modality combinations) and combines mixed prompts with three prompt contrastive losses.",
     "key_boundary_or_caveat": "Authors list, LLM backbone name, alignment setting, and full dataset list/metrics not visible in excerpt.",
     "metadata_source": "arxiv_api",
-    "verified_date": "2026-12-21",
+    "verified_date": "2026-12-22",
     "verification_tier": "full",
     "aplus_session": null
   },
@@ -2173,32 +2173,6 @@
     "aplus_session": null
   },
   {
-    "id": "tie2026",
-    "category": "C6",
-    "secondary_categories": [
-      "C3"
-    ],
-    "title": "TIE: Text-Bounded Incremental Evidence Migration for LLM-Based Multimodal Affective Computing",
-    "authors": null,
-    "year": 2026,
-    "venue": "ICLR 2027 Submission (#17091, OpenReview)",
-    "status": "Under Review",
-    "paper_url": "https://openreview.net/forum?id=Gf4dfX40D4",
-    "arxiv_id": null,
-    "code_url": null,
-    "paradigm": null,
-    "backbone_llm": null,
-    "non_text_encoders": null,
-    "datasets": [],
-    "alignment": "N/A",
-    "one_line_contribution": "Proposes text-bounded incremental evidence migration and empirically analyzes text-prior reinforcement in LLM-based affective computing.",
-    "key_boundary_or_caveat": "Double-blind under review (ICLR 2027); authors, exact paradigm/adapter design, datasets, and scores unavailable.",
-    "metadata_source": "research_packet",
-    "verified_date": "2026-12-20",
-    "verification_tier": "partial",
-    "aplus_session": null
-  },
-  {
     "id": "he2026ucea",
     "category": "C6",
     "secondary_categories": [],
@@ -2252,7 +2226,7 @@
     "one_line_contribution": "Introduces MR-Bench-A/H to diagnose language shortcuts and CoVeR, cutting text-added errors (30.1% vs 32.2% LLM-Fusion).",
     "key_boundary_or_caveat": "Robust mode exhibits an LS/NS trade-off (+1.3 pts LS at -8.8 pts NS); code_url is project page; 8 authors omitted in excerpt.",
     "metadata_source": "arxiv_api",
-    "verified_date": "2026-12-21",
+    "verified_date": "2026-12-22",
     "verification_tier": "full",
     "aplus_session": null
   },
@@ -2282,7 +2256,7 @@
     "one_line_contribution": "Reports +1.5/+3.6 OOD Acc/F1 on MOSI and +1.7/+2.7 on MOSEI via factor-wise shift handling.",
     "key_boundary_or_caveat": "Year, venue, and paper URL not visible in excerpt.",
     "metadata_source": "arxiv_api",
-    "verified_date": "2026-12-21",
+    "verified_date": "2026-12-22",
     "aplus_session": null,
     "verification_tier": "full"
   },
@@ -2415,7 +2389,7 @@
     "one_line_contribution": "Evolves confusion-aware skills on top of frozen multimodal emotion models.",
     "key_boundary_or_caveat": "arXiv ID, authors, and URL not printed.",
     "metadata_source": "arxiv_api",
-    "verified_date": "2026-12-21",
+    "verified_date": "2026-12-22",
     "aplus_session": null,
     "verification_tier": "full"
   },
@@ -2692,7 +2666,7 @@
     "one_line_contribution": "Shows fine-tuned XLM-R beats few-shot LLMs and organizer LLM baselines by 31-63% relative on continuous VA regression.",
     "key_boundary_or_caveat": "TEXT-ONLY adjacent evidence showing LLM weakness on fine-grained negative valence regression.",
     "metadata_source": "arxiv_api",
-    "verified_date": "2026-12-21",
+    "verified_date": "2026-12-22",
     "verification_tier": "full",
     "aplus_session": null
   },
@@ -2860,7 +2834,7 @@
     "one_line_contribution": "Evaluates emotion hallucinations in multimodal large language models.",
     "key_boundary_or_caveat": "Cited via IJCAI 2026 survey; authors and OpenReview URL require Pass 2 fetch.",
     "metadata_source": "arxiv_api",
-    "verified_date": "2026-12-21",
+    "verified_date": "2026-12-22",
     "verification_tier": "full",
     "aplus_session": null
   },
@@ -2942,34 +2916,5 @@
     "verified_date": "2026-12-21",
     "aplus_session": null,
     "verification_tier": "full"
-  },
-  {
-    "id": "msmsasm",
-    "category": "C9",
-    "secondary_categories": [
-      "C2",
-      "C8"
-    ],
-    "title": "Multimodal Social Media Sentiment Analysis Methods under Small Samples",
-    "authors": null,
-    "year": null,
-    "venue": null,
-    "status": "Published",
-    "paper_url": "https://github.com/ttrikn/MSMSA-SM",
-    "arxiv_id": null,
-    "code_url": "https://github.com/ttrikn/MSMSA-SM",
-    "paradigm": "Analysis/Benchmark",
-    "backbone_llm": null,
-    "non_text_encoders": null,
-    "datasets": [
-      "MSMSA-SM-Dataset"
-    ],
-    "alignment": "N/A",
-    "one_line_contribution": "Releases small-sample social media MSA datasets and training code.",
-    "key_boundary_or_caveat": "No indexed paper or DOI was found. The title and abstract are published in the authors official project repository, which is linked as the only verified public source; venue and publication year remain unverified.",
-    "metadata_source": "Official GitHub project repository; no separate paper URL located",
-    "verified_date": "2026-12-21",
-    "verification_tier": "partial",
-    "aplus_session": null
   }
 ]

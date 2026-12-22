@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section">
+  <div class="shell paper-detail">
+    <article class="paper-main">
+      <p class="eyebrow">{{ paper.category_label }} · {{ paper.year }}</p>
+      <h1>{{ paper.title }}</h1>
+      <p class="paper-byline">{{ paper.authors }}</p>
+      <p class="paper-venue">{{ paper.venue }} · {{ paper.status }}</p>
+      <div class="paper-links">
+        {% if paper.paper_url %}<a class="button button-primary" href="{{ paper.paper_url }}">Primary paper</a>{% endif %}
+        {% if paper.code_url %}<a class="button button-secondary" href="{{ paper.code_url }}">Code / project</a>{% endif %}
+        <a class="button button-secondary" href="{{ paper.category_url }}">{{ paper.category }} category</a>
+        <a class="button button-secondary" href="{{ paper.search_url }}">Find related papers</a>
+      </div>
+      <section class="detail-section"><h2>Contribution</h2><p>{{ paper.one_line_contribution }}</p></section>
+      <section class="detail-section"><h2>Boundary condition</h2><p>{{ paper.key_boundary_or_caveat }}</p></section>
+      {% if paper.protocol_notes %}<section class="detail-section"><h2>Protocol note</h2><p>{{ paper.protocol_notes }}</p></section>{% endif %}
+      <section class="detail-section">
+        <h2>Metadata provenance</h2>
+        <p>{{ paper.metadata_source }}. Record verified {{ paper.verified_date }}. The primary URL is recorded independently from any secondary citation or code repository.</p>
+      </section>
+      <section class="detail-section">
+        <h2>Related work in {{ paper.category_info.short }}</h2>
+        <div class="paper-list">
+          {% for related in paper.related %}
+          <a class="paper-row" href="{{ related.url }}"><span class="paper-year">{{ related.year }}</span><div><h3>{{ related.title }}</h3><p>{{ related.authors }}</p></div><span class="paper-category">{{ related.venue }}</span></a>
+          {% endfor %}
+        </div>
+      </section>
+    </article>
+    <aside class="aside-card">
+      <h2>Record facts</h2>
+      <dl class="fact-list">
+        <div><dt>Year</dt><dd>{{ paper.year }}</dd></div>
+        <div><dt>Venue</dt><dd>{{ paper.venue }}</dd></div>
+        <div><dt>Paradigm</dt><dd>{{ display(paper.paradigm) }}</dd></div>
+        <div><dt>Backbone</dt><dd>{{ display(paper.backbone_llm) }}</dd></div>
+        <div><dt>Datasets</dt><dd>{{ paper.datasets_text }}</dd></div>
+        <div><dt>Alignment</dt><dd>{{ display(paper.alignment) }}</dd></div>
+        <div><dt>Identifier</dt><dd>{{ display(paper.identifier) if paper.identifier else 'Primary-link record' }}</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+{% endblock %}

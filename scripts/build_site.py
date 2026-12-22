@@ -1,0 +1,426 @@
+#!/usr/bin/env python3
+"""Build a server-rendered static research site from the audited JSON data."""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import os
+import re
+import shutil
+from pathlib import Path
+from typing import Any
+from urllib.parse import quote, urlparse
+from xml.sax.saxutils import escape
+
+import markdown
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+ROOT = Path(__file__).resolve().parents[1]
+WEB = ROOT / "web"
+OUT = ROOT / "_site"
+SITE_ORIGIN = os.environ.get("SITE_ORIGIN", "https://mmac-framework.github.io").rstrip("/")
+BASE_PATH = os.environ.get("SITE_BASE_PATH", "/Awesome-MLLM-MSA").rstrip("/")
+SITE_URL = SITE_ORIGIN + BASE_PATH
+REPOSITORY = "https://github.com/MMAC-Framework/Awesome-MLLM-MSA"
+LAST_MODIFIED = "2026-12-21"
+
+CATEGORY_META: dict[str, dict[str, str]] = {
+    "C1": {"title": "Classic Pre-LLM Bridge Baselines", "short": "Classic bridge baselines", "slug": "classic-bridge", "description": "Tensor fusion, cross-modal attention, self-supervised unimodal auxiliaries, and Chinese video-audio-text baselines.", "long": "C1 establishes the evaluation vocabulary inherited by later LLM work: aligned and unaligned inputs, Has-0 and Non-0 binary labels, tensor versus attention fusion, and text-feature choices such as GloVe versus BERT. These records are retained as comparison baselines, not presented as current MLLM methods.", "color": "#ef6a5b"},
+    "C2": {"title": "Prompting, In-Context Learning, Zero-Shot & Few-Shot", "short": "Prompting and few-shot MSA", "slug": "prompting-few-shot", "description": "LLM/MLLM prompting and few-shot methods that use language priors without a full end-to-end multimodal finetune.", "long": "C2 studies how much sentiment performance can be obtained from prompts, demonstrations, and frozen language-model priors before introducing dedicated multimodal adapters. Data efficiency and prompt sensitivity are the central comparison axes.", "color": "#d9893d"},
+    "C3": {"title": "Frozen-LLM Adapters, Plugins & PEFT/LoRA", "short": "Frozen-LLM adapters and PEFT", "slug": "frozen-llm-adapters", "description": "Frozen backbones, lightweight adapters, pseudo-tokens, prototype prompts, and parameter-efficient multimodal integration.", "long": "C3 is the practical middle ground between prompting and full MLLM finetuning. The category covers modality adapters, latent summaries, prototype mechanisms, and parameter-efficient training strategies while preserving the language backbone.", "color": "#2a9d8f"},
+    "C4": {"title": "End-to-End Fine-Tuned MLLMs & Omni-Modal Models", "short": "End-to-end and omni-modal MLLMs", "slug": "end-to-end-mllm", "description": "Native multimodal models finetuned for sentiment or emotion, including audio-video-text and omni-modal systems.", "long": "C4 contains models that train the multimodal stack end to end rather than attaching a frozen LLM to pre-extracted features. It includes audio-video-text systems, native omni-modal models, and emotion-specific instruction-tuned architectures.", "color": "#247ba0"},
+    "C5": {"title": "Reasoning, CoT, Distillation, Explanation & RL", "short": "Reasoning and reinforcement learning", "slug": "reasoning-rl", "description": "Structured reasoning, chain-of-thought distillation, explanation evaluation, and reinforcement-learning methods.", "long": "C5 tracks the shift from direct sentiment classification to explicit reasoning, rationales, process supervision, and reinforcement learning. Evaluation must distinguish final-label accuracy from the faithfulness and usefulness of the reasoning trace.", "color": "#7c6acf"},
+    "C6": {"title": "Robustness, Missing Modality, Noise & Shortcut", "short": "Robustness and missing modality", "slug": "robustness-shortcuts", "description": "Missing-modality combinations, semantic conflict, noise editing, visual shortcuts, and language-shortcut diagnosis.", "long": "C6 records work on incomplete inputs, modality conflicts, shortcut learning, and noisy evaluation. Missing-modality benchmarks are kept separate from complete-modality leaderboards because the aggregate metric and missing-rate protocol change what is being measured.", "color": "#b85c86"},
+    "C7": {"title": "Efficiency, TTA, Calibration & Continual Learning", "short": "Efficiency, TTA and calibration", "slug": "efficiency-tta", "description": "Test-time adaptation, calibration, compact deployment, efficiency, and continual-learning protocols.", "long": "C7 covers adaptation to distribution shift, confidence calibration, parameter efficiency, and continual learning. Cross-paper comparisons require an explicit shift protocol and, where possible, average accuracy plus forgetting or backward-transfer measures.", "color": "#6e8b3d"},
+    "C8": {"title": "MABSA, Sarcasm & Image-Text LLM-MSA", "short": "MABSA and image-text MSA", "slug": "mabsa-image-text", "description": "Image-text aspect sentiment, multimodal sarcasm, and adjacent dimensional sentiment tasks; task metrics remain separate.", "long": "C8 distinguishes multimodal aspect-based sentiment analysis from video-audio-text MSA. MABSA systems are usually evaluated with precision, recall, and F1 over aspect sentiment, while dimensional sentiment tasks use valence-arousal regression or classification.", "color": "#a4642a"},
+    "C9": {"title": "Evaluation Critique, Bias, Cross-Cultural & Benchmarks", "short": "Evaluation and benchmark critique", "slug": "evaluation-benchmarks", "description": "Hallucination probes, benchmark suites, knowledge conflict, low-resource bias, and evaluation-governance work.", "long": "C9 collects the work that interrogates evaluation itself: language shortcuts, emotion hallucination, benchmark contamination, knowledge conflict, cultural coverage, and whether reported capabilities survive controlled probes.", "color": "#5e6f7d"},
+}
+
+METRIC_LABELS = {
+    "dataset": "Dataset", "protocol": "Protocol", "acc2": "Acc-2", "acc2_has0": "Acc-2 Has-0",
+    "acc2_non0": "Acc-2 Non-0", "acc2_raw": "Acc-2 raw", "acc3": "Acc-3", "acc5": "Acc-5",
+    "acc7": "Acc-7", "f1": "F1", "f1_has0": "F1 Has-0", "f1_non0": "F1 Non-0",
+    "f1_raw": "F1 raw", "f1_weighted": "Weighted-F1", "mae": "MAE", "corr": "Corr",
+    "ls_acc": "LS Acc", "ns_acc": "NS Acc", "text_added_err_ls": "Text-added LS errors",
+    "t15_p": "T15 P", "t15_r": "T15 R", "t15_f1": "T15 F1", "t17_p": "T17 P",
+    "t17_r": "T17 R", "t17_f1": "T17 F1",
+}
+METRIC_ORDER = ["dataset", "protocol", "t15_p", "t15_r", "t15_f1", "t17_p", "t17_r", "t17_f1", "ls_acc", "ns_acc", "text_added_err_ls", "acc2_has0", "acc2_non0", "acc2_raw", "acc2", "f1_has0", "f1_non0", "f1_raw", "f1_weighted", "f1", "acc3", "acc5", "acc7", "mae", "corr"]
+
+FAQS = [
+    {"question": "What counts as multimodal sentiment analysis here?", "answer": "The index primarily covers video-audio-text sentiment analysis and image-text MABSA, while marking adjacent emotion-recognition work explicitly. Text-only dimensional sentiment is included only when it provides useful protocol or evaluation context."},
+    {"question": "How are LLM and MLLM MSA methods different from classic MSA?", "answer": "Classic systems combine pre-extracted acoustic, visual, and text features. LLM-era work adds frozen language backbones, adapters, prompting, end-to-end multimodal training, or explicit reasoning. The evaluation protocol still determines whether results are comparable."},
+    {"question": "What is the difference between Has-0 and Non-0 Acc-2?", "answer": "Has-0 usually treats zero as a class boundary and separates negative from non-negative labels. Non-0 excludes neutral zero-valued examples when evaluating negative versus positive sentiment. They are different test sets and must be labeled separately."},
+    {"question": "Where are the CMU-MOSI and CMU-MOSEI leaderboards?", "answer": "They are available as separate unaligned, protocol-specified tables. Each row keeps the source table, feature stack, metric protocol, and seed information where reported. The dedicated guide explains the comparison rules."},
+    {"question": "Why are missing-modality results kept in a separate section?", "answer": "Missing-modality papers use controlled missing rates, different modality subsets, and sometimes best-checkpoint selection. Their aggregate scores answer a different question from complete-modality benchmark results."},
+]
+
+
+GUIDE_DEFINITIONS = [
+    {"path": "/guides/cmu-mosi-mosei-benchmarks/", "source": "cmu-mosi-mosei-benchmarks.md", "title": "CMU-MOSI and CMU-MOSEI benchmarks: how to compare results", "h1": "CMU-MOSI and CMU-MOSEI benchmarks without protocol drift", "description": "Use CMU-MOSI and CMU-MOSEI results correctly by separating aligned and unaligned settings, Has-0 and Non-0 protocols, feature stacks, and seed aggregation.", "eyebrow": "Benchmark guide · CMU-MOSI / CMU-MOSEI"},
+    {"path": "/guides/missing-modality/", "source": "missing-modality.md", "title": "Missing-modality multimodal sentiment analysis: benchmarks and caveats", "h1": "Missing-modality multimodal sentiment analysis", "description": "Understand complete-modality versus intra-modal missingness, missing-rate protocols, best-checkpoint selection, and why these results require separate tables.", "eyebrow": "Robustness guide · missing modality"},
+    {"path": "/guides/mabsa/", "source": "mabsa.md", "title": "Multimodal aspect-based sentiment analysis (MABSA) benchmarks", "h1": "A practical guide to MABSA benchmarks", "description": "Navigate image-text aspect sentiment methods and Twitter-2015, Twitter-2017, and MASC evaluation without confusing them with video-audio-text MSA.", "eyebrow": "Task guide · MABSA"},
+    {"path": "/guides/llm-mllm-msa/", "source": "llm-mllm-msa.md", "title": "LLM and MLLM multimodal sentiment analysis: a research map", "h1": "How LLMs changed multimodal sentiment analysis", "description": "A concise map from classic fusion baselines to frozen-LLM adapters, end-to-end MLLMs, reasoning, robustness, adaptation, and benchmark critique.", "eyebrow": "Research map · 2022–2026+"},
+]
+
+
+def read_json(relative: str) -> Any:
+    return json.loads((ROOT / relative).read_text(encoding="utf-8"))
+
+
+def base_url(path: str) -> str:
+    if not path.startswith("/"):
+        path = "/" + path
+    if path == "/":
+        return BASE_PATH + "/"
+    return BASE_PATH + path
+
+
+def asset_url(filename: str) -> str:
+    return BASE_PATH + "/assets/" + filename.lstrip("/")
+
+
+def canonical(path: str) -> str:
+    return SITE_ORIGIN + base_url(path)
+
+
+def truncate_description(value: str, limit: int = 158) -> str:
+    clean = re.sub(r"\s+", " ", value).strip().replace("`", "")
+    if len(clean) <= limit:
+        return clean
+    shortened = clean[: limit - 1].rsplit(" ", 1)[0]
+    return shortened + "…"
+
+
+def display(value: Any) -> str:
+    if value is None or value == "" or str(value).strip() in {"N/A", "null", "None"}:
+        return "Not stated"
+    return str(value)
+
+
+def format_metric(value: Any) -> str:
+    if value is None or value == "":
+        return "Not stated"
+    if isinstance(value, float):
+        return f"{value:.4g}"
+    return display(value)
+
+
+def short_source(source: str) -> str:
+    host = urlparse(source).netloc.casefold()
+    if "arxiv.org" in host: return "arXiv"
+    if "doi.org" in host: return "DOI"
+    if "aclanthology.org" in host: return "ACL Anthology"
+    if "github.com" in host: return "GitHub"
+    return host or "Source"
+
+
+def source_link(source: str) -> str:
+    source = display(source)
+    match = re.fullmatch(r"arXiv:([0-9.]+)(v\d+)?", source)
+    if match:
+        arxiv_id = match.group(1) + (match.group(2) or "")
+        return f'<a href="https://arxiv.org/abs/{html.escape(arxiv_id)}">{html.escape(source)}</a>'
+    if source.startswith(("http://", "https://")):
+        return f'<a href="{html.escape(source)}">{html.escape(short_source(source))}</a>'
+    if re.fullmatch(r"10\.\d{4,9}/[^\s]+", source):
+        return f'<a href="https://doi.org/{html.escape(source)}">DOI</a>'
+    return html.escape(source)
+
+
+def leaderboard_table(board: dict[str, Any]) -> str:
+    metrics = {key for row in board["rows"] for key in row.get("metrics", {}) if key in METRIC_LABELS}
+    metric_keys = [key for key in METRIC_ORDER if key in metrics]
+    show_year = any(row.get("year") for row in board["rows"])
+    numeric = {key for key in metric_keys if key not in {"dataset", "protocol"}}
+    metric_heads = "".join(
+        f'<th class="num">{html.escape(METRIC_LABELS[key])}</th>' if key in numeric else f"<th>{html.escape(METRIC_LABELS[key])}</th>"
+        for key in metric_keys
+    )
+    year_head = '<th class="num">Year</th>' if show_year else ""
+    rows = []
+    for row in board["rows"]:
+        cells = [f"<td>{html.escape(display(row.get('model')))}</td>"]
+        if show_year:
+            cells.append(f'<td class="num">{html.escape(format_metric(row.get("year")))}</td>')
+        for key in metric_keys:
+            value = row.get("metrics", {}).get(key)
+            rendered = html.escape(format_metric(value))
+            cells.append(f'<td class="num mono">{rendered}</td>' if key in numeric else f"<td>{rendered}</td>")
+        cells.append(f'<td class="num">{html.escape(format_metric(row.get("seeds")))}</td>')
+        cells.append(f'<td class="source-cell">{source_link(row.get("source", ""))}</td>')
+        rows.append("<tr>" + "".join(cells) + "</tr>")
+    return (
+        f'<table><caption class="visually-hidden">{html.escape(board["dataset"])}: {html.escape(board["task"])}</caption>'
+        f'<thead><tr><th>Model</th>{year_head}{metric_heads}<th class="num">Seeds</th><th>Source</th></tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table>'
+    )
+
+
+def prepare_paper(paper: dict[str, Any]) -> dict[str, Any]:
+    item = dict(paper)
+    item["category_label"] = f"{paper['category']} · {CATEGORY_META[paper['category']]['short']}"
+    item["category_url"] = base_url(f"/categories/{CATEGORY_META[paper['category']]['slug']}/")
+    item["url"] = base_url(f"/papers/{paper['id']}/")
+    item["paper_url"] = paper.get("paper_url") or (f"https://arxiv.org/abs/{paper['arxiv_id']}" if paper.get("arxiv_id") else None)
+    item["datasets_text"] = ", ".join(paper.get("datasets") or []) or "Not specified in audited record"
+    identifier = []
+    if paper.get("arxiv_id"): identifier.append(f"arXiv:{paper['arxiv_id']}")
+    if paper.get("doi"): identifier.append(f"DOI:{paper['doi']}")
+    item["identifier"] = " · ".join(identifier)
+    item["search_url"] = base_url("/search/") + "?q=" + quote(paper["title"])
+    return item
+
+
+def prepare_category(code: str, papers: list[dict[str, Any]]) -> dict[str, Any]:
+    meta = CATEGORY_META[code]
+    return {"code": code, **meta, "url": base_url(f"/categories/{meta['slug']}/"), "count": len(papers), "papers": papers}
+
+
+def rewrite_html_links(rendered: str) -> str:
+    def replace(match: re.Match[str]) -> str:
+        href = html.unescape(match.group(1))
+        if href.startswith(("#", "mailto:", "tel:", "http://", "https://")): return match.group(0)
+        if href.startswith(BASE_PATH + "/") or href == BASE_PATH: return match.group(0)
+        if href.startswith("/"): return match.group(0).replace(href, base_url(href), 1)
+        filename, separator, anchor = href.partition("#")
+        suffix = separator + anchor if separator else ""
+        route_map = {"README.md": "/", "../README.md": "/", "../../README.md": "/", "evaluation-protocols.md": "/protocols/", "docs/evaluation-protocols.md": "/protocols/", "reading-path.md": "/reading/", "docs/reading-path.md": "/reading/", "ecosystem-audit.md": "/ecosystem/", "docs/ecosystem-audit.md": "/ecosystem/", "pass2-wanted.md": "/pass2-wanted/", "docs/pass2-wanted.md": "/pass2-wanted/", "CONTRIBUTING.md": "/contribute/"}
+        if filename in route_map: return f'href="{base_url(route_map[filename])}{suffix}"'
+        if filename in {"data/papers.json", "../../data/papers.json"}: return f'href="{REPOSITORY}/blob/main/data/papers.json"'
+        if filename.startswith(("bibtex/", "docs/", "data/")): return f'href="{REPOSITORY}/blob/main/{filename}"'
+        return match.group(0)
+    return re.sub(r'href="([^"]+)"', replace, rendered)
+
+
+def markdown_body(path: Path) -> str:
+    text = path.read_text(encoding="utf-8")
+    text = text.replace("`null` or `N/A`", "explicitly marked as missing")
+    rendered = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc"]).convert(text)
+    rendered = re.sub(r"<h1[^>]*>.*?</h1>", "", rendered, count=1, flags=re.DOTALL | re.IGNORECASE)
+    return rewrite_html_links(rendered)
+
+
+def breadcrumb_items(path: str, label: str) -> list[dict[str, str | None]]:
+    if path == "/": return []
+    crumbs: list[dict[str, str | None]] = [{"label": "Home", "href": base_url("/")}]
+    if path.startswith("/papers/") and path != "/papers/": crumbs.append({"label": "Papers", "href": base_url("/papers/")})
+    elif path.startswith("/categories/"): crumbs.append({"label": "Categories", "href": base_url("/papers/") + "#categories"})
+    elif path.startswith("/guides/"): crumbs.append({"label": "Guides", "href": base_url("/papers/") + "#guides"})
+    crumbs.append({"label": label, "href": None})
+    return crumbs
+
+
+def json_ld_graph(path: str, title: str, description: str, page_schema: dict[str, Any] | None = None, faqs: list[dict[str, str]] | None = None) -> str:
+    graph: list[dict[str, Any]] = [
+        {"@type": "Organization", "@id": SITE_URL + "/#organization", "name": "MMAC-Framework / Aplus-Nexus", "url": REPOSITORY, "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/logo.svg"}, "sameAs": ["https://github.com/MMAC-Framework", "https://github.com/Aplus-Nexus"]},
+        {"@type": "WebSite", "@id": SITE_URL + "/#website", "url": SITE_URL + "/", "name": "Awesome-MLLM-MSA", "description": description, "publisher": {"@id": SITE_URL + "/#organization"}, "potentialAction": {"@type": "SearchAction", "target": SITE_URL + "/search/?q={search_term_string}", "query-input": "required name=search_term_string"}},
+    ]
+    if page_schema: graph.append(page_schema)
+    crumbs = breadcrumb_items(path, title)
+    if crumbs:
+        graph.append({"@type": "BreadcrumbList", "@id": canonical(path) + "#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": index, "name": item["label"], **({"item": SITE_ORIGIN + item["href"]} if item.get("href") else {})} for index, item in enumerate(crumbs, start=1)]})
+    if faqs:
+        graph.append({"@type": "FAQPage", "@id": canonical(path) + "#faq", "mainEntity": [{"@type": "Question", "name": item["question"], "acceptedAnswer": {"@type": "Answer", "text": item["answer"]}} for item in faqs]})
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2).replace("</", "<\\/")
+
+
+def build() -> None:
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True)
+    (OUT / "assets").mkdir()
+    for source in (WEB / "static").iterdir():
+        if source.is_file():
+            shutil.copy2(source, OUT / "assets" / source.name)
+    for name in ("taxonomy.webp", "workflow.webp", "banner-light.webp", "banner-dark.webp", "social-preview.png", "og-card.webp"):
+        shutil.copy2(ROOT / "assets" / name, OUT / "assets" / name)
+    (OUT / "assets" / "site.webmanifest").write_text(json.dumps({
+        "name": "Awesome-MLLM-MSA", "short_name": "MLLM-MSA",
+        "description": "A protocol-audited field guide to multimodal sentiment analysis.",
+        "start_url": base_url("/"), "display": "standalone", "background_color": "#f5f1e8", "theme_color": "#102a43",
+        "icons": [{"src": asset_url("favicon.svg"), "sizes": "any", "type": "image/svg+xml", "purpose": "any"}],
+    }, indent=2) + "\n", encoding="utf-8")
+
+    papers = [prepare_paper(p) for p in read_json("data/papers.json")]
+    papers_by_category: dict[str, list[dict[str, Any]]] = {code: [] for code in CATEGORY_META}
+    for paper in papers:
+        papers_by_category[paper["category"]].append(paper)
+    categories = [prepare_category(code, papers_by_category[code]) for code in CATEGORY_META]
+    for category in categories:
+        for paper in category["papers"]:
+            paper["category_info"] = category
+
+    leaderboards_data = read_json("data/leaderboards.json")
+    boards = []
+    for board in leaderboards_data["leaderboards"]:
+        item = dict(board)
+        item["row_count"] = len(board["rows"])
+        item["table_html"] = leaderboard_table(board)
+        boards.append(item)
+    missing_boards = []
+    for board in leaderboards_data.get("missing_modality_intramodal", []):
+        item = dict(board)
+        item["row_count"] = len(board["rows"])
+        item["table_html"] = leaderboard_table(board)
+        missing_boards.append(item)
+
+    prepared_datasets = []
+    for dataset in read_json("data/datasets.json"):
+        item = dict(dataset)
+        item["modalities_text"] = ", ".join(dataset.get("modalities") or []) or "Not stated"
+        prepared_datasets.append(item)
+    dataset_groups = [
+        {"label": "Core multimodal", "title": "Video, audio, and image-text sentiment datasets", "datasets": [d for d in prepared_datasets if d.get("is_multimodal")]},
+        {"label": "Adjacent evaluation", "title": "Text-only and adjacent emotion datasets", "datasets": [d for d in prepared_datasets if not d.get("is_multimodal")]},
+    ]
+    surveys = read_json("data/surveys.json")
+    counts = read_json("data/stats.json")["counts"]
+
+    env = Environment(loader=FileSystemLoader(WEB / "templates"), autoescape=select_autoescape(["html", "xml"]), trim_blocks=True, lstrip_blocks=True)
+    env.globals.update(url=base_url, asset_url=asset_url, site_url=SITE_URL, site_repository=REPOSITORY, display=display, format_metric=format_metric, last_updated=LAST_MODIFIED)
+    pages_for_sitemap: list[dict[str, Any]] = []
+
+    def render_page(template_name: str, path: str, title: str, description: str, *, active_nav: str = "", breadcrumbs: list[dict[str, Any]] | None = None, schema: dict[str, Any] | None = None, faqs: list[dict[str, str]] | None = None, include_search: bool = False, og_type: str = "website", extra: dict[str, Any] | None = None, output: str | None = None) -> None:
+        desc = truncate_description(description)
+        full_title = title if path == "/" else f"{title} | Awesome-MLLM-MSA"
+        context = {"title": full_title, "social_title": title, "description": desc, "canonical": canonical(path), "active_nav": active_nav, "breadcrumbs": breadcrumbs if breadcrumbs is not None else breadcrumb_items(path, title), "schema_json": json_ld_graph(path, title, desc, schema, faqs), "include_search": include_search, "og_type": og_type, "body_class": ""}
+        context.update(extra or {})
+        rendered = env.get_template(template_name).render(**context)
+        destination = OUT / (output or (path.strip("/") + "/index.html" if path.strip("/") else "index.html"))
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(rendered, encoding="utf-8")
+        if path != "/404.html":
+            pages_for_sitemap.append({"path": path, "priority": extra.get("priority", "0.7") if extra else "0.7"})
+
+    def collection_schema(name: str, path: str, items: list[dict[str, Any]]) -> dict[str, Any]:
+        return {"@type": "CollectionPage", "@id": canonical(path), "name": name, "url": canonical(path), "isPartOf": {"@id": SITE_URL + "/#website"}, "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": [{"@type": "ListItem", "position": index, "url": SITE_URL + item["url"], "name": item["title"]} for index, item in enumerate(items[:50], start=1)]}}
+
+    recent_papers = sorted(papers, key=lambda p: (p.get("year") or 0, p.get("verified_date") or ""), reverse=True)[:6]
+    featured_ids = {"cmu_mosi_unaligned", "cmu_mosei_unaligned", "twitter_mabsa_jmasa_f1", "mr_bench_h_shortcut"}
+    featured_boards = [b for b in boards if b["id"] in featured_ids]
+    home_schema = {"@type": "CollectionPage", "@id": canonical("/"), "name": "Awesome-MLLM-MSA", "url": canonical("/"), "isPartOf": {"@id": SITE_URL + "/#website"}, "about": ["Multimodal sentiment analysis", "Multimodal large language models", "Evaluation protocols", "Benchmark provenance"]}
+    render_page("home.html", "/", "Awesome-MLLM-MSA | LLM & MLLM Multimodal Sentiment Analysis",
+        "A protocol-audited research index for LLM and MLLM multimodal sentiment analysis: verified papers, CMU-MOSI/MOSEI benchmarks, datasets, and evaluation guides.",
+        schema=home_schema, faqs=FAQS, extra={"counts": counts, "categories": categories, "featured_boards": featured_boards, "recent_papers": recent_papers, "faqs": FAQS, "priority": "1.0"})
+
+    render_page("papers.html", "/papers/", "Multimodal sentiment analysis papers",
+        f"Browse {len(papers)} verified LLM and MLLM multimodal sentiment analysis papers with exact titles, complete author lists, venues, datasets, primary links, and caveats.",
+        active_nav="papers", schema=collection_schema("Multimodal sentiment analysis papers", "/papers/", papers),
+        extra={"papers": papers, "categories": categories, "priority": "0.95"})
+
+    for category in categories:
+        path = f"/categories/{category['slug']}/"
+        render_page("category.html", path, f"{category['title']} papers",
+            f"{category['description']} Browse {category['count']} verified multimodal sentiment analysis papers in {category['code']}.",
+            active_nav="papers", schema=collection_schema(category["title"], path, category["papers"]),
+            extra={"category": category, "priority": "0.8"})
+
+    for paper in papers:
+        path = f"/papers/{paper['id']}/"
+        paper["related"] = [p for p in papers_by_category[paper["category"]] if p["id"] != paper["id"]][:3]
+        description = f"Verified paper record for {paper['title']}. {paper['venue']}, {paper['year']}. Authors, datasets, primary links, and evaluation caveats."
+        paper_schema = {"@type": "ScholarlyArticle", "@id": canonical(path), "headline": paper["title"], "name": paper["title"], "author": [{"@type": "Person", "name": name.strip()} for name in re.split(r",\s*", paper["authors"]) if name.strip()], "datePublished": str(paper["year"]), "isPartOf": {"@type": "Periodical", "name": paper["venue"]}, **({"url": paper["paper_url"]} if paper.get("paper_url") else {}), **({"sameAs": f"https://doi.org/{paper['doi']}"} if paper.get("doi") else {}), "abstract": paper["one_line_contribution"], "citation": paper["identifier"] or paper["paper_url"]}
+        render_page("paper.html", path, paper["title"], description, active_nav="papers", schema=paper_schema, og_type="article", extra={"paper": paper, "priority": "0.72"})
+
+    render_page("leaderboards.html", "/leaderboards/", "Multimodal sentiment analysis leaderboards",
+        "Protocol-separated CMU-MOSI, CMU-MOSEI, CH-SIMS, MABSA, and missing-modality results with explicit alignment, Acc-2, F1, seeds, and source tables.",
+        active_nav="leaderboards", schema=collection_schema("Multimodal sentiment analysis leaderboards", "/leaderboards/", []),
+        extra={"boards": boards, "missing_boards": missing_boards, "priority": "0.9"})
+
+    render_page("datasets.html", "/datasets/", "Multimodal sentiment analysis datasets",
+        f"Browse {len(prepared_datasets)} multimodal sentiment analysis and adjacent emotion datasets with modality coverage, scale, licensing caveats, and official access links.",
+        active_nav="datasets", schema=collection_schema("Multimodal sentiment analysis datasets", "/datasets/", []),
+        extra={"datasets": prepared_datasets, "dataset_groups": dataset_groups, "priority": "0.86"})
+
+    survey_schema = {"@type": "CollectionPage", "@id": canonical("/surveys/"), "name": "Multimodal sentiment analysis surveys", "url": canonical("/surveys/"), "about": ["Multimodal sentiment analysis surveys", "LLM surveys", "Multimodal emotion recognition surveys"]}
+    render_page("surveys.html", "/surveys/", "Multimodal sentiment analysis surveys and anchor papers",
+        "Ten verified surveys and anchor papers covering multimodal sentiment analysis, LLM-era adaptation, emotion recognition and reasoning, and evaluation critique.",
+        active_nav="papers", schema=survey_schema, extra={"surveys": surveys, "priority": "0.8"})
+
+
+    md_pages = [
+        ("/protocols/", "Evaluation Protocols & Failure Modes", "protocols", ROOT / "docs/evaluation-protocols.md", "Benchmark guide", "Evaluation protocols and common failure modes for multimodal sentiment analysis", "Use this checklist to avoid mixing aligned and unaligned settings, Has-0 and Non-0 Acc-2, feature stacks, aggregation rules, and task metrics."),
+        ("/reading/", "Aplus 云组会 Reading Path", "reading", ROOT / "docs/reading-path.md", "Reading group", "A 16-paper reading path through MSA foundations and current MLLMs", "A 16-paper progression from classic multimodal fusion to LLM adapters, MLLM reasoning, robustness, adaptation, and benchmark critique."),
+        ("/ecosystem/", "Multimodal sentiment analysis ecosystem audit", "papers", ROOT / "docs/ecosystem-audit.md", "Ecosystem audit", "Paper lists, training frameworks, and multimodal sentiment toolkits", "An audit of paper collections, training frameworks, feature extractors, challenge toolkits, and data pipelines with naming collisions resolved."),
+        ("/contribute/", "Contributing to Awesome-MLLM-MSA", "about", ROOT / "CONTRIBUTING.md", "Contribute", "Submit a paper, benchmark row, or evidence-backed correction", "The provenance-first contribution guide for paper metadata, benchmark rows, corrections, and the automated issue-to-pull-request workflow."),
+        ("/pass2-wanted/", "Open evidence gaps and wanted benchmark rows", "about", ROOT / "docs/pass2-wanted.md", "Open gaps", "The exact benchmark and dataset evidence gaps open for contribution", "A focused list of missing multimodal sentiment analysis benchmark rows, aligned CMU tables, dataset metadata, and TTA or continual-learning results."),
+    ]
+    for path, h1, nav, source, eyebrow, title, description in md_pages:
+        body_html = markdown_body(source)
+        schema_page = {"@type": "TechArticle", "@id": canonical(path), "headline": h1, "name": title, "url": canonical(path), "articleSection": eyebrow, "author": {"@id": SITE_URL + "/#organization"}}
+        render_page("markdown.html", path, title, description, active_nav=nav, schema=schema_page,
+            extra={"eyebrow": eyebrow, "h1": h1, "description": description, "body_html": body_html, "priority": "0.82"})
+
+    for guide in GUIDE_DEFINITIONS:
+        body_html = markdown_body(WEB / "content" / guide["source"])
+        schema_page = {"@type": "Article", "@id": canonical(guide["path"]), "headline": guide["h1"], "name": guide["title"], "url": canonical(guide["path"]), "description": guide["description"], "author": {"@id": SITE_URL + "/#organization"}}
+        render_page("markdown.html", guide["path"], guide["title"], guide["description"], active_nav="papers", schema=schema_page,
+            extra={"eyebrow": guide["eyebrow"], "h1": guide["h1"], "description": guide["description"], "body_html": body_html, "priority": "0.85"})
+
+    search_schema = {"@type": "WebPage", "@id": canonical("/search/"), "name": "Search multimodal sentiment analysis papers", "url": canonical("/search/"), "description": "Search verified multimodal sentiment analysis papers by title, author, venue, dataset, category, or research topic."}
+    render_page("search.html", "/search/", "Search multimodal sentiment analysis papers",
+        f"Search {len(papers)} verified multimodal sentiment analysis papers by title, author, venue, dataset, category, and research topic.",
+        active_nav="papers", schema=search_schema, include_search=True,
+        extra={"count": len(papers), "categories": categories, "years": sorted({p["year"] for p in papers}, reverse=True), "priority": "0.55"})
+
+    author_schema = {"@type": "AboutPage", "@id": canonical("/about/"), "name": "About Awesome-MLLM-MSA", "url": canonical("/about/"), "mainEntity": {"@type": "Person", "name": "Aplus-Nexus", "url": "https://github.com/Aplus-Nexus", "description": "Engineering and research-maintenance account behind MMAC-Framework and the Aplus 云组会 reading group.", "affiliation": {"@type": "Organization", "name": "MMAC-Framework", "url": "https://github.com/MMAC-Framework"}}}
+    render_page("about.html", "/about/", "About Awesome-MLLM-MSA and Aplus-Nexus",
+        "Learn who maintains Awesome-MLLM-MSA, the editorial provenance rules, how to use the directory, and how to submit evidence-backed corrections.",
+        active_nav="about", schema=author_schema, extra={"priority": "0.72"})
+
+    render_page("404.html", "/404.html", "Page not found",
+        "The requested page is not in the Awesome-MLLM-MSA index. Use the paper search or return to the main directory.",
+        breadcrumbs=[{"label": "Home", "href": base_url("/")}, {"label": "Page not found", "href": None}],
+        schema={"@type": "WebPage", "@id": canonical("/404.html"), "name": "Page not found"},
+        extra={"priority": "0.1"}, output="404.html")
+
+    search_index = [{"id": p["id"], "title": p["title"], "authors": p["authors"], "year": p["year"], "venue": p["venue"], "category": p["category"], "url": p["url"], "summary": truncate_description(p["one_line_contribution"], 150), "keywords": " ".join(filter(None, [p["category_label"], p["paradigm"], p["backbone_llm"], ", ".join(p.get("datasets") or []), p["key_boundary_or_caveat"]]))} for p in papers]
+    (OUT / "assets" / "search-index.json").write_text(json.dumps(search_index, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+    sitemap_urls = []
+    seen_paths = set()
+    for item in pages_for_sitemap:
+        if item["path"] in seen_paths:
+            continue
+        seen_paths.add(item["path"])
+        sitemap_urls.append(f"<url><loc>{escape(canonical(item['path']))}</loc><lastmod>{LAST_MODIFIED}</lastmod><priority>{item['priority']}</priority></url>")
+    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(sitemap_urls) + "</urlset>\n"
+    (OUT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+    (OUT / "llms.txt").write_text(
+        "# Awesome-MLLM-MSA\n\n> A protocol-audited, machine-readable research directory for LLM and MLLM multimodal sentiment analysis.\n\n"
+        f"Canonical site: {SITE_URL}/\nPapers: {SITE_URL}/papers/\nLeaderboards: {SITE_URL}/leaderboards/\nDatasets: {SITE_URL}/datasets/\nProtocols: {SITE_URL}/protocols/\nSource data: {REPOSITORY}/tree/main/data\n",
+        encoding="utf-8")
+
+    feed_entries = []
+    for paper in sorted(papers, key=lambda p: (p.get("year") or 0, p.get("verified_date") or ""), reverse=True)[:20]:
+        feed_entries.append(
+            f"<entry><title>{escape(paper['title'])}</title><id>{escape(canonical('/papers/' + paper['id'] + '/'))}</id>"
+            f"<link href=\"{escape(canonical('/papers/' + paper['id'] + '/'))}\"/><updated>{paper['year']}-01-01T00:00:00Z</updated>"
+            f"<summary>{escape(paper['one_line_contribution'])}</summary><author><name>{escape(paper['authors'])}</name></author></entry>"
+        )
+    feed = ('<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>Awesome-MLLM-MSA paper updates</title>'
+            f'<link href="{escape(SITE_URL + "/feed.xml")}" rel="self"/><link href="{escape(SITE_URL + "/")}"/>'
+            f'<id>{escape(SITE_URL + "/")}</id><updated>{LAST_MODIFIED}T00:00:00Z</updated><author><name>Aplus-Nexus and MMAC-Framework</name></author>'
+            + "".join(feed_entries) + "</feed>\n")
+    (OUT / "feed.xml").write_text(feed, encoding="utf-8")
+
+
+def main() -> int:
+    global OUT
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=OUT)
+    args = parser.parse_args()
+    OUT = args.out if args.out.is_absolute() else ROOT / args.out
+    build()
+    html_files = list(OUT.rglob("*.html"))
+    print(f"BUILT {len(html_files)} HTML pages in {OUT.relative_to(ROOT)}")
+    print(f"Canonical base: {SITE_URL}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

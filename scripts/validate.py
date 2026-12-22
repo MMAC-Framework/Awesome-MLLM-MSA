@@ -75,9 +75,8 @@ def check_bibtex(path: Path) -> list[str]:
     duplicates = sorted({key for key in keys if keys.count(key) > 1})
     if duplicates:
         errors.append(f"BibTeX duplicate keys: {', '.join(duplicates)}")
-    if len(keys) != 25:
-        if len(keys) < 36:
-            errors.append(f"Expected at least 36 merged BibTeX entries, found {len(keys)}")
+    if len(keys) < 35:
+        errors.append(f"Expected at least 35 merged BibTeX entries, found {len(keys)}")
     return errors
 
 
@@ -182,7 +181,10 @@ def main() -> int:
         elif unknown := sorted(set(fields) - allowed_metadata_fields):
             errors.append(f"Unsupported verified paper-metadata fields on {paper_id}: {', '.join(unknown)}")
 
-    audited_unverifiable = {"tie2026", "msmsasm"}
+    excluded_unverifiable = {"tie2026", "msmsasm"}
+    present_excluded = sorted(paper_ids & excluded_unverifiable)
+    if present_excluded:
+        errors.append(f"Unverifiable papers must not be published: {', '.join(present_excluded)}")
     for paper in papers:
         title = str(paper.get("title") or "")
         authors = paper.get("authors")
@@ -190,10 +192,9 @@ def main() -> int:
             errors.append(f"Paper {paper['id']} still has a placeholder title")
         if isinstance(authors, str) and re.search(r"\bet al\b|等", authors, re.IGNORECASE):
             errors.append(f"Paper {paper['id']} still has a truncated author list")
-        if paper["id"] not in audited_unverifiable:
-            for field in ("authors", "year", "venue"):
-                if not paper.get(field):
-                    errors.append(f"Audited paper {paper['id']} is missing {field}")
+        for field in ("authors", "year", "venue"):
+            if not paper.get(field):
+                errors.append(f"Audited paper {paper['id']} is missing {field}")
 
     errors.extend(check_urls(papers, "papers"))
     errors.extend(check_urls(leaderboards, "leaderboards"))

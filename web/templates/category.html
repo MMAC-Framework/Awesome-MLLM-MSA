@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="shell">
+    <p class="eyebrow">{{ category.code }} · {{ category.count }} verified papers</p>
+    <h1>{{ category.title }}</h1>
+    <p class="lede">{{ category.description }}</p>
+    <div class="page-hero-meta"><a class="tag tag-coral" href="{{ url('/papers/') }}">All papers</a><a class="tag tag-teal" href="{{ url('/leaderboards/') }}">Leaderboards</a><a class="tag tag-gold" href="{{ url('/protocols/') }}">Protocols</a></div>
+  </div>
+</section>
+<section class="section">
+  <div class="shell">
+    <div class="section-heading">
+      <div><p class="kicker">Research notes</p><h2>What this category covers</h2></div>
+      <p>{{ category.long_description }}</p>
+    </div>
+    <div class="paper-list">
+      {% for paper in category.papers %}
+      <a class="paper-row" href="{{ paper.url }}">
+        <span class="paper-year">{{ paper.year }}</span>
+        <div><h3>{{ paper.title }}</h3><p>{{ paper.authors }}</p></div>
+        <span class="paper-category">{{ paper.venue }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<div class="shell"><figure style="margin: 0 0 80px"><picture><source srcset="{{ asset_url('taxonomy.webp') }}" type="image/webp"><img src="{{ asset_url('taxonomy.webp') }}" width="1200" height="340" loading="lazy" alt="Four-stage progression from classic multimodal fusion to native MLLMs, reasoning, robustness, and evaluation audit"></picture></figure></div>
+{% endblock %}

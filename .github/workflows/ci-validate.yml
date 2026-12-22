@@ -25,3 +25,7 @@ jobs:
         run: python scripts/render_readme.py --check
       - name: Run offline-safe pipeline tests
         run: python scripts/test_pipeline.py
+      - name: Build static research site
+        run: python scripts/build_site.py
+      - name: Audit static SEO, structured data, and internal links
+        run: python scripts/test_site.py

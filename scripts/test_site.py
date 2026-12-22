@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""Audit the generated static site for SEO, crawlability, and link integrity."""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+import unittest
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_site
+
+SITE = ROOT / "_site"
+BASE_PATH = build_site.BASE_PATH
+ORIGIN = build_site.SITE_ORIGIN
+EXCLUDED_IDS = {"tie2026", "msmsasm"}
+
+
+class PageParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.title = ""
+        self.in_title = False
+        self.h1_count = 0
+        self.meta = {}
+        self.canonical = ""
+        self.images: list[dict[str, str]] = []
+        self.links: list[str] = []
+        self.ids: set[str] = set()
+        self.schema_blocks: list[str] = []
+        self.in_json_ld = False
+        self.json_buffer: list[str] = []
+        self.html_lang = ""
+        self.has_viewport = False
+        self.has_main = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = dict(attrs)
+        if tag == "html":
+            self.html_lang = values.get("lang") or ""
+        elif tag == "title":
+            self.in_title = True
+        elif tag == "h1":
+            self.h1_count += 1
+        elif tag == "meta":
+            name = (values.get("name") or values.get("property") or "").lower()
+            if name:
+                self.meta[name] = values.get("content") or ""
+            if name == "viewport":
+                self.has_viewport = True
+        elif tag == "link" and (values.get("rel") or "").lower() == "canonical":
+            self.canonical = values.get("href") or ""
+        elif tag == "img":
+            self.images.append(values)
+        elif tag == "a":
+            if values.get("href"):
+                self.links.append(values["href"])
+        elif tag == "main":
+            self.has_main = True
+        elif tag == "script" and (values.get("type") or "").lower() == "application/ld+json":
+            self.in_json_ld = True
+            self.json_buffer = []
+        identifier = values.get("id")
+        if identifier:
+            self.ids.add(identifier)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "title":
+            self.in_title = False
+        elif tag == "script" and self.in_json_ld:
+            self.schema_blocks.append("".join(self.json_buffer).strip())
+            self.in_json_ld = False
+
+    def handle_data(self, data: str) -> None:
+        if self.in_title:
+            self.title += data
+        if self.in_json_ld:
+            self.json_buffer.append(data)
+
+
+def parse_page(path: Path) -> PageParser:
+    parser = PageParser()
+    parser.feed(path.read_text(encoding="utf-8"))
+    return parser
+
+
+def public_path_for_file(path: Path) -> str:
+    relative = path.relative_to(SITE).as_posix()
+    if relative == "index.html":
+        return BASE_PATH + "/"
+    if relative == "404.html":
+        return BASE_PATH + "/404.html"
+    if relative.endswith("/index.html"):
+        return BASE_PATH + "/" + relative[: -len("index.html")]
+    return BASE_PATH + "/" + relative
+
+
+def target_file(url_path: str) -> Path | None:
+    if not url_path.startswith(BASE_PATH):
+        return None
+    relative = url_path[len(BASE_PATH):].lstrip("/")
+    if not relative:
+        return SITE / "index.html"
+    candidate = SITE / relative
+    if candidate.is_dir() or relative.endswith("/"):
+        return candidate / "index.html"
+    return candidate
+
+
+class StaticSiteTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        build_site.OUT = SITE
+        build_site.build()
+        cls.pages = {public_path_for_file(path): parse_page(path) for path in SITE.rglob("*.html")}
+
+    def test_page_count_and_html_inventory(self) -> None:
+        self.assertEqual(len(self.pages), 133)
+        self.assertIn(BASE_PATH + "/", self.pages)
+        self.assertIn(BASE_PATH + "/papers/", self.pages)
+        self.assertIn(BASE_PATH + "/404.html", self.pages)
+        self.assertEqual(sum(1 for path in self.pages if path.startswith(BASE_PATH + "/papers/") and path != BASE_PATH + "/papers/"), 107)
+
+    def test_each_page_has_core_seo_fields(self) -> None:
+        titles = set()
+        for path, page in self.pages.items():
+            with self.subTest(path=path):
+                self.assertEqual(page.html_lang, "en")
+                self.assertTrue(page.has_viewport)
+                self.assertTrue(page.has_main)
+                self.assertEqual(page.h1_count, 1)
+                self.assertTrue(page.title.strip())
+                self.assertNotIn(page.title, titles)
+                titles.add(page.title)
+                description = page.meta.get("description", "")
+                self.assertTrue(description)
+                self.assertLessEqual(len(description), 160)
+                self.assertTrue(page.canonical.startswith(ORIGIN + BASE_PATH))
+                self.assertEqual(urlparse(page.canonical).path, path)
+                robots = page.meta.get("robots", "")
+                self.assertNotIn("noindex", robots.casefold())
+                self.assertNotIn("nofollow", robots.casefold())
+                self.assertTrue(page.meta.get("og:title"))
+                self.assertTrue(page.meta.get("og:description"))
+                self.assertTrue(page.meta.get("og:image"))
+                self.assertTrue(page.meta.get("twitter:card"))
+
+    def test_images_have_alt_and_layout_dimensions(self) -> None:
+        for path, page in self.pages.items():
+            for image in page.images:
+                with self.subTest(path=path, image=image.get("src")):
+                    self.assertTrue(image.get("alt", "").strip())
+                    self.assertTrue(image.get("width", "").isdigit())
+                    self.assertTrue(image.get("height", "").isdigit())
+                    src = image.get("src", "")
+                    target = target_file(urlparse(src).path)
+                    self.assertIsNotNone(target)
+                    self.assertTrue(target.exists())
+                    if target.suffix.casefold() not in {".svg", ".png"}:
+                        self.assertEqual(target.suffix.casefold(), ".webp")
+
+    def test_internal_links_and_fragments_resolve(self) -> None:
+        all_ids = {path: page.ids for path, page in self.pages.items()}
+        for path, page in self.pages.items():
+            for link in page.links:
+                href = link.strip()
+                self.assertNotEqual(href, "#")
+                parsed = urlparse(href)
+                if parsed.scheme in {"http", "https"}:
+                    continue
+                if parsed.scheme in {"mailto", "tel"}:
+                    continue
+                if not parsed.path:
+                    self.assertIn(parsed.fragment, all_ids[path])
+                    continue
+                target = target_file(parsed.path)
+                with self.subTest(path=path, link=href):
+                    self.assertIsNotNone(target)
+                    self.assertTrue(target.exists(), f"Missing target for {href}")
+                    if parsed.fragment:
+                        target_public = public_path_for_file(target)
+                        self.assertIn(target_public, all_ids)
+                        self.assertIn(parsed.fragment, all_ids[target_public])
+
+    def test_no_orphan_pages(self) -> None:
+        sitemap_paths = set(self.sitemap_paths())
+        inbound = {path: set() for path in sitemap_paths}
+        for source, page in self.pages.items():
+            for href in page.links:
+                parsed = urlparse(href)
+                if parsed.scheme or not parsed.path:
+                    continue
+                target_path = parsed.path
+                if target_path in inbound and target_path != source:
+                    inbound[target_path].add(source)
+        for path in sorted(sitemap_paths - {BASE_PATH + "/"}):
+            self.assertTrue(inbound[path], f"Orphan page: {path}")
+
+    def sitemap_paths(self) -> list[str]:
+        tree = ET.parse(SITE / "sitemap.xml")
+        return [urlparse(element.text or "").path for element in tree.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+
+    def test_sitemap_and_robots(self) -> None:
+        locs = self.sitemap_paths()
+        self.assertEqual(len(locs), 132)
+        self.assertEqual(len(locs), len(set(locs)))
+        expected = set(self.pages) - {BASE_PATH + "/404.html"}
+        self.assertEqual(set(locs), expected)
+        robots = (SITE / "robots.txt").read_text(encoding="utf-8")
+        self.assertIn("User-agent: Googlebot", robots)
+        self.assertIn("Allow: /", robots)
+        self.assertIn(f"Sitemap: {ORIGIN}{BASE_PATH}/sitemap.xml", robots)
+        self.assertNotIn("Disallow: /", robots)
+
+    def test_structured_data(self) -> None:
+        for path, page in self.pages.items():
+            self.assertEqual(len(page.schema_blocks), 1)
+            payload = json.loads(page.schema_blocks[0])
+            self.assertEqual(payload["@context"], "https://schema.org")
+            types = {node.get("@type") for node in payload["@graph"]}
+            self.assertIn("Organization", types)
+            self.assertIn("WebSite", types)
+            if path != BASE_PATH + "/":
+                self.assertIn("BreadcrumbList", types)
+        home = json.loads(self.pages[BASE_PATH + "/"].schema_blocks[0])
+        self.assertIn("FAQPage", {node.get("@type") for node in home["@graph"]})
+        faq = next(node for node in home["@graph"] if node.get("@type") == "FAQPage")
+        self.assertEqual(len(faq["mainEntity"]), 5)
+
+    def test_search_index_and_exclusions(self) -> None:
+        records = json.loads((SITE / "assets" / "search-index.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(records), 107)
+        site_text = "\n".join(path.read_text(encoding="utf-8") for path in SITE.rglob("*.html")).casefold()
+        for excluded in EXCLUDED_IDS:
+            self.assertNotIn(excluded.casefold(), site_text)
+        self.assertNotIn("multimodal social media sentiment analysis methods under small samples", site_text)
+        self.assertNotIn("text-bounded incremental evidence migration", site_text)
+
+    def test_feeds_and_web_assets(self) -> None:
+        ET.parse(SITE / "feed.xml")
+        self.assertTrue((SITE / "assets" / "style.css").stat().st_size < 30000)
+        self.assertTrue((SITE / "assets" / "search.js").stat().st_size < 10000)
+        self.assertGreater((SITE / "assets" / "taxonomy.webp").stat().st_size, 0)
+        self.assertGreater((SITE / "assets" / "workflow.webp").stat().st_size, 0)
+        self.assertTrue((SITE / "assets" / "social-preview.png").exists())
+        self.assertTrue((SITE / "llms.txt").exists())
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

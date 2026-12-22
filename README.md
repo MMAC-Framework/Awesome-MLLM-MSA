@@ -1,15 +1,15 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-    <img src="assets/banner-light.svg" alt="Awesome-MLLM-MSA — protocol-audited papers, benchmarks and radar for multimodal sentiment analysis" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.webp">
+    <img src="assets/banner-light.webp" alt="Awesome-MLLM-MSA — protocol-audited papers, benchmarks and radar for multimodal sentiment analysis" width="100%">
   </picture>
 </div>
 
 <div align="center">
 
 ![Verified papers](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FMMAC-Framework%2FAwesome-MLLM-MSA%2Fmain%2Fdata%2Fstats.json)
-![With code](https://img.shields.io/badge/Papers_with_code-31-0D9488)
+![With code](https://img.shields.io/badge/Papers_with_code-30-0D9488)
 ![Benchmark rows](https://img.shields.io/badge/Benchmark_rows-76-D97706)
 ![Missing-modality rows](https://img.shields.io/badge/Missing--modality_rows-30-0E7490)
 ![Datasets](https://img.shields.io/badge/Datasets-25-3730A3)
@@ -19,7 +19,7 @@
 
 **A protocol-audited, machine-readable map of LLM- and MLLM-driven multimodal sentiment analysis.**
 
-[Contents](#contents) · [Leaderboards](#protocol-separated-leaderboards) · [Surveys](#surveys--anchor-papers) · [C1–C9](#curated-paper-lists) · [Datasets](#dataset-directory) · [Reading Path](#aplus-reading-group-path) · [Protocols](docs/evaluation-protocols.md) · [Contribute](#contribute) · [Automation](#automated-contribution-pipeline)
+[Website](https://mmac-framework.github.io/Awesome-MLLM-MSA/) · [Search papers](https://mmac-framework.github.io/Awesome-MLLM-MSA/search/) · [Contents](#contents) · [Leaderboards](#protocol-separated-leaderboards) · [Surveys](#surveys--anchor-papers) · [C1–C9](#curated-paper-lists) · [Datasets](#dataset-directory) · [Reading Path](#aplus-reading-group-path) · [Protocols](docs/evaluation-protocols.md) · [Contribute](#contribute) · [Automation](#automated-contribution-pipeline)
 
 </div>
 
@@ -50,7 +50,7 @@ This is a modern continuation of [`thuiar/AWESOME-MSA`](https://github.com/thuia
 
 ## Taxonomy
 
-![Four-stage C1–C9 evolution from classic bridges to native MLLM reasoning, robustness, and evaluation](assets/taxonomy.svg)
+![Four-stage C1–C9 evolution from classic bridges to native MLLM reasoning, robustness, and evaluation](assets/taxonomy.webp)
 
 | Stage | Categories | What changed |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ This is a modern continuation of [`thuiar/AWESOME-MSA`](https://github.com/thuia
 
 [C1 · Classic Pre-LLM Bridge Baselines (25)](docs/by-category/C1-classic-bridge.md) · [C2 · Prompting (6)](docs/by-category/C2-prompting-few-shot.md) · [C3 · Frozen-LLM Adapters (8)](docs/by-category/C3-frozen-llm-adapters.md) · [C4 · End-to-End Fine-Tuned MLLMs & Omni-Modal Models (12)](docs/by-category/C4-end-to-end-mllm.md) · [C5 · Reasoning (16)](docs/by-category/C5-reasoning-rl.md)
 
-[C6 · Robustness (17)](docs/by-category/C6-robustness-shortcuts.md) · [C7 · Efficiency (10)](docs/by-category/C7-efficiency-tta.md) · [C8 · MABSA (7)](docs/by-category/C8-mabsa-image-text.md) · [C9 · Evaluation Critique (8)](docs/by-category/C9-evaluation-benchmarks.md)
+[C6 · Robustness (16)](docs/by-category/C6-robustness-shortcuts.md) · [C7 · Efficiency (10)](docs/by-category/C7-efficiency-tta.md) · [C8 · MABSA (7)](docs/by-category/C8-mabsa-image-text.md) · [C9 · Evaluation Critique (7)](docs/by-category/C9-evaluation-benchmarks.md)
 
 ## Protocol-Separated Leaderboards
 
@@ -281,7 +281,7 @@ The anchor set connects legacy MSA, LLM-era surveys, evaluation critique, and cu
 
 ## Curated Paper Lists
 
-All 109 verified records appear below. Paper pages under [`docs/by-category/`](docs/by-category/) expose the same records with wider contribution and caveat text. Primary categories are mutually exclusive; secondary categories are cross-links.
+All 107 verified records appear below. Paper pages under [`docs/by-category/`](docs/by-category/) expose the same records with wider contribution and caveat text. Primary categories are mutually exclusive; secondary categories are cross-links.
 
 <details>
 <summary><strong>C1 · Classic Pre-LLM Bridge Baselines (25)</strong></summary>
@@ -401,7 +401,7 @@ Structured reasoning, chain-of-thought distillation, explanation evaluation, and
 </details>
 
 <details open>
-<summary><strong>C6 · Robustness, Missing Modality, Noise & Shortcut (17)</strong></summary>
+<summary><strong>C6 · Robustness, Missing Modality, Noise & Shortcut (16)</strong></summary>
 
 Missing-modality combinations, semantic conflict, noise editing, visual shortcuts, and language-shortcut diagnosis. [Open the full category page](docs/by-category/C6-robustness-shortcuts.md).
 
@@ -420,7 +420,6 @@ Missing-modality combinations, semantic conflict, noise editing, visual shortcut
 | 2026 | [QA-MoE: Towards a Continuous Reliability Spectrum with Quality-Aware Mixture of Experts for Robust Multimodal Sentiment Analysis](https://doi.org/10.18653/v1/2026.acl-long.1461)<br>[Paper](https://doi.org/10.18653/v1/2026.acl-long.1461) | ACL 2026 | Classic-Bridge | N/A | Models a continuous reliability spectrum via quality-aware mixture of experts for robust MSA.<br><sub><strong>Caveat:</strong> Listed in laugustyniak/awesome-sentiment-analysis (Jul 2026) and ResearchGate (Apr 2026); URL/authors missing.</sub> |
 | 2026 | [Recovering Coherent Affective Patterns: Addressing Modality Missing in Multimodal Sentiment Analysis](https://ojs.aaai.org/index.php/AAAI/article/view/39349)<br>[Paper](https://ojs.aaai.org/index.php/AAAI/article/view/39349) | AAAI 2026 (40(26): 21957-21965) | Classic-Bridge | N/A | Recovers coherent affective patterns to address missing modalities in multimodal sentiment analysis.<br><sub><strong>Caveat:</strong> Author homepage marks 'Code' available, but direct GitHub URL was not captured.</sub> |
 | 2026 | [SemMSA: Latent Semantic-Aided Robust Multimodal Sentiment Analysis with Incomplete Data](https://arxiv.org/html/2609.30238v2)<br>[arXiv](https://arxiv.org/abs/2609.30238) · [Code](https://github.com/peacelwh/SemMSA) | NeurIPS 2026 | Classic-Bridge | N/A | Addresses intra-modal missingness via latent semantics and spectral separation; verified tables across MOSI/MOSEI/SIMS.<br><sub><strong>Caveat:</strong> Authors, venue, and paper URL not captured; repo README shows partial MISA baseline metrics.</sub> |
-| 2026 | [TIE: Text-Bounded Incremental Evidence Migration for LLM-Based Multimodal Affective Computing](https://openreview.net/forum?id=Gf4dfX40D4)<br>[Paper](https://openreview.net/forum?id=Gf4dfX40D4) · [Partial] · [Under Review] | ICLR 2027 Submission (#17091, OpenReview) | N/A | N/A | Proposes text-bounded incremental evidence migration and empirically analyzes text-prior reinforcement in LLM-based affective computing.<br><sub><strong>Caveat:</strong> Double-blind under review (ICLR 2027); authors, exact paradigm/adapter design, datasets, and scores unavailable.</sub> |
 | 2026 | [Uncertainty-Calibrated Elastic Alignment for Multimodal Sentiment Analysis with Missing Modalities](https://aclanthology.org/2026.findings-acl.260.pdf)<br>[Paper](https://aclanthology.org/2026.findings-acl.260.pdf) | Findings of ACL 2026 (pp. 5268-5288) | Classic-Bridge | N/A | Proposes uncertainty-calibrated elastic alignment for MSA under missing modalities.<br><sub><strong>Caveat:</strong> Critiques LLM-MSA methods for assuming complete inputs; exact results table not extracted.</sub> |
 | 2026 | [Words Speak Louder? Exploring the Language Shortcut of LLM-Driven Incomplete Multimodal Learning](https://arxiv.org/abs/2611.20349)<br>[arXiv](https://arxiv.org/abs/2611.20349) · [Code](https://peacelwh.github.io/CoVeR/) | arXiv | Analysis/Benchmark | N/A | Introduces MR-Bench-A/H to diagnose language shortcuts and CoVeR, cutting text-added errors (30.1% vs 32.2% LLM-Fusion).<br><sub><strong>Caveat:</strong> Robust mode exhibits an LS/NS trade-off (+1.3 pts LS at -8.8 pts NS); code_url is project page; 8 authors omitted in excerpt.</sub> |
 | 2026 | [Beyond Invariance: Factor-wise Selective Treatment of Shifts for Multimodal Learning](https://arxiv.org/abs/2610.21403v2)<br>[arXiv](https://arxiv.org/abs/2610.21403v2) | arXiv | Classic-Bridge | N/A | Reports +1.5/+3.6 OOD Acc/F1 on MOSI and +1.7/+2.7 on MOSEI via factor-wise shift handling.<br><sub><strong>Caveat:</strong> Year, venue, and paper URL not visible in excerpt.</sub> |
@@ -465,7 +464,7 @@ Image-text aspect sentiment, multimodal sarcasm, and adjacent dimensional sentim
 </details>
 
 <details>
-<summary><strong>C9 · Evaluation Critique, Bias, Cross-Cultural & Benchmarks (8)</strong></summary>
+<summary><strong>C9 · Evaluation Critique, Bias, Cross-Cultural & Benchmarks (7)</strong></summary>
 
 Hallucination probes, benchmark suites, knowledge conflict, low-resource bias, and evaluation-governance work. [Open the full category page](docs/by-category/C9-evaluation-benchmarks.md).
 
@@ -478,7 +477,6 @@ Hallucination probes, benchmark suites, knowledge conflict, low-resource bias, a
 | 2026 | [MERBench: A Unified Evaluation Benchmark for Multimodal Emotion Recognition](https://doi.org/10.1109/tpami.2026.3653457)<br>[Paper](https://doi.org/10.1109/tpami.2026.3653457) · [Code](https://github.com/zeroqiaoba/mertools) | IEEE Transactions on Pattern Analysis and Machine Intelligence | Analysis/Benchmark | N/A | Provides a unified evaluation benchmark for multimodal emotion recognition bundled in zeroQiaoba/MERTools.<br><sub><strong>Caveat:</strong> Categorical MER benchmark rather than CMU-MOSI/MOSEI continuous MSA; DOI metadata verifies the year and venue, while the task mismatch remains the key boundary.</sub> |
 | 2026 | [MME-Emotion: A Holistic Evaluation Benchmark for Emotional Intelligence in Multimodal Large Language Models](https://arxiv.org/abs/2508.09210)<br>[arXiv](https://arxiv.org/abs/2508.09210) · [Code](https://github.com/QwenAudio/MME-Emotion) | ICLR 2026 | Analysis/Benchmark | N/A | Holistic benchmark evaluating emotional intelligence across MLLMs.<br><sub><strong>Caveat:</strong> The official MME-Emotion repository and arXiv API confirm the title, full author list, and links.</sub> |
 | 2026 | [Multi-Faceted Evaluation and Mitigation of Emotion Hallucinations in MLLMs](https://arxiv.org/abs/2609.11154v1)<br>[arXiv](https://arxiv.org/abs/2609.11154v1) | arXiv | Analysis/Benchmark | N/A | Evaluates and mitigates emotion hallucinations in MLLMs across multiple facets.<br><sub><strong>Caveat:</strong> arXiv API confirms the exact title and full author list. Benchmark construction details still require direct paper-table review.</sub> |
-| N/A | [Multimodal Social Media Sentiment Analysis Methods under Small Samples](https://github.com/ttrikn/MSMSA-SM)<br>[Project / Code](https://github.com/ttrikn/MSMSA-SM) · [Partial] | N/A | Analysis/Benchmark | N/A | Releases small-sample social media MSA datasets and training code.<br><sub><strong>Caveat:</strong> No indexed paper or DOI was found. The title and abstract are published in the authors official project repository, which is linked as the only verified public source; venue and publication year remain unverified.</sub> |
 
 </details>
 
@@ -629,7 +627,7 @@ The preferred route is the structured Issue Form. Maintainers review provenance 
 
 ## Automated Contribution Pipeline
 
-![Issue Form or arXiv radar to maintainer approval, bot PR, CI audit, and rendered README](assets/workflow.svg)
+![Issue Form or arXiv radar to maintainer approval, bot PR, CI audit, and rendered README](assets/workflow.webp)
 
 1. A contributor submits a structured form, or the weekly radar proposes recent arXiv candidates.
 2. A maintainer checks the primary source and protocol fields, then adds `approved-for-pr`.

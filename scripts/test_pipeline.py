@@ -217,8 +217,10 @@ class PipelineTests(unittest.TestCase):
     def test_pass2_merge_and_verified_overrides(self):
         papers = load("data/papers.json")
         by_id = {paper["id"]: paper for paper in papers}
-        self.assertEqual(len(papers), 109)
+        self.assertEqual(len(papers), 107)
         self.assertNotIn("mabsa_legacy_bridges", by_id)
+        self.assertNotIn("tie2026", by_id)
+        self.assertNotIn("msmsasm", by_id)
         self.assertEqual(
             by_id["yang2025mseadapter"]["datasets"],
             ["CMU-MOSEI", "MELD", "CH-SIMSv2", "CHERMA"],
@@ -264,7 +266,7 @@ class PipelineTests(unittest.TestCase):
 
     def test_svg_well_formedness(self):
         svgs = list((ROOT / "assets").glob("*.svg"))
-        self.assertEqual(len(svgs), 6)
+        self.assertGreaterEqual(len(svgs), 7)
         for path in svgs:
             with self.subTest(path=path):
                 ET.parse(path)
@@ -319,7 +321,7 @@ class PipelineTests(unittest.TestCase):
         registry = load("data/verified_paper_links.json")
         entries = registry["entries"]
         papers = {paper["id"]: paper for paper in load("data/papers.json")}
-        self.assertGreaterEqual(len(entries), 68)
+        self.assertGreaterEqual(len(entries), 67)
         self.assertEqual(registry["verified_date"], "2026-12-21")
         for paper_id, metadata in entries.items():
             with self.subTest(paper_id=paper_id):
@@ -374,19 +376,14 @@ class PipelineTests(unittest.TestCase):
                 for field, value in entry["fields"].items():
                     self.assertEqual(papers[paper_id][field], value)
 
-        unverifiable = {"tie2026", "msmsasm"}
-        self.assertEqual(
-            by_id := {paper_id for paper_id, paper in papers.items() if not paper.get("authors")},
-            unverifiable,
-        )
+        self.assertEqual({paper_id for paper_id, paper in papers.items() if not paper.get("authors")}, set())
         for paper in papers.values():
             with self.subTest(paper_id=paper["id"]):
                 self.assertNotIn("full title not printed", paper["title"].casefold())
                 self.assertNotIn("title not printed", paper["title"].casefold())
                 self.assertNotRegex(paper.get("authors") or "", r"\bet al\b|等")
-                if paper["id"] not in unverifiable:
-                    self.assertTrue(paper.get("year"))
-                    self.assertTrue(paper.get("venue"))
+                self.assertTrue(paper.get("year"))
+                self.assertTrue(paper.get("venue"))
 
         self.assertEqual(
             papers["luo2026msathinker"]["title"],

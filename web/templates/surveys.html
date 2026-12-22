@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="shell">
+    <p class="eyebrow">Surveys and anchor papers</p>
+    <h1>Multimodal sentiment analysis surveys</h1>
+    <p class="lede">Ten verified surveys and anchor papers connect legacy MSA, LLM-era adaptation, multimodal emotion recognition and reasoning, evaluation critique, and foundation-model adaptation.</p>
+  </div>
+</section>
+<section class="section"><div class="shell"><div class="table-wrap"><table><thead><tr><th>Year / venue</th><th>Survey</th><th>Authors</th><th>Identifier</th><th>Scope</th></tr></thead><tbody>
+{% for survey in surveys %}<tr><td>{{ survey.venue }}</td><td><a href="{{ survey.url }}">{{ survey.title }}</a></td><td>{{ survey.authors }}</td><td><code>{{ survey.identifier }}</code></td><td>{{ survey.scope }}</td></tr>{% endfor %}
+</tbody></table></div></div></section>
+{% endblock %}

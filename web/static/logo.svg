@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Awesome-MLLM-MSA logo</title>
+  <desc id="desc">A coral and teal M formed from two converging signal streams above a gold sentiment arc.</desc>
+  <rect x="8" y="8" width="240" height="240" rx="58" fill="#102A43"/>
+  <path d="M52 181V96Q52 82 63 92L104 134V181" fill="none" stroke="#EF6A5B" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 181V134L145 92Q156 82 156 96V181" fill="none" stroke="#49B7A8" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M87 207Q128 226 169 207" fill="none" stroke="#E7B34B" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="190" cy="62" r="8" fill="#E7B34B"/>
+</svg>

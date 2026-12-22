@@ -1,6 +1,6 @@
 PYTHON ?= python
 
-.PHONY: bootstrap hydrate validate render test radar-dry-run all
+.PHONY: bootstrap hydrate validate render test site site-test radar-dry-run all
 
 bootstrap:
 	$(PYTHON) scripts/bootstrap_from_research.py
@@ -17,7 +17,13 @@ render:
 test:
 	$(PYTHON) scripts/test_pipeline.py
 
+site:
+	$(PYTHON) scripts/build_site.py
+
+site-test:
+	$(PYTHON) scripts/test_site.py
+
 radar-dry-run:
 	$(PYTHON) scripts/arxiv_radar.py --dry-run
 
-all: bootstrap hydrate render validate test
+all: bootstrap hydrate render validate test site site-test

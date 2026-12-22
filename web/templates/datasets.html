@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="shell">
+    <p class="eyebrow">{{ datasets|length }} dataset records</p>
+    <h1>Multimodal sentiment analysis datasets</h1>
+    <p class="lede">A practical directory of video, audio, text, image, and adjacent emotion datasets used in multimodal sentiment analysis. Licensing, modality coverage, and protocol caveats stay visible.</p>
+    <div class="page-hero-meta"><a class="tag tag-coral" href="{{ url('/leaderboards/') }}">Benchmark rows</a><a class="tag tag-teal" href="{{ url('/protocols/') }}">Evaluation protocols</a><a class="tag tag-gold" href="{{ url('/guides/cmu-mosi-mosei-benchmarks/') }}">CMU-MOSI/MOSEI</a></div>
+  </div>
+</section>
+<section class="section">
+  <div class="shell">
+    <div class="section-heading"><div><p class="kicker">Dataset directory</p><h2>Coverage before convenience</h2></div><p>Download links point to maintained project pages or original distribution channels. A dataset being multimodal does not mean it evaluates the same task.</p></div>
+    {% for group in dataset_groups %}
+    <div class="leaderboard-card">
+      <p class="kicker">{{ group.label }}</p>
+      <h2>{{ group.title }}</h2>
+      <div class="table-wrap"><table><thead><tr><th>Dataset</th><th>Year</th><th>Languages</th><th>Modalities</th><th>Scale / labels</th><th>Access</th></tr></thead><tbody>
+      {% for dataset in group.datasets %}
+      <tr><td><strong>{{ dataset.name }}</strong><br><span class="muted">{{ dataset.caveats }}</span></td><td>{{ dataset.year or 'Not stated' }}</td><td>{{ dataset.language }}</td><td>{{ dataset.modalities_text }}</td><td>{{ dataset.scale }}<br><span class="muted">{{ dataset.label_schema }}</span></td><td>{% if dataset.download_url %}<a href="{{ dataset.download_url }}">Official access</a>{% else %}No stable public link{% endif %}</td></tr>
+      {% endfor %}
+      </tbody></table></div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

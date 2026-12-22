@@ -450,13 +450,6 @@
       "key_boundary_or_caveat": "arXiv API confirms the exact title and full author list. Benchmark construction details still require direct paper-table review.",
       "metadata_source": "Semantic Scholar bulk index candidate verified against the arXiv API",
       "verified_date": "2026-12-21"
-    },
-    "msmsasm": {
-      "paper_url": "https://github.com/ttrikn/MSMSA-SM",
-      "code_url": "https://github.com/ttrikn/MSMSA-SM",
-      "key_boundary_or_caveat": "No indexed paper or DOI was found. The title and abstract are published in the authors official project repository, which is linked as the only verified public source; venue and publication year remain unverified.",
-      "metadata_source": "Official GitHub project repository; no separate paper URL located",
-      "verified_date": "2026-12-21"
     }
   }
 }

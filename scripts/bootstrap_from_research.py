@@ -20,6 +20,7 @@ import render_readme
 ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT / "research.md"
 VERIFIED_DATE = "2026-12-20"
+EXCLUDED_PAPER_IDS = {"tie2026", "msmsasm"}
 
 
 def clean_cell(value: str) -> str:
@@ -262,8 +263,15 @@ def apply_paper_patches(base: list[dict[str, Any]], patch: list[dict[str, Any]])
                 "verified_date": entry["verified_date"],
             }
         )
-    enriched = enrich_papers(list(by_id.values()))
-    return enriched, {"updated": updated, "added": added, "skipped_nonpaper_groups": skipped}
+    enriched = enrich_papers(
+        [paper for paper_id, paper in by_id.items() if paper_id not in EXCLUDED_PAPER_IDS]
+    )
+    return enriched, {
+        "updated": updated,
+        "added": added,
+        "skipped_nonpaper_groups": skipped,
+        "excluded_unverifiable": len(EXCLUDED_PAPER_IDS),
+    }
 
 
 def parse_seed_count(value: Any) -> int | None:
@@ -985,6 +993,11 @@ def main() -> int:
     if not bibtex_body or bibtex_body.count("@") != 25:
         raise ValueError("Expected the verified 25-entry BibTeX block")
     final_bibtex, bibtex_patch_summary = merge_bibtex(bibtex_body, bibtex_patch) if bibtex_patch else (bibtex_body, {"added": 0, "deduplicated_replaced": 0})
+    final_bibtex = re.sub(
+        r"@\w+\{tie2026openreview,[\s\S]*?\n\}\n*",
+        "",
+        final_bibtex,
+    ).strip()
 
     write_json(ROOT / "data" / "papers.json", final_papers, args.force)
     write_json(ROOT / "data" / "leaderboards.json", final_leaderboards, args.force)

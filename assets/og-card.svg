@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Awesome-MLLM-MSA</title>
+  <desc id="desc">Protocol-audited papers, benchmarks and datasets for LLM and MLLM multimodal sentiment analysis.</desc>
+  <rect width="1200" height="630" fill="#F5F1E8"/>
+  <rect x="0" y="0" width="18" height="630" fill="#EF6A5B"/>
+  <g opacity=".22" fill="#102A43">
+    <circle cx="862" cy="84" r="2"/><circle cx="906" cy="84" r="2"/><circle cx="950" cy="84" r="2"/><circle cx="994" cy="84" r="2"/><circle cx="1038" cy="84" r="2"/>
+    <circle cx="862" cy="128" r="2"/><circle cx="906" cy="128" r="2"/><circle cx="950" cy="128" r="2"/><circle cx="994" cy="128" r="2"/><circle cx="1038" cy="128" r="2"/>
+    <circle cx="862" cy="172" r="2"/><circle cx="906" cy="172" r="2"/><circle cx="950" cy="172" r="2"/><circle cx="994" cy="172" r="2"/><circle cx="1038" cy="172" r="2"/>
+  </g>
+  <g transform="translate(70 58) scale(1.12)">
+    <rect x="8" y="8" width="240" height="240" rx="58" fill="#102A43"/>
+    <path d="M52 181V96Q52 82 63 92L104 134V181" fill="none" stroke="#EF6A5B" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M104 181V134L145 92Q156 82 156 96V181" fill="none" stroke="#49B7A8" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M87 207Q128 226 169 207" fill="none" stroke="#E7B34B" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="190" cy="62" r="8" fill="#E7B34B"/>
+  </g>
+  <text x="410" y="132" fill="#102A43" font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="700" letter-spacing="-1.6">Awesome-MLLM-MSA</text>
+  <text x="414" y="200" fill="#35546D" font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="25">A protocol-audited field guide to multimodal sentiment analysis</text>
+  <text x="414" y="259" fill="#102A43" font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="600">Papers · Evaluation protocols · Leaderboards · Datasets · Reading paths</text>
+  <path d="M70 348H735" stroke="#D6CDBD"/>
+  <g font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, sans-serif">
+    <text x="70" y="401" fill="#102A43" font-size="16" font-weight="700" letter-spacing="1.6">THE USEFUL PART</text>
+    <text x="70" y="443" fill="#102A43" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700">Find the paper.</text>
+    <text x="70" y="482" fill="#102A43" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700">Check the protocol.</text>
+    <text x="70" y="521" fill="#102A43" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700">Compare only what is comparable.</text>
+    <text x="70" y="566" fill="#35546D" font-size="18">107 verified papers · 76 benchmark rows · 25 datasets</text>
+  </g>
+  <g font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, sans-serif">
+    <rect x="790" y="384" width="340" height="150" rx="18" fill="#FFFDF9" stroke="#D8D1C3"/>
+    <text x="820" y="423" fill="#35546D" font-size="15" font-weight="600">SEARCH INTENTS COVERED</text>
+    <text x="820" y="460" fill="#102A43" font-size="19">CMU-MOSI · CMU-MOSEI · CH-SIMS</text>
+    <text x="820" y="490" fill="#102A43" font-size="19">MABSA · missing modality · TTA · MER</text>
+  </g>
+</svg>

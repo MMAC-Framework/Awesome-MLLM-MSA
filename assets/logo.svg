@@ -1,18 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
-  <title id="title">Awesome-MLLM-MSA geometric mark</title>
-  <desc id="desc">Three text, audio, and video streams converge through an LLM alignment prism.</desc>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M28 78 C64 78 92 102 112 120" stroke="#3730A3" stroke-width="10"/>
-    <path d="M28 128 H108" stroke="#0D9488" stroke-width="10"/>
-    <path d="M28 178 C64 178 92 154 112 136" stroke="#D97706" stroke-width="10"/>
-    <path d="M118 114 L146 128 L118 142" stroke="#0F172A" stroke-width="5"/>
-    <path d="M146 128 L178 128" stroke="#0F172A" stroke-width="5"/>
-    <path d="M178 128 L206 104 L228 128 L206 152 Z" stroke="#0F172A" stroke-width="8"/>
-    <path d="M190 128 H216" stroke="#0D9488" stroke-width="5"/>
-    <circle cx="206" cy="128" r="4" fill="#D97706" stroke="none"/>
-    <path d="M64 226 H192" stroke="#0F172A" stroke-width="3" opacity=".18"/>
-    <circle cx="64" cy="226" r="4" fill="#3730A3" stroke="none"/>
-    <circle cx="128" cy="226" r="4" fill="#0D9488" stroke="none"/>
-    <circle cx="192" cy="226" r="4" fill="#D97706" stroke="none"/>
-  </g>
+  <title id="title">Awesome-MLLM-MSA logo</title>
+  <desc id="desc">A coral and teal M formed from two converging signal streams above a gold sentiment arc.</desc>
+  <rect x="8" y="8" width="240" height="240" rx="58" fill="#102A43"/>
+  <path d="M52 181V96Q52 82 63 92L104 134V181" fill="none" stroke="#EF6A5B" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 181V134L145 92Q156 82 156 96V181" fill="none" stroke="#49B7A8" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M87 207Q128 226 169 207" fill="none" stroke="#E7B34B" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="190" cy="62" r="8" fill="#E7B34B"/>
 </svg>

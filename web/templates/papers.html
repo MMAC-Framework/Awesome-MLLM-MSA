@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="shell">
+    <p class="eyebrow">Complete research index</p>
+    <h1>Multimodal sentiment analysis papers</h1>
+    <p class="lede">Browse {{ papers|length }} source-audited papers on LLM and MLLM multimodal sentiment analysis. Every record has a dedicated page with exact title, complete author list, venue, datasets, primary links, and known caveats.</p>
+    <div class="page-hero-meta">
+      <a class="tag tag-coral" href="{{ url('/search/') }}">Search papers</a>
+      <a class="tag tag-teal" href="{{ url('/surveys/') }}">Surveys</a>
+      <a class="tag tag-gold" href="{{ url('/leaderboards/') }}">Benchmarks</a>
+    </div>
+  </div>
+</section>
+<section class="section" id="categories">
+  <div class="shell">
+    <div class="section-heading">
+      <div><p class="kicker">C1–C9</p><h2>Read by research problem</h2></div>
+      <p>Category pages explain what changed in each research stage and list the relevant methods. The full paper directory follows below.</p>
+    </div>
+    <div class="card-grid">
+      {% for category in categories %}
+      <a class="category-card" href="{{ category.url }}" style="--accent: {{ category.color }}">
+        <span class="category-code">{{ category.code }} · {{ category.count }} papers</span>
+        <h3>{{ category.short_title }}</h3>
+        <p>{{ category.description }}</p>
+        <span class="category-meta">Open category →</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="section" id="guides">
+  <div class="shell">
+    <div class="section-heading">
+      <div><p class="kicker">Long-form guides</p><h2>Start with the comparison rule, not the ranking</h2></div>
+      <p>These guides explain the protocol differences behind common multimodal sentiment analysis search queries.</p>
+    </div>
+    <div class="card-grid">
+      <a class="category-card" href="{{ url('/guides/llm-mllm-msa/') }}" style="--accent: #7c6acf"><span class="category-code">RESEARCH MAP</span><h3>How LLMs changed multimodal sentiment analysis</h3><p>A stage-by-stage map from classic fusion to adapters, MLLMs, reasoning, robustness, and evaluation critique.</p><span class="category-meta">Read the guide →</span></a>
+      <a class="category-card" href="{{ url('/guides/cmu-mosi-mosei-benchmarks/') }}" style="--accent: #ef6a5b"><span class="category-code">CMU BENCHMARKS</span><h3>CMU-MOSI and CMU-MOSEI without protocol drift</h3><p>What aligned, unaligned, Has-0, Non-0, feature stacks, and seed aggregation mean for comparison.</p><span class="category-meta">Read the guide →</span></a>
+      <a class="category-card" href="{{ url('/guides/missing-modality/') }}" style="--accent: #b85c86"><span class="category-code">ROBUSTNESS</span><h3>Missing-modality benchmark boundaries</h3><p>Separate complete-modality, missing-modality combinations, and intra-modal missing rates.</p><span class="category-meta">Read the guide →</span></a>
+      <a class="category-card" href="{{ url('/guides/mabsa/') }}" style="--accent: #a4642a"><span class="category-code">MABSA</span><h3>Image-text aspect sentiment benchmarks</h3><p>Keep Twitter-2015/2017 P/R/F1, MASC, and dimensional sentiment tasks in the correct lane.</p><span class="category-meta">Read the guide →</span></a>
+    </div>
+  </div>
+</section>
+<section class="section section-alt">
+  <div class="shell">
+    <div class="section-heading">
+      <div><p class="kicker">A–Z within each category</p><h2>All verified records</h2></div>
+      <p>Use the search page for title, author, venue, and topic matching. This complete list keeps every paper reachable without JavaScript.</p>
+    </div>
+    {% for category in categories %}
+    <div class="leaderboard-card">
+      <p class="kicker">{{ category.code }}</p>
+      <h2>{{ category.title }}</h2>
+      <p class="muted">{{ category.description }}</p>
+      <div class="paper-list" style="margin-top: 20px">
+        {% for paper in category.papers %}
+        <a class="paper-row" href="{{ paper.url }}">
+          <span class="paper-year">{{ paper.year }}</span>
+          <div><h3>{{ paper.title }}</h3><p>{{ paper.authors }}</p></div>
+          <span class="paper-category">{{ paper.venue }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

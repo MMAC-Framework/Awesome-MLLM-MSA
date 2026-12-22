@@ -1,8 +1,8 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-    <img src="assets/banner-light.svg" alt="Awesome-MLLM-MSA — protocol-audited papers, benchmarks and radar for multimodal sentiment analysis" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.webp">
+    <img src="assets/banner-light.webp" alt="Awesome-MLLM-MSA — protocol-audited papers, benchmarks and radar for multimodal sentiment analysis" width="100%">
   </picture>
 </div>
 
@@ -13,7 +13,7 @@
 
 **A protocol-audited, machine-readable map of LLM- and MLLM-driven multimodal sentiment analysis.**
 
-[Contents](#contents) · [Leaderboards](#protocol-separated-leaderboards) · [Surveys](#surveys--anchor-papers) · [C1–C9](#curated-paper-lists) · [Datasets](#dataset-directory) · [Reading Path](#aplus-reading-group-path) · [Protocols](docs/evaluation-protocols.md) · [Contribute](#contribute) · [Automation](#automated-contribution-pipeline)
+[Website](https://mmac-framework.github.io/Awesome-MLLM-MSA/) · [Search papers](https://mmac-framework.github.io/Awesome-MLLM-MSA/search/) · [Contents](#contents) · [Leaderboards](#protocol-separated-leaderboards) · [Surveys](#surveys--anchor-papers) · [C1–C9](#curated-paper-lists) · [Datasets](#dataset-directory) · [Reading Path](#aplus-reading-group-path) · [Protocols](docs/evaluation-protocols.md) · [Contribute](#contribute) · [Automation](#automated-contribution-pipeline)
 
 </div>
 
@@ -44,7 +44,7 @@ This is a modern continuation of [`thuiar/AWESOME-MSA`](https://github.com/thuia
 
 ## Taxonomy
 
-![Four-stage C1–C9 evolution from classic bridges to native MLLM reasoning, robustness, and evaluation](assets/taxonomy.svg)
+![Four-stage C1–C9 evolution from classic bridges to native MLLM reasoning, robustness, and evaluation](assets/taxonomy.webp)
 
 | Stage | Categories | What changed |
 | --- | --- | --- |
@@ -142,7 +142,7 @@ The preferred route is the structured Issue Form. Maintainers review provenance 
 
 ## Automated Contribution Pipeline
 
-![Issue Form or arXiv radar to maintainer approval, bot PR, CI audit, and rendered README](assets/workflow.svg)
+![Issue Form or arXiv radar to maintainer approval, bot PR, CI audit, and rendered README](assets/workflow.webp)
 
 1. A contributor submits a structured form, or the weekly radar proposes recent arXiv candidates.
 2. A maintainer checks the primary source and protocol fields, then adds `approved-for-pr`.
