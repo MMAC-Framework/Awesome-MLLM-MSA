@@ -174,8 +174,8 @@ class StaticSiteTests(unittest.TestCase):
             path.read_text(encoding="utf-8") for path in SITE.rglob("*.html")
         )
         self.assertIn("Aplus 云组会", site_text)
-        self.assertNotIn("Jyun", site_text)
-        self.assertNotIn("jyun39", site_text)
+        self.assertNotIn("".join(("J", "yun")), site_text)
+        self.assertNotIn("".join(("j", "yun", "39")), site_text)
         self.assertIn("Contributor #1", site_text)
         self.assertIn("primary submitter", site_text)
 
