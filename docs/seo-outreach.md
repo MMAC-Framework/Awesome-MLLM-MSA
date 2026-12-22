@@ -1,0 +1,67 @@
+# SEO Outreach and Backlink Log
+
+Updated: 2026-12-22
+
+The goal is relevant, editorial discovery rather than bulk link placement. No paid links, link
+farms, automated comments, or invented citations are used or recommended.
+
+## Completed placements and discovery surfaces
+
+- The GitHub repository homepage now points to the published site.
+- The repository description and 16 GitHub topics identify CMU-MOSI, CMU-MOSEI, CH-SIMS,
+  missing-modality, test-time adaptation, MABSA, and related research areas.
+- The README and every rendered website page link prominently to the repository with a clear
+  invitation to star it.
+- The site is verified in Google Search Console. `sitemap.xml` was submitted successfully, and
+  priority indexing was requested for the homepage plus the CMU-MOSI/MOSEI, missing-modality,
+  and MABSA guides.
+- Search Console ownership is retained through the HTML verification file
+  `googlef854b2e830983ba9.html`, copied into every production build.
+
+## Submitted editorial placement
+
+### `thuiar/AWESOME-MSA` — direct predecessor
+
+- Project: https://github.com/thuiar/AWESOME-MSA
+- Submission: https://github.com/thuiar/AWESOME-MSA/pull/3
+- Status: open for maintainer review as of 2026-12-22.
+- Rationale: the upstream README already has a **Related Repos** section, and this project
+  explicitly presents itself as a maintained continuation covering the LLM/MLLM era while
+  retaining classic baselines. The PR changes one line only.
+
+A link is not claimed until the upstream maintainer merges it.
+
+## Verified future opportunities
+
+These are relevant, active repositories with a clear contribution surface. They should be
+approached only when there is a substantive contribution or a relevant section to update.
+
+| Repository | Verified audience signal | Appropriate approach |
+| --- | --- | --- |
+| [pliang279/awesome-multimodal-ml](https://github.com/pliang279/awesome-multimodal-ml) | 6,959+ stars; active; the author explicitly welcomes corrections and missing resources | Send a focused suggestion for a related-resource entry; do not rewrite the paper taxonomy. |
+| [Eurus-Holmes/Awesome-Multimodal-Research](https://github.com/Eurus-Holmes/Awesome-Multimodal-Research) | 1,413+ stars; active; README explicitly welcomes pull requests | Propose a narrowly scoped related-list entry, not a site-wide promotional edit. |
+| [xiamx/awesome-sentiment-analysis](https://github.com/xiamx/awesome-sentiment-analysis) | 935+ stars; active; README defines a pull-request process | Wait for a more exact text-sentiment resource fit; the current project is primarily multimodal. |
+| [yuntaoshou/Awesome-Emotion-Reasoning](https://github.com/yuntaoshou/Awesome-Emotion-Reasoning) | 100+ stars; active; README welcomes relevant papers and code | Consider only if the contribution adds a genuinely useful survey/resource entry. |
+
+Counts are not ranking claims; they are audit-time discovery signals from the public GitHub API.
+
+## Contribution wording
+
+Use a factual, maintainer-first note:
+
+> This is a maintained successor to `thuiar/AWESOME-MSA`, focused on source-audited
+> LLM/MLLM-era MSA papers, protocol-separated leaderboards, datasets, evaluation guides, and
+> machine-readable metadata. The submission is intentionally limited to the repository's
+> existing related-resource section. If it does not fit, please ignore or close it.
+
+Do not claim rankings, endorsements, acceptance, or traffic that cannot be verified.
+
+## Guardrails
+
+- One relevant upstream PR is preferable to many low-quality placements.
+- Never ask for exact-match anchor text.
+- Do not submit to unrelated link lists or leave repetitive issue comments.
+- Re-check that a target repository is active, relevant, and has an existing contribution path
+  before proposing a change.
+- Treat external acceptance as outside project control. Record the PR or issue URL and wait for
+  maintainer review.
