@@ -118,7 +118,11 @@ class StaticSiteTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         build_site.OUT = SITE
         build_site.build()
-        cls.pages = {public_path_for_file(path): parse_page(path) for path in SITE.rglob("*.html")}
+        html_files = [
+            path for path in SITE.rglob("*.html")
+            if not (path.name.startswith("google") and path.name.endswith(".html"))
+        ]
+        cls.pages = {public_path_for_file(path): parse_page(path) for path in html_files}
 
     def test_page_count_and_html_inventory(self) -> None:
         self.assertEqual(len(self.pages), 133)
@@ -250,6 +254,11 @@ class StaticSiteTests(unittest.TestCase):
         self.assertGreater((SITE / "assets" / "workflow.webp").stat().st_size, 0)
         self.assertTrue((SITE / "assets" / "social-preview.png").exists())
         self.assertTrue((SITE / "llms.txt").exists())
+        verification = SITE / "googlef854b2e830983ba9.html"
+        self.assertEqual(
+            verification.read_text(encoding="utf-8").strip(),
+            "google-site-verification: googlef854b2e830983ba9.html",
+        )
 
 
 if __name__ == "__main__":

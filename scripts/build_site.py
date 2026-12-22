@@ -232,6 +232,11 @@ def build() -> None:
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
     (OUT / "assets").mkdir()
+    root_static = WEB / "root"
+    if root_static.is_dir():
+        for source in root_static.iterdir():
+            if source.is_file():
+                shutil.copy2(source, OUT / source.name)
     for source in (WEB / "static").iterdir():
         if source.is_file():
             shutil.copy2(source, OUT / "assets" / source.name)
