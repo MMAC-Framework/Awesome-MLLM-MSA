@@ -29,6 +29,7 @@
   <link rel="preload" href="{{ asset_url('style.css') }}" as="style">
   <link rel="stylesheet" href="{{ asset_url('style.css') }}">
   {% if include_search %}<link rel="preload" href="{{ asset_url('search-index.json') }}" as="fetch" crossorigin>{% endif %}
+  <script defer src="https://eminder.yunchengai.site/api/impact/tracker.js?site=awesome-mllm-msa"></script>
   <script type="application/ld+json">{{ schema_json|safe }}</script>
   {% block extra_head %}{% endblock %}
 </head>

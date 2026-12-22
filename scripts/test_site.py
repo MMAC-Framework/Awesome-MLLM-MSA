@@ -179,6 +179,13 @@ class StaticSiteTests(unittest.TestCase):
         self.assertIn("Contributor #1", site_text)
         self.assertIn("primary submitter", site_text)
 
+    def test_cookie_free_impact_tracker_is_on_every_page(self) -> None:
+        tracker = "https://eminder.yunchengai.site/api/impact/tracker.js?site=awesome-mllm-msa"
+        for path in self.pages:
+            target = target_file(path)
+            self.assertIsNotNone(target)
+            self.assertIn(tracker, target.read_text(encoding="utf-8"), path)
+
     def test_github_star_cta_is_on_every_page(self) -> None:
         for path, page in self.pages.items():
             star_links = [
