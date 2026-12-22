@@ -19,7 +19,7 @@
 
 **A protocol-audited, machine-readable map of LLM- and MLLM-driven multimodal sentiment analysis.**
 
-[Website](https://mmac-framework.github.io/Awesome-MLLM-MSA/) · [Search papers](https://mmac-framework.github.io/Awesome-MLLM-MSA/search/) · [Contents](#contents) · [Leaderboards](#protocol-separated-leaderboards) · [Surveys](#surveys--anchor-papers) · [C1–C9](#curated-paper-lists) · [Datasets](#dataset-directory) · [Reading Path](#aplus-reading-group-path) · [Protocols](docs/evaluation-protocols.md) · [Contribute](#contribute) · [Automation](#automated-contribution-pipeline)
+[Website](https://mmac-framework.github.io/Awesome-MLLM-MSA/) · [Search papers](https://mmac-framework.github.io/Awesome-MLLM-MSA/search/) · [★ Star this repository](https://github.com/MMAC-Framework/Awesome-MLLM-MSA#start-of-content) · [Contents](#contents) · [Leaderboards](#protocol-separated-leaderboards) · [Surveys](#surveys--anchor-papers) · [C1–C9](#curated-paper-lists) · [Datasets](#dataset-directory) · [Reading Path](#aplus-reading-group-path) · [Protocols](docs/evaluation-protocols.md) · [Contribute](#contribute) · [Automation](#automated-contribution-pipeline)
 
 </div>
 

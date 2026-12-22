@@ -48,7 +48,10 @@
         <a href="{{ url('/reading/') }}"{% if active_nav == 'reading' %} aria-current="page"{% endif %}>Reading path</a>
         <a href="{{ url('/about/') }}"{% if active_nav == 'about' %} aria-current="page"{% endif %}>About</a>
       </nav>
-      <a class="nav-search" href="{{ url('/search/') }}" aria-label="Search papers">Search</a>
+      <div class="header-actions">
+        <a class="nav-search" href="{{ url('/search/') }}" aria-label="Search papers">Search</a>
+        <a class="nav-star" href="{{ site_repository }}#start-of-content" target="_blank" rel="noopener" aria-label="Open Awesome-MLLM-MSA on GitHub and star the repository"><span aria-hidden="true">★</span><span class="nav-star-label">Star on GitHub</span></a>
+      </div>
     </div>
     <div class="signal-line" aria-hidden="true"><span></span><span></span><span></span></div>
   </header>
@@ -70,6 +73,8 @@
       <div>
         <a class="footer-brand" href="{{ url('/') }}">Awesome-MLLM-MSA</a>
         <p>A protocol-audited research directory for LLM- and MLLM-driven multimodal sentiment analysis.</p>
+        <p class="footer-star-copy"><strong>Find this index useful?</strong> Star the repository so more researchers can discover it.</p>
+        <a class="button footer-star-button" href="{{ site_repository }}#start-of-content" target="_blank" rel="noopener"><span aria-hidden="true">★</span> Star on GitHub</a>
       </div>
       <div>
         <p class="footer-label">Explore</p>
@@ -88,7 +93,7 @@
     </div>
     <div class="shell footer-bottom">
       <p>Data updated {{ last_updated }}. Curated text is CC BY 4.0; code and schemas are MIT.</p>
-      <p>Built for researchers, not for engagement metrics.</p>
+      <p>Built for researchers. Stars help other researchers find it.</p>
     </div>
   </footer>
   {% block scripts %}{% endblock %}

@@ -169,6 +169,16 @@ class StaticSiteTests(unittest.TestCase):
                     if target.suffix.casefold() not in {".svg", ".png"}:
                         self.assertEqual(target.suffix.casefold(), ".webp")
 
+    def test_github_star_cta_is_on_every_page(self) -> None:
+        for path, page in self.pages.items():
+            star_links = [
+                link for link in page.links
+                if link.startswith("https://github.com/MMAC-Framework/Awesome-MLLM-MSA")
+                and "#start-of-content" in link
+            ]
+            with self.subTest(path=path):
+                self.assertGreaterEqual(len(star_links), 2)
+
     def test_internal_links_and_fragments_resolve(self) -> None:
         all_ids = {path: page.ids for path, page in self.pages.items()}
         for path, page in self.pages.items():
