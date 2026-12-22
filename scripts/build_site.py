@@ -215,7 +215,7 @@ def breadcrumb_items(path: str, label: str) -> list[dict[str, str | None]]:
 
 def json_ld_graph(path: str, title: str, description: str, page_schema: dict[str, Any] | None = None, faqs: list[dict[str, str]] | None = None) -> str:
     graph: list[dict[str, Any]] = [
-        {"@type": "Organization", "@id": SITE_URL + "/#organization", "name": "MMAC-Framework / Aplus-Nexus", "url": REPOSITORY, "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/logo.svg"}, "sameAs": ["https://github.com/MMAC-Framework", "https://github.com/Aplus-Nexus"]},
+        {"@type": "Organization", "@id": SITE_URL + "/#organization", "name": "Aplus 云组会 / MMAC-Framework", "url": REPOSITORY, "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/logo.svg"}, "sameAs": ["https://github.com/MMAC-Framework", "https://github.com/Aplus-Nexus"]},
         {"@type": "WebSite", "@id": SITE_URL + "/#website", "url": SITE_URL + "/", "name": "Awesome-MLLM-MSA", "description": description, "publisher": {"@id": SITE_URL + "/#organization"}, "potentialAction": {"@type": "SearchAction", "target": SITE_URL + "/search/?q={search_term_string}", "query-input": "required name=search_term_string"}},
     ]
     if page_schema: graph.append(page_schema)
@@ -371,8 +371,8 @@ def build() -> None:
         active_nav="papers", schema=search_schema, include_search=True,
         extra={"count": len(papers), "categories": categories, "years": sorted({p["year"] for p in papers}, reverse=True), "priority": "0.55"})
 
-    author_schema = {"@type": "AboutPage", "@id": canonical("/about/"), "name": "About Awesome-MLLM-MSA", "url": canonical("/about/"), "mainEntity": {"@type": "Person", "name": "Aplus-Nexus", "url": "https://github.com/Aplus-Nexus", "description": "Engineering and research-maintenance account behind MMAC-Framework and the Aplus 云组会 reading group.", "affiliation": {"@type": "Organization", "name": "MMAC-Framework", "url": "https://github.com/MMAC-Framework"}}}
-    render_page("about.html", "/about/", "About Awesome-MLLM-MSA and Aplus-Nexus",
+    author_schema = {"@type": "AboutPage", "@id": canonical("/about/"), "name": "About Awesome-MLLM-MSA", "url": canonical("/about/"), "mainEntity": {"@type": "Person", "name": "Aplus 云组会", "url": "https://github.com/Aplus-Nexus", "description": "Project initiator, Contributor #1, primary submitter, and maintainer of the Aplus 云组会 reading group and MMAC-Framework community.", "affiliation": {"@type": "Organization", "name": "MMAC-Framework", "url": "https://github.com/MMAC-Framework"}}}
+    render_page("about.html", "/about/", "About Awesome-MLLM-MSA and Aplus 云组会",
         "Learn who maintains Awesome-MLLM-MSA, the editorial provenance rules, how to use the directory, and how to submit evidence-backed corrections.",
         active_nav="about", schema=author_schema, extra={"priority": "0.72"})
 
@@ -409,7 +409,7 @@ def build() -> None:
         )
     feed = ('<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><title>Awesome-MLLM-MSA paper updates</title>'
             f'<link href="{escape(SITE_URL + "/feed.xml")}" rel="self"/><link href="{escape(SITE_URL + "/")}"/>'
-            f'<id>{escape(SITE_URL + "/")}</id><updated>{LAST_MODIFIED}T00:00:00Z</updated><author><name>Aplus-Nexus and MMAC-Framework</name></author>'
+            f'<id>{escape(SITE_URL + "/")}</id><updated>{LAST_MODIFIED}T00:00:00Z</updated><author><name>Aplus 云组会 and MMAC-Framework</name></author>'
             + "".join(feed_entries) + "</feed>\n")
     (OUT / "feed.xml").write_text(feed, encoding="utf-8")
 

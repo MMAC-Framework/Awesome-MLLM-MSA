@@ -169,6 +169,16 @@ class StaticSiteTests(unittest.TestCase):
                     if target.suffix.casefold() not in {".svg", ".png"}:
                         self.assertEqual(target.suffix.casefold(), ".webp")
 
+    def test_public_aplus_contributor_identity(self) -> None:
+        site_text = "\n".join(
+            path.read_text(encoding="utf-8") for path in SITE.rglob("*.html")
+        )
+        self.assertIn("Aplus 云组会", site_text)
+        self.assertNotIn("Jyun", site_text)
+        self.assertNotIn("jyun39", site_text)
+        self.assertIn("Contributor #1", site_text)
+        self.assertIn("primary submitter", site_text)
+
     def test_github_star_cta_is_on_every_page(self) -> None:
         for path, page in self.pages.items():
             star_links = [

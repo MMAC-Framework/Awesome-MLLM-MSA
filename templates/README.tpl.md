@@ -13,6 +13,8 @@
 
 **A protocol-audited, machine-readable map of LLM- and MLLM-driven multimodal sentiment analysis.**
 
+**Contributor #1 / primary submitter:** **Aplus 云组会** ([@Aplus-Nexus](https://github.com/Aplus-Nexus))
+
 [Website](https://mmac-framework.github.io/Awesome-MLLM-MSA/) · [Search papers](https://mmac-framework.github.io/Awesome-MLLM-MSA/search/) · [★ Star this repository](https://github.com/MMAC-Framework/Awesome-MLLM-MSA#start-of-content) · [Contents](#contents) · [Leaderboards](#protocol-separated-leaderboards) · [Surveys](#surveys--anchor-papers) · [C1–C9](#curated-paper-lists) · [Datasets](#dataset-directory) · [Reading Path](#aplus-reading-group-path) · [Protocols](docs/evaluation-protocols.md) · [Contribute](#contribute) · [Automation](#automated-contribution-pipeline)
 
 </div>
@@ -30,6 +32,7 @@ This is a modern continuation of [`thuiar/AWESOME-MSA`](https://github.com/thuia
 ## Contents
 
 - [Taxonomy of the field](#taxonomy)
+- [Contributors](CONTRIBUTORS.md)
 - [Protocol-separated leaderboards](#protocol-separated-leaderboards)
 - [Surveys and anchor papers](#surveys--anchor-papers)
 - [Curated C1–C9 paper lists](#curated-paper-lists)
@@ -154,4 +157,4 @@ If this directory saves you time, cite the original papers and surveys rather th
 
 Curated data and documentation are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); scripts, schemas, and workflows use the MIT license. See [LICENSE](LICENSE).
 
-Maintained by [Aplus-Nexus](https://github.com/Aplus-Nexus) and the [MMAC-Framework](https://github.com/MMAC-Framework) community.
+Primary contributor and maintainer: **Aplus 云组会** ([@Aplus-Nexus](https://github.com/Aplus-Nexus)), with the [MMAC-Framework](https://github.com/MMAC-Framework) community. See [CONTRIBUTORS.md](CONTRIBUTORS.md).
