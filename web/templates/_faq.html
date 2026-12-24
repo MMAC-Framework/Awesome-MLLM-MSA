@@ -1,0 +1,15 @@
+{% if faqs %}
+<section class="section section-alt" id="faq">
+  <div class="shell">
+    <div class="section-heading">
+      <div><p class="kicker">Research FAQ</p><h2>Questions researchers ask before comparing results</h2></div>
+      <p>These answers point back to the protocol evidence and source tables used by this directory.</p>
+    </div>
+    <div class="faq-grid">
+      {% for faq in faqs %}
+      <details class="faq-item"><summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p></details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

@@ -57,6 +57,30 @@ FAQS = [
     {"question": "Why are missing-modality results kept in a separate section?", "answer": "Missing-modality papers use controlled missing rates, different modality subsets, and sometimes best-checkpoint selection. Their aggregate scores answer a different question from complete-modality benchmark results."},
 ]
 
+LEADERBOARD_FAQS = [
+    {"question": "Which CMU-MOSI or CMU-MOSEI leaderboard should I use?", "answer": "Use the table whose alignment, Acc-2 boundary, feature stack, and source table match the result you are comparing. A score from an unaligned Has-0 evaluation is not interchangeable with an aligned Non-0 score."},
+    {"question": "Can I compare Has-0 and Non-0 Acc-2 values directly?", "answer": "No. Has-0 and Non-0 evaluate different label boundaries and test subsets, so their Acc-2 and F1 values should be reported in separate columns and compared only within the same protocol."},
+    {"question": "Why are missing-modality results isolated from complete-modality tables?", "answer": "Missing-modality experiments change the input distribution and often aggregate several missing rates, modality subsets, seeds, or checkpoint-selection rules. Keeping them separate prevents those scores from being presented as complete-modality rankings."},
+    {"question": "Does a higher leaderboard score always mean a better method?", "answer": "No. First check that the dataset split, alignment setting, label boundary, feature extractor, metric aggregation, and training budget are comparable. The source-table column records the published comparison context."},
+    {"question": "Where do the benchmark rows come from?", "answer": "Rows are transcribed from the linked source tables and retain a source link, reported seeds, and protocol notes. Corrections with a primary-source citation can be submitted through the repository issue forms."},
+]
+
+DATASET_FAQS = [
+    {"question": "Which datasets are most used for multimodal sentiment analysis?", "answer": "CMU-MOSI, CMU-MOSEI, CH-SIMS, and CH-SIMSv2 are central video-audio-text benchmarks. Twitter-2015 and Twitter-2017 are common image-text MABSA benchmarks, while MELD and IEMOCAP cover adjacent emotion-recognition tasks."},
+    {"question": "What is the difference between CMU-MOSI and CMU-MOSEI?", "answer": "CMU-MOSI is a smaller English video benchmark focused on opinion sentiment. CMU-MOSEI is substantially larger and covers more speakers, topics, and videos, but comparisons still require the same aligned or unaligned and Has-0 or Non-0 protocol."},
+    {"question": "Are CH-SIMS and CH-SIMSv2 the same benchmark?", "answer": "No. CH-SIMS is the original Chinese video-audio-text sentiment dataset; CH-SIMSv2 is a later expanded benchmark. Their paper tables and evaluation settings must be checked rather than treated as interchangeable."},
+    {"question": "Why are text-only or emotion datasets listed as adjacent evaluation?", "answer": "They provide useful baselines or related affective tasks, but they do not necessarily measure the same construct or use the same modality inputs as multimodal sentiment analysis. The directory labels them separately to avoid task drift."},
+    {"question": "Do the dataset links point to official sources?", "answer": "The directory prioritizes maintained project pages and original distribution channels. If a stable official link is unavailable, the record says so instead of substituting an unverifiable mirror."},
+]
+
+PROTOCOL_FAQS = [
+    {"question": "What is the difference between aligned and unaligned CMU-MOSI or CMU-MOSEI evaluation?", "answer": "Aligned evaluation uses time-synchronized multimodal sequences, while unaligned evaluation preserves modality-specific temporal structure. Feature extraction and fusion differ, so their scores belong in separate leaderboards."},
+    {"question": "What are Has-0 and Non-0 Acc-2?", "answer": "Has-0 includes neutral zero-valued examples in the binary decision boundary; Non-0 excludes them when evaluating negative versus positive classification. They are different test populations and must never share one ranking without labels."},
+    {"question": "What information is needed before comparing two MSA results?", "answer": "At minimum, record the dataset split, aligned or unaligned setting, Has-0 or Non-0 protocol, feature extractors, fusion or adapter design, metric aggregation, and reported seed count."},
+    {"question": "Why are seed counts and source tables shown with benchmark results?", "answer": "Seed counts reveal how stable a reported score may be, while the source table identifies the exact published comparison and any preprocessing assumptions. Both are necessary to reproduce or audit a result."},
+    {"question": "How should missing-modality metrics be compared?", "answer": "Compare methods only when missing rate, affected modality, remaining inputs, metric definition, seed set, and checkpoint-selection rule match. Aggregate missingness scores answer a different question from complete-modality accuracy."},
+]
+
 
 GUIDE_DEFINITIONS = [
     {"path": "/guides/cmu-mosi-mosei-benchmarks/", "source": "cmu-mosi-mosei-benchmarks.md", "title": "CMU-MOSI and CMU-MOSEI benchmarks: how to compare results", "h1": "CMU-MOSI and CMU-MOSEI benchmarks without protocol drift", "description": "Use CMU-MOSI and CMU-MOSEI results correctly by separating aligned and unaligned settings, Has-0 and Non-0 protocols, feature stacks, and seed aggregation.", "eyebrow": "Benchmark guide · CMU-MOSI / CMU-MOSEI"},
@@ -291,7 +315,7 @@ def build() -> None:
     def render_page(template_name: str, path: str, title: str, description: str, *, active_nav: str = "", breadcrumbs: list[dict[str, Any]] | None = None, schema: dict[str, Any] | None = None, faqs: list[dict[str, str]] | None = None, include_search: bool = False, og_type: str = "website", extra: dict[str, Any] | None = None, output: str | None = None) -> None:
         desc = truncate_description(description)
         full_title = title if path == "/" else f"{title} | Awesome-MLLM-MSA"
-        context = {"title": full_title, "social_title": title, "description": desc, "canonical": canonical(path), "active_nav": active_nav, "breadcrumbs": breadcrumbs if breadcrumbs is not None else breadcrumb_items(path, title), "schema_json": json_ld_graph(path, title, desc, schema, faqs), "include_search": include_search, "og_type": og_type, "body_class": ""}
+        context = {"title": full_title, "social_title": title, "description": desc, "canonical": canonical(path), "active_nav": active_nav, "breadcrumbs": breadcrumbs if breadcrumbs is not None else breadcrumb_items(path, title), "schema_json": json_ld_graph(path, title, desc, schema, faqs), "faqs": faqs, "include_search": include_search, "og_type": og_type, "body_class": ""}
         context.update(extra or {})
         rendered = env.get_template(template_name).render(**context)
         destination = OUT / (output or (path.strip("/") + "/index.html" if path.strip("/") else "index.html"))
@@ -332,12 +356,12 @@ def build() -> None:
 
     render_page("leaderboards.html", "/leaderboards/", "Multimodal sentiment analysis leaderboards",
         "Protocol-separated CMU-MOSI, CMU-MOSEI, CH-SIMS, MABSA, and missing-modality results with explicit alignment, Acc-2, F1, seeds, and source tables.",
-        active_nav="leaderboards", schema=collection_schema("Multimodal sentiment analysis leaderboards", "/leaderboards/", []),
+        active_nav="leaderboards", schema=collection_schema("Multimodal sentiment analysis leaderboards", "/leaderboards/", []), faqs=LEADERBOARD_FAQS,
         extra={"boards": boards, "missing_boards": missing_boards, "priority": "0.9"})
 
     render_page("datasets.html", "/datasets/", "Multimodal sentiment analysis datasets",
         f"Browse {len(prepared_datasets)} multimodal sentiment analysis and adjacent emotion datasets with modality coverage, scale, licensing caveats, and official access links.",
-        active_nav="datasets", schema=collection_schema("Multimodal sentiment analysis datasets", "/datasets/", []),
+        active_nav="datasets", schema=collection_schema("Multimodal sentiment analysis datasets", "/datasets/", []), faqs=DATASET_FAQS,
         extra={"datasets": prepared_datasets, "dataset_groups": dataset_groups, "priority": "0.86"})
 
     survey_schema = {"@type": "CollectionPage", "@id": canonical("/surveys/"), "name": "Multimodal sentiment analysis surveys", "url": canonical("/surveys/"), "about": ["Multimodal sentiment analysis surveys", "LLM surveys", "Multimodal emotion recognition surveys"]}
@@ -356,7 +380,7 @@ def build() -> None:
     for path, h1, nav, source, eyebrow, title, description in md_pages:
         body_html = markdown_body(source)
         schema_page = {"@type": "TechArticle", "@id": canonical(path), "headline": h1, "name": title, "url": canonical(path), "articleSection": eyebrow, "author": {"@id": SITE_URL + "/#organization"}}
-        render_page("markdown.html", path, title, description, active_nav=nav, schema=schema_page,
+        render_page("markdown.html", path, title, description, active_nav=nav, schema=schema_page, faqs=PROTOCOL_FAQS if path == "/protocols/" else None,
             extra={"eyebrow": eyebrow, "h1": h1, "description": description, "body_html": body_html, "priority": "0.82"})
 
     for guide in GUIDE_DEFINITIONS:

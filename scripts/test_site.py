@@ -30,6 +30,7 @@ class PageParser(HTMLParser):
         self.h1_count = 0
         self.meta = {}
         self.canonical = ""
+        self.alternate_feeds: list[str] = []
         self.images: list[dict[str, str]] = []
         self.links: list[str] = []
         self.ids: set[str] = set()
@@ -54,8 +55,12 @@ class PageParser(HTMLParser):
                 self.meta[name] = values.get("content") or ""
             if name == "viewport":
                 self.has_viewport = True
-        elif tag == "link" and (values.get("rel") or "").lower() == "canonical":
-            self.canonical = values.get("href") or ""
+        elif tag == "link":
+            rel = (values.get("rel") or "").lower()
+            if rel == "canonical":
+                self.canonical = values.get("href") or ""
+            elif rel == "alternate" and "atom+xml" in (values.get("type") or "").lower():
+                self.alternate_feeds.append(values.get("href") or "")
         elif tag == "img":
             self.images.append(values)
         elif tag == "a":
@@ -259,10 +264,21 @@ class StaticSiteTests(unittest.TestCase):
             self.assertIn("WebSite", types)
             if path != BASE_PATH + "/":
                 self.assertIn("BreadcrumbList", types)
-        home = json.loads(self.pages[BASE_PATH + "/"].schema_blocks[0])
-        self.assertIn("FAQPage", {node.get("@type") for node in home["@graph"]})
-        faq = next(node for node in home["@graph"] if node.get("@type") == "FAQPage")
-        self.assertEqual(len(faq["mainEntity"]), 5)
+        faq_pages = {
+            BASE_PATH + "/": build_site.FAQS,
+            BASE_PATH + "/leaderboards/": build_site.LEADERBOARD_FAQS,
+            BASE_PATH + "/protocols/": build_site.PROTOCOL_FAQS,
+            BASE_PATH + "/datasets/": build_site.DATASET_FAQS,
+        }
+        for path, expected_faqs in faq_pages.items():
+            with self.subTest(path=path, schema="FAQPage"):
+                payload = json.loads(self.pages[path].schema_blocks[0])
+                self.assertIn("FAQPage", {node.get("@type") for node in payload["@graph"]})
+                faq = next(node for node in payload["@graph"] if node.get("@type") == "FAQPage")
+                self.assertEqual(len(faq["mainEntity"]), len(expected_faqs))
+                source_html = target_file(path).read_text(encoding="utf-8")
+                for item in expected_faqs:
+                    self.assertIn(f'<summary>{item["question"]}</summary>', source_html)
 
     def test_search_index_and_exclusions(self) -> None:
         records = json.loads((SITE / "assets" / "search-index.json").read_text(encoding="utf-8"))
@@ -274,6 +290,10 @@ class StaticSiteTests(unittest.TestCase):
         self.assertNotIn("text-bounded incremental evidence migration", site_text)
 
     def test_feeds_and_web_assets(self) -> None:
+        feed_url = ORIGIN + BASE_PATH + "/feed.xml"
+        for path, page in self.pages.items():
+            with self.subTest(path=path, asset="Atom feed discovery"):
+                self.assertEqual(page.alternate_feeds, [feed_url])
         ET.parse(SITE / "feed.xml")
         self.assertTrue((SITE / "assets" / "style.css").stat().st_size < 30000)
         self.assertTrue((SITE / "assets" / "search.js").stat().st_size < 10000)
@@ -286,6 +306,11 @@ class StaticSiteTests(unittest.TestCase):
             verification.read_text(encoding="utf-8").strip(),
             "google-site-verification: googlef854b2e830983ba9.html",
         )
+        indexnow_keys = [path for path in SITE.glob("*.txt") if re.fullmatch(r"[A-Za-z0-9]{8,128}", path.stem)]
+        self.assertEqual(len(indexnow_keys), 1)
+        key = indexnow_keys[0]
+        self.assertRegex(key.stem, r"^[A-Za-z0-9]{8,128}$")
+        self.assertEqual(key.read_text(encoding="utf-8").strip(), key.stem)
 
 
 if __name__ == "__main__":
