@@ -68,10 +68,10 @@
       {% for board in featured_boards %}
       <article class="feature-card">
         <span class="tag tag-coral">{{ board.dataset }}</span>
-        <h3>{{ board.task }}</h3>
+        <h3>{% if board.id == "twitter_mabsa_jmasa_f1" %}Twitter-2015 / Twitter-2017 JMASA{% else %}{{ board.task }}{% endif %}</h3>
         <p>{{ board.metric }}</p>
         <p><strong>{{ board.row_count }} rows.</strong> Alignment: {{ board.protocol.alignment }}. Acc-2: {{ board.protocol.acc2_protocol }}.</p>
-        <a class="button button-small button-secondary" href="{{ url('/leaderboards/#' + board.id) }}">Inspect protocol</a>
+        <a class="button button-small button-secondary" href="{{ url('/leaderboards/#' + board.id) }}">Inspect protocol</a>{% if board.id == "twitter_mabsa_jmasa_f1" %} <a class="button button-small button-secondary" href="{{ url('/guides/mabsa/') }}">JMASA guide</a>{% endif %}
       </article>
       {% endfor %}
     </div>
