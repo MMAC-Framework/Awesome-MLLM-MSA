@@ -26,6 +26,7 @@ jobs:
             --exclude link.springer.com
             --exclude researchgate.net
             --exclude oro.open.ac.uk
+            --exclude https://doi.org/10.1145/3586075
             --exclude twitter.com
             --exclude x.com
             README.md CONTRIBUTING.md docs bibtex data
