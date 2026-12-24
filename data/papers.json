@@ -1800,10 +1800,11 @@
     "alignment": "Image-Text",
     "one_line_contribution": "Uses a Teacher-Assistant-Student pipeline to distill multimodal CoT sentiment rationales into a 3B model for JMSRC.",
     "key_boundary_or_caveat": "Image-text MSA/MASC only (not video-audio-text); shared test splits lack gold CoT references for reasoning evaluation.",
-    "metadata_source": "research_packet",
-    "verified_date": "2026-12-20",
+    "metadata_source": "ACL Anthology camera-ready; DOI metadata cross-checked; arXiv v2 author list predates the final camera-ready",
+    "verified_date": "2026-12-24",
     "verification_tier": "full",
-    "aplus_session": null
+    "aplus_session": null,
+    "doi": "10.18653/v1/2026.findings-acl.784"
   },
   {
     "id": "han_merr1",
