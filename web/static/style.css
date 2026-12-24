@@ -322,7 +322,7 @@ details.leaderboard-card[open] summary { margin-bottom: 20px; }
 
 .site-footer { padding-top: 64px; background: var(--ink); color: var(--white); }
 .footer-grid { display: grid; grid-template-columns: 1.6fr .7fr .8fr; gap: 60px; }
-.footer-grid > div { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.footer-grid > div { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .footer-brand { font-family: var(--serif); color: var(--white); font-size: 1.25rem; font-weight: 700; text-decoration: none; }
 .footer-grid p { color: #b8cad8; font-size: 0.88rem; max-width: 460px; }
 .footer-star-copy { margin-top: 8px; }
@@ -332,6 +332,7 @@ details.leaderboard-card[open] summary { margin-bottom: 20px; }
 .footer-star-button span[aria-hidden="true"] { font-size: 1rem; }
 .footer-label { color: #f0c96f !important; font-size: 0.7rem !important; font-weight: 850; letter-spacing: 0.12em; text-transform: uppercase; }
 .footer-grid a:not(.footer-brand) { color: #d7e2ea; font-size: 0.86rem; text-decoration: none; }
+.footer-grid a:not(.footer-brand):not(.footer-star-button) { display: inline-flex; min-height: 24px; align-items: center; }
 .footer-grid a.footer-star-button { color: var(--ink); background: var(--gold); border-color: var(--gold); }
 .footer-grid a.footer-star-button:hover { color: var(--ink); background: #f2c767; }
 .footer-grid a:hover { color: white; }
@@ -339,7 +340,6 @@ details.leaderboard-card[open] summary { margin-bottom: 20px; }
 .footer-bottom p { color: #9fb3c2; font-size: 0.74rem; margin: 0; }
 
 /* Avoid paying full layout cost for sections and cards below the initial viewport. */
-main > section:not(:first-of-type),
 .paper-row,
 .leaderboard-card,
 .category-card {
