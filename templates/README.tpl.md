@@ -19,7 +19,7 @@
 
 </div>
 
-> **Scope:** 2022–2026+ LLM/MLLM methods, with pre-LLM bridge baselines retained for comparison. Every visible field is sourced from the verified research packet or the official arXiv API. Missing source details stay `null` or `N/A`; no metric is interpolated.
+> **Scope:** 2022–2026+ LLM/MLLM methods, with pre-LLM bridge baselines retained for comparison. Every visible field is sourced from the verified research packet or the official arXiv API. When primary metadata or a benchmark value could not be verified, the pages say so explicitly; no metric is interpolated.
 
 ## Why This Repository?
 
