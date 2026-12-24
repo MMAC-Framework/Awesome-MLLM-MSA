@@ -10,6 +10,7 @@ on:
       - docs/**
       - CONTRIBUTING.md
       - scripts/build_site.py
+      - scripts/indexnow.py
       - scripts/test_site.py
       - requirements.txt
       - .github/workflows/pages.yml
@@ -53,3 +54,5 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Notify IndexNow
+        run: python scripts/indexnow.py --origin https://mmac-framework.github.io/Awesome-MLLM-MSA
