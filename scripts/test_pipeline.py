@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import copy
 import json
+import subprocess
 import sys
 import unittest
 import xml.etree.ElementTree as ET
@@ -285,6 +286,17 @@ class PipelineTests(unittest.TestCase):
             text = path.read_text(encoding="utf-8").casefold()
             for token in excluded:
                 self.assertNotIn(token, text, f"{token} remains public in {path.relative_to(ROOT)}")
+
+    def test_public_contributor_identity_is_canonical(self):
+        shortlog = subprocess.run(
+            ["git", "-C", str(ROOT), "shortlog", "-sne", "--all"],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout
+        self.assertNotIn("Jyun", shortlog)
+        self.assertIn("Aplus 云组会", shortlog)
+        self.assertIn("Jyun <15397706+jyun39@user.noreply.gitee.com>", (ROOT / ".mailmap").read_text(encoding="utf-8"))
 
     def test_yaml_syntax_and_issue_form_structure(self):
         files = list((ROOT / ".github").rglob("*.yml"))
