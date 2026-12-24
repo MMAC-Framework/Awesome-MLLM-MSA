@@ -24,7 +24,7 @@
     <text x="70" y="443" fill="#102A43" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700">Find the paper.</text>
     <text x="70" y="482" fill="#102A43" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700">Check the protocol.</text>
     <text x="70" y="521" fill="#102A43" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700">Compare only what is comparable.</text>
-    <text x="70" y="566" fill="#35546D" font-size="18">107 verified papers · 76 benchmark rows · 25 datasets</text>
+    <text x="70" y="566" fill="#35546D" font-size="18">107 verified papers · 76 benchmark rows · 24 datasets</text>
   </g>
   <g font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, sans-serif">
     <rect x="790" y="384" width="340" height="150" rx="18" fill="#FFFDF9" stroke="#D8D1C3"/>
