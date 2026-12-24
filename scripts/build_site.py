@@ -438,8 +438,19 @@ def build() -> None:
         seen_paths.add(item["path"])
         sitemap_urls.append(f"<url><loc>{escape(canonical(item['path']))}</loc><lastmod>{LAST_MODIFIED}</lastmod><priority>{item['priority']}</priority></url>")
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(sitemap_urls) + "</urlset>\n"
+    sitemap_url = f"{SITE_URL}/sitemap.xml"
     (OUT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+    sitemap_index = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        f"<sitemap><loc>{escape(sitemap_url)}</loc><lastmod>{LAST_MODIFIED}</lastmod></sitemap>"
+        "</sitemapindex>\n"
+    )
+    (OUT / "sitemap-index.xml").write_text(sitemap_index, encoding="utf-8")
+    (OUT / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\nSitemap: {sitemap_url}\nSitemap: {SITE_URL}/sitemap-index.xml\n",
+        encoding="utf-8",
+    )
     (OUT / "llms.txt").write_text(
         "# Awesome-MLLM-MSA\n\n> A protocol-audited, machine-readable research directory for LLM and MLLM multimodal sentiment analysis.\n\n"
         f"Canonical site: {SITE_URL}/\nPapers: {SITE_URL}/papers/\nLeaderboards: {SITE_URL}/leaderboards/\nDatasets: {SITE_URL}/datasets/\nProtocols: {SITE_URL}/protocols/\nSource data: {REPOSITORY}/tree/main/data\n",

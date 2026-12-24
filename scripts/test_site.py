@@ -252,7 +252,11 @@ class StaticSiteTests(unittest.TestCase):
         self.assertIn("User-agent: Googlebot", robots)
         self.assertIn("Allow: /", robots)
         self.assertIn(f"Sitemap: {ORIGIN}{BASE_PATH}/sitemap.xml", robots)
+        self.assertIn(f"Sitemap: {ORIGIN}{BASE_PATH}/sitemap-index.xml", robots)
         self.assertNotIn("Disallow: /", robots)
+        index_tree = ET.parse(SITE / "sitemap-index.xml")
+        child_urls = index_tree.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}sitemap/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
+        self.assertEqual([element.text for element in child_urls], [f"{ORIGIN}{BASE_PATH}/sitemap.xml"])
 
     def test_structured_data(self) -> None:
         for path, page in self.pages.items():
