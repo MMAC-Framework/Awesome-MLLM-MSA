@@ -197,6 +197,8 @@ h3 { font-size: 1.35rem; margin-bottom: 10px; }
 .section-dark .section-heading p, .section-dark .muted { color: #b8cad8; }
 .kicker { color: var(--ink-soft); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; margin-bottom: 11px; }
 .section-dark .kicker { color: #f0c96f; }
+.section-dark .button-secondary { color: var(--white); border-color: var(--white); background: transparent; }
+.section-dark .button-secondary:hover { color: var(--ink); background: var(--white); }
 
 .stats-band { background: var(--white); border-bottom: 1px solid var(--line); }
 .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
