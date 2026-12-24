@@ -232,6 +232,10 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(by_id["affectagent2026"]["code_url"], "https://github.com/Wz1h1NG1/AffectAgent")
         self.assertEqual(by_id["scef2026"]["authors"], "Minghui Zhu, Yushan Pan, Zuhe Li, Yihong Wang, Di Wu, Kaiwei Wang, Zhijie Xu")
         self.assertEqual(by_id["eanet2026"]["authors"], "Aoqiang Zhu, Min Hu, Xiaohua Wang, Yan Xing, Yiming Tang, Jiaoyun Yang, Ning An, Fuji Ren")
+        self.assertEqual(by_id["unimse2022"]["venue"], "EMNLP 2022")
+        self.assertEqual(by_id["unimse2022"]["status"], "Published")
+        self.assertEqual(by_id["unimse2022"]["doi"], "10.18653/v1/2022.emnlp-main.534")
+        self.assertEqual(by_id["wang2023tetfn"]["title"], "TETFN: A text enhanced transformer fusion network for multimodal sentiment analysis")
         self.assertIn("seeds 1111, 1112, 1113", by_id["semmsa2026"]["protocol_notes"])
 
     def test_leaderboard_isolation_and_full_cmu_tables(self):

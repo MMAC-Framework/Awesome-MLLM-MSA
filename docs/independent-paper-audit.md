@@ -1,5 +1,7 @@
 # Independent Paper-Source Audit
 
+> **Post-remediation status (2026-12-24):** This document is the historical pre-remediation audit that drove the metadata corrections. The current public corpus contains **107** visible records after excluding two unverifiable records. Every reported correction has been applied, the full validation and site test suites pass, and a follow-up independent spot-check corrected two additional records: `unimse2022` now points to the peer-reviewed EMNLP 2022 DOI, and `wang2023tetfn` uses the exact Crossref title. Treat [`data/papers.json`](../../data/papers.json) as the current authoritative metadata state.
+
 - 审计日期：**2026-12-21（Asia/Taipei）**
 - 审计对象：`data/papers.json` 全部 **109** 条记录
 - 被审计文件 SHA-256：`2B825513F6F69D6A9CE23A14A01D8A9AEA92AFA87A90BFBD975E199ACFD24B9C`

@@ -192,6 +192,21 @@ LIVE_PAPER_OVERRIDES: dict[str, dict[str, Any]] = {
         "code_url": None,
         "key_boundary_or_caveat": "Authors list and exact backbone LLM name omitted in the retrieved HTML excerpt. The previously listed GitHub URL returned 404 during the Dec 21, 2026 link audit, so no code link is asserted.",
     },
+    "unimse2022": {
+        "venue": "EMNLP 2022",
+        "status": "Published",
+        "paper_url": "https://doi.org/10.18653/v1/2022.emnlp-main.534",
+        "doi": "10.18653/v1/2022.emnlp-main.534",
+        "key_boundary_or_caveat": "Crossref and ACL Anthology confirm the exact title, full author list, and EMNLP 2022 publication. Dataset and backbone fields still require direct paper reading.",
+        "metadata_source": "ACL Anthology + Crossref DOI metadata",
+        "verified_date": "2026-12-24",
+    },
+    "wang2023tetfn": {
+        "title": "TETFN: A text enhanced transformer fusion network for multimodal sentiment analysis",
+        "key_boundary_or_caveat": "Code URL points to the shared thuiar/MMSA integration rather than a dedicated project repository.",
+        "metadata_source": "Crossref DOI metadata; exact-title match",
+        "verified_date": "2026-12-24",
+    },
 }
 
 PAPER_LINK_REGISTRY = json.loads(
