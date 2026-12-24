@@ -30,6 +30,7 @@ farms, automated comments, or invented citations are used or recommended.
 | `laugustyniak/awesome-sentiment-analysis` | [PR #25](https://github.com/laugustyniak/awesome-sentiment-analysis/pull/25) | Open, mergeable, no review yet | Protocol-audited research index in an existing resources section |
 | `yuntaoshou/Awesome-Emotion-Reasoning` | [PR #4](https://github.com/yuntaoshou/Awesome-Emotion-Reasoning/pull/4) | Open, mergeable, no review yet | Relevant related-research resource entry |
 | `jmhmaxsat/Awesome-Multimodal-Affective-Computing` | [PR #1](https://github.com/jmhmaxsat/Awesome-Multimodal-Affective-Computing/pull/1) | Open, mergeable, no review yet | Relevant multimodal-affective-computing resource entry |
+| `donghao51/awesome-multimodal-adaptation` | [PR #7](https://github.com/donghao51/Awesome-Multimodal-Adaptation/pull/7) | Open, mergeable, no review yet | Related-resource entry in the existing resource-introduction area |
 
 A link is not claimed as a live backlink until an upstream maintainer merges it.
 
