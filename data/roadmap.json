@@ -142,84 +142,28 @@
   ],
   "venues_2027": [
     {
-      "conference": "**ICML 2027**",
-      "status": "**开放中**",
-      "abstract_deadline": "**2027-01-14** AoE（锁作者名单）",
-      "full_paper_deadline": "**2027-01-22** AoE（站点 01-08 开放）",
-      "notification_venue": "一阶段拒稿 02-23；终审 **05-03**；Camera-ready **05-28**；会期 **2027-07-31 至 08-06**（里约热内卢）",
-      "source_reliability": "**官方** (`icml.cc/Conferences/2027/CallForPapers`, `/Dates`, `/AuthorInstructions`)"
+      "conference": "[ICML 2027](https://icml.cc/Conferences/2027/CallForPapers)",
+      "status": "Open",
+      "abstract_deadline": "2027-01-14 AoE",
+      "full_paper_deadline": "2027-01-22 AoE",
+      "notification_venue": "$20 submission fee due 2027-01-28 AoE; see the official call and dates pages.",
+      "source_reliability": "Official ICML call, dates, and author instructions (verified 2026-12-24)"
     },
     {
-      "conference": "**ACL 2027 (ARR)**",
-      "status": "**开放中**",
-      "abstract_deadline": "无独立摘要",
-      "full_paper_deadline": "**ARR: 2027-01-04** AoE",
-      "notification_venue": "Commitment 与通知官方均为 `TBD`（第三方称 03-15 未证实）；会期 **2027-08-17 至 08-22**（京都）",
-      "source_reliability": "**官方** (`aclweb.org/portal/content/acl-2027-first-call-papers`)；Commitment 第三方未证实"
+      "conference": "[ACL 2027 ARR](https://www.aclweb.org/portal/content/acl-2027-first-call-papers)",
+      "status": "Open",
+      "abstract_deadline": "No separate abstract deadline",
+      "full_paper_deadline": "2027-01-04 AoE",
+      "notification_venue": "ACL 2027 in Kyoto, 2027-08-17 to 2027-08-22; commitment deadline remains TBD in the official first call.",
+      "source_reliability": "Official ACL first call (verified 2026-12-24)"
     },
     {
-      "conference": "**ICLR 2027**",
-      "status": "**已截止**",
-      "abstract_deadline": "2026-09-18",
-      "full_paper_deadline": "2026-09-25",
-      "notification_venue": "评审 2026-11-05；终审 2026-12-16；会期 **2027-04-26 至 04-30**（旧金山，建议复核场馆）",
-      "source_reliability": "第三方汇总 (`saiconference.com`, `opencurious.com`)"
-    },
-    {
-      "conference": "**ICLR 2028**",
-      "status": "未公布",
-      "abstract_deadline": null,
-      "full_paper_deadline": null,
-      "notification_venue": null,
-      "source_reliability": "无官方公告"
-    },
-    {
-      "conference": "**NeurIPS 2027**",
-      "status": "**未公布**",
-      "abstract_deadline": null,
-      "full_paper_deadline": "`null`（第三方按去年推算 2027-05-21，非官方）",
-      "notification_venue": "去年参照：05-04 摘要 / 05-06 全文；传欧洲举办城市待定",
-      "source_reliability": "官方未发 CfP (`saiconference.com`, `opencurious.com`)"
-    },
-    {
-      "conference": "**ACM MM 2027**",
-      "status": "**未公布**",
-      "abstract_deadline": null,
-      "full_paper_deadline": "`null`（`trybibby` 估 `[EST.]` **2027-04-09 11:59 UTC**）",
-      "notification_venue": "估 2027-10/11，地点待定",
-      "source_reliability": "非官方预估 (`trybibby.com`)"
-    },
-    {
-      "conference": "**ICCV 2027**",
-      "status": "未检索到",
-      "abstract_deadline": null,
-      "full_paper_deadline": null,
-      "notification_venue": null,
-      "source_reliability": "本次未命中（提示：`trybibby` 误标 `ECCV 2027 [EST.]`，奇偶年可疑，已剔除）"
-    },
-    {
-      "conference": "**EMNLP 2027**",
-      "status": "**未公布**",
-      "abstract_deadline": null,
-      "full_paper_deadline": null,
-      "notification_venue": null,
-      "source_reliability": "无 2027 官方公告"
-    },
-    {
-      "conference": "**IJCAI 2027**（邻近）",
-      "status": "**开放中**",
-      "abstract_deadline": "**2027-01-04**",
-      "full_paper_deadline": "**2027-01-11**",
-      "notification_venue": "会期 **2027-08-07 至 08-13**（京都）",
-      "source_reliability": "第三方汇总 (`saiconference.com`)"
-    },
-    {
-      "conference": "**AAAI-27 / CVPR 2027**（邻近）",
-      "status": "**已截止**",
-      "abstract_deadline": "2026-07-21 / 11-10",
-      "full_paper_deadline": "2026-07-28 / 11-16",
-      "notification_venue": "AAAI 2027-02-16 蒙特利尔；CVPR 终审 02-25，2027-06-20 西雅图",
-      "source_reliability": "第三方汇总 (`saiconference.com`, `opencurious.com`)"
+      "conference": "[IJCAI 2027](https://ijcai.org/future_conferences/)",
+      "status": "Open",
+      "abstract_deadline": "2027-01-04",
+      "full_paper_deadline": "2027-01-11",
+      "notification_venue": "IJCAI 2027 in Kyoto, 2027-08-07 to 2027-08-13; official site confirms the venue and dates.",
+      "source_reliability": "Deadlines from the verified Pass 2 calendar; recheck the official call before submitting"
     }
   ],
   "pass2_protocol_notes": "### 4.1 缺失模态、噪声与 TTA/持续学习协议核验\n\n- **`CMPL`（`arXiv:2608.20019`）— IMSAUMC 未见模态组合协议**：定义 7 种非空模态子集提示：单模态 $P_u = \\{\\hat{P}_1, \\hat{P}_2, \\hat{P}_3\\}$、双模态 $P_d = \\{\\hat{P}_4, \\hat{P}_5, \\hat{P}_6\\}$、全模态 $P_f = \\{\\hat{P}_7\\}$，用于测试训练阶段隐藏某些组合（如 `{A,V}` 与 `{T,A,V}`）时推理期的泛化能力；具体 $\\eta$ 扫描值 `null` 。\n- **`MoLAN`（Findings ACL 2026）— 模态分块动态去噪**：按 $P = m_v / k^*_v, Q = n_v / j^*_v$ 将视觉/声学张量分块，动态赋予去噪强度并注入跨模态注意力掩码；具体 SNR / 丢弃率表格 `null` 。\n- **`SemMSA`（`arXiv:2609.30238v2`）— 模态内缺失（Intra-Modal Missingness）**：在模态内部随机腐蚀部分 token、视频帧或声学片段（完整定量表已写入 `leaderboards_patch.json` 的 `missing_modality_intramodal`）；表头对应的确切缺失率 $\\eta$ 数值在摘要中未显示 。\n- **Reliability-Aware MSA（2026, RG#412268889）**：在 `CMU-MOSI` / `CMU-MOSEI` 官方说话人独立划分下提出统一协议（`Non-0` 二分类、固定缺失模式、分级腐蚀、未见算子、校准与选择性预测），但具体数值表未获取 。\n- **`MPLMM`（ACL 2024）、`RCAP`（AAAI 2026）、`UCEA`（Findings ACL 2026）**：具体 $\\eta$ 扫描表与 SNR/dB 分档表在本次摘录中均未暴露（`null`）。\n- **TTA 与持续学习指标（`TTA-MSA` AAAI 2025、`Smoothing the Shift` ICLR 2025、`Continual Prompt` NAACL 2025、`MM-TTA` CVPR 2026）**：论文元数据已确认，但具体的 `AIA`、`BWT` / 遗忘率、端到端适应延迟数值均不在检索摘要中（`null`）。\n\n",

@@ -6,22 +6,22 @@ A 16-paper progression from MSA foundations through LLM/MLLM adaptation, reasoni
 
 | Step | Paper | Why it is in the path |
 | ---: | --- | --- |
-| 1 | Poria et al. (IEEE TAFFC 2020)<br><sub>Poria et al. (IEEE TAFFC 2020)</sub> | **Poria et al. (IEEE TAFFC 2020)** — *Beneath the Tip of the Iceberg*（理解前 LLM 时代情感分析挑战）。 |
-| 2 | Bagher Zadeh et al. (ACL 2018)<br><sub>Bagher Zadeh et al. (ACL 2018)</sub> | **Bagher Zadeh et al. (ACL 2018)** — *CMU-MOSEI & Graph-MFN*（确立连续强度 MSA 基准）。 |
-| 3 | Tsai et al. (ACL 2019)<br><sub>Tsai et al. (ACL 2019)</sub> | **Tsai et al. (ACL 2019)** — *MulT*（非对齐跨模态注意力范式基线）。 |
-| 4 | Yu et al. (AAAI 2021)<br><sub>Yu et al. (AAAI 2021)</sub> | **Yu et al. (AAAI 2021)** — *Self-MM*（自监督单模态伪标签标杆）。 |
-| 5 | Liu et al. (ACM ICMI 2022)<br><sub>Liu et al. (ACM ICMI 2022)</sub> | **Liu et al. (ACM ICMI 2022)** — *CH-SIMS v2.0 & AV-MC*（显式标注非文本线索的中文基准）。 |
-| 6 | Yang et al. (\[arXiv:2406.08068\](https://arxiv.org/abs/2406.08068), 2024)<br><sub>Yang et al. ([arXiv:2406.08068](https://arxiv.org/abs/2406.08068), 2024)</sub> | **Yang et al. ([arXiv:2406.08068](https://arxiv.org/abs/2406.08068), 2024)** — 文本中心 LLM-MSA 综述（阅读时需留意官方文本重叠警示）。 |
-| 7 | Shou et al. (\[arXiv:2509.24322\](https://arxiv.org/abs/2509.24322), 2025)<br><sub>Shou et al. ([arXiv:2509.24322](https://arxiv.org/abs/2509.24322), 2025)</sub> | **Shou et al. ([arXiv:2509.24322](https://arxiv.org/abs/2509.24322), 2025)** — MLLM 情感识别与推理综述（配套 `Awesome-Emotion-Reasoning`）。 |
-| 8 | IJCAI 2026 Survey Track (`10.24963/ijcai.2026/897`)<br><sub>IJCAI 2026 Survey Track (10.24963/ijcai.2026/897)</sub> | **IJCAI 2026 Survey Track (`10.24963/ijcai.2026/897`)** — MER-with-LLMs 推理与幻觉分类树 。 |
-| 9 | Cheng et al. (NeurIPS 2024, \[arXiv:2406.11161\](https://arxiv.org/abs/2406.11161))<br><sub>Cheng et al. (NeurIPS 2024, [arXiv:2406.11161](https://arxiv.org/abs/2406.11161))</sub> | **Cheng et al. (NeurIPS 2024, [arXiv:2406.11161](https://arxiv.org/abs/2406.11161))** — *Emotion-LLaMA*（端到端 MLLM + MERR 解释数据集）。 |
-| 10 | Yang et al. (AAAI 2025)<br><sub>Yang et al. (AAAI 2025)</sub> | **Yang et al. (AAAI 2025)** — *MSE-Adapter*（轻量冻结 LLM 插件代表作）。 |
-| 11 | Lin et al. (NLPCC 2026 / \[arXiv:2608.16201\](https://arxiv.org/abs/2608.16201))<br><sub>Lin et al. (NLPCC 2026 / [arXiv:2608.16201](https://arxiv.org/abs/2608.16201))</sub> | **Lin et al. (NLPCC 2026 / [arXiv:2608.16201](https://arxiv.org/abs/2608.16201))** — *MGSI*（多粒度时序结构编码 + 冻结 LLM 伪 token）。 |
-| 12 | Zhao et al. (CVPR 2026 Highlight)<br><sub>Zhao et al. (CVPR 2026 Highlight)</sub> | **Zhao et al. (CVPR 2026 Highlight)** — *Prototype-as-Prompt*（情感原型提示驱动 LLM）。 |
-| 13 | Shangguan et al. (Findings ACL 2026, \[arXiv:2508.05234\](https://arxiv.org/abs/2508.05234))<br><sub>Shangguan et al. (Findings ACL 2026, [arXiv:2508.05234](https://arxiv.org/abs/2508.05234))</sub> | **Shangguan et al. (Findings ACL 2026, [arXiv:2508.05234](https://arxiv.org/abs/2508.05234))** — *MulCoT-RD*（教师-助教-学生 CoT 蒸馏至 3B）。 |
-| 14 | Luo et al. (\[arXiv:2604.00013\](https://arxiv.org/abs/2604.00013), 2026)<br><sub>Luo et al. ([arXiv:2604.00013](https://arxiv.org/abs/2604.00013), 2026)</sub> | **Luo et al. ([arXiv:2604.00013](https://arxiv.org/abs/2604.00013), 2026)** — *C2F-Thinker*（Hint-GRPO 解决连续情感 RL 稀疏奖励）。 |
-| 15 | Xu et al. (Findings ACL 2026, \[arXiv:2508.09145\](https://arxiv.org/abs/2508.09145))<br><sub>Xu et al. (Findings ACL 2026, [arXiv:2508.09145](https://arxiv.org/abs/2508.09145))</sub> | **Xu et al. (Findings ACL 2026, [arXiv:2508.09145](https://arxiv.org/abs/2508.09145))** — *MoLAN / MoLAN+*（模态感知分块动态去噪）。 |
-| 16 | CoVeR (\[arXiv:2611.20349\](https://arxiv.org/abs/2611.20349), 2026-11)<br><sub>CoVeR ([arXiv:2611.20349](https://arxiv.org/abs/2611.20349), 2026-11)</sub> | **CoVeR ([arXiv:2611.20349](https://arxiv.org/abs/2611.20349), 2026-11)** — *Words Speak Louder?*（语言捷径诊断基准 MR-Bench-A/H 与 LS/NS 权衡）。 |
+| 1 | Poria et al. (IEEE TAFFC 2020)<br><sub>Poria et al. (IEEE TAFFC 2020)</sub> | **Poria et al. (IEEE TAFFC 2020)** Not reported *Beneath the Tip of the Iceberg*（理解前 LLM 时代情感分析挑战）。 |
+| 2 | Bagher Zadeh et al. (ACL 2018)<br><sub>Bagher Zadeh et al. (ACL 2018)</sub> | **Bagher Zadeh et al. (ACL 2018)** Not reported *CMU-MOSEI & Graph-MFN*（确立连续强度 MSA 基准）。 |
+| 3 | Tsai et al. (ACL 2019)<br><sub>Tsai et al. (ACL 2019)</sub> | **Tsai et al. (ACL 2019)** Not reported *MulT*（非对齐跨模态注意力范式基线）。 |
+| 4 | Yu et al. (AAAI 2021)<br><sub>Yu et al. (AAAI 2021)</sub> | **Yu et al. (AAAI 2021)** Not reported *Self-MM*（自监督单模态伪标签标杆）。 |
+| 5 | Liu et al. (ACM ICMI 2022)<br><sub>Liu et al. (ACM ICMI 2022)</sub> | **Liu et al. (ACM ICMI 2022)** Not reported *CH-SIMS v2.0 & AV-MC*（显式标注非文本线索的中文基准）。 |
+| 6 | Yang et al. (\[arXiv:2406.08068\](https://arxiv.org/abs/2406.08068), 2024)<br><sub>Yang et al. ([arXiv:2406.08068](https://arxiv.org/abs/2406.08068), 2024)</sub> | **Yang et al. ([arXiv:2406.08068](https://arxiv.org/abs/2406.08068), 2024)** Not reported 文本中心 LLM-MSA 综述（阅读时需留意官方文本重叠警示）。 |
+| 7 | Shou et al. (\[arXiv:2509.24322\](https://arxiv.org/abs/2509.24322), 2025)<br><sub>Shou et al. ([arXiv:2509.24322](https://arxiv.org/abs/2509.24322), 2025)</sub> | **Shou et al. ([arXiv:2509.24322](https://arxiv.org/abs/2509.24322), 2025)** Not reported MLLM 情感识别与推理综述（配套 `Awesome-Emotion-Reasoning`）。 |
+| 8 | IJCAI 2026 Survey Track (`10.24963/ijcai.2026/897`)<br><sub>IJCAI 2026 Survey Track (10.24963/ijcai.2026/897)</sub> | **IJCAI 2026 Survey Track (`10.24963/ijcai.2026/897`)** Not reported MER-with-LLMs 推理与幻觉分类树 。 |
+| 9 | Cheng et al. (NeurIPS 2024, \[arXiv:2406.11161\](https://arxiv.org/abs/2406.11161))<br><sub>Cheng et al. (NeurIPS 2024, [arXiv:2406.11161](https://arxiv.org/abs/2406.11161))</sub> | **Cheng et al. (NeurIPS 2024, [arXiv:2406.11161](https://arxiv.org/abs/2406.11161))** Not reported *Emotion-LLaMA*（端到端 MLLM + MERR 解释数据集）。 |
+| 10 | Yang et al. (AAAI 2025)<br><sub>Yang et al. (AAAI 2025)</sub> | **Yang et al. (AAAI 2025)** Not reported *MSE-Adapter*（轻量冻结 LLM 插件代表作）。 |
+| 11 | Lin et al. (NLPCC 2026 / \[arXiv:2608.16201\](https://arxiv.org/abs/2608.16201))<br><sub>Lin et al. (NLPCC 2026 / [arXiv:2608.16201](https://arxiv.org/abs/2608.16201))</sub> | **Lin et al. (NLPCC 2026 / [arXiv:2608.16201](https://arxiv.org/abs/2608.16201))** Not reported *MGSI*（多粒度时序结构编码 + 冻结 LLM 伪 token）。 |
+| 12 | Zhao et al. (CVPR 2026 Highlight)<br><sub>Zhao et al. (CVPR 2026 Highlight)</sub> | **Zhao et al. (CVPR 2026 Highlight)** Not reported *Prototype-as-Prompt*（情感原型提示驱动 LLM）。 |
+| 13 | Shangguan et al. (Findings ACL 2026, \[arXiv:2508.05234\](https://arxiv.org/abs/2508.05234))<br><sub>Shangguan et al. (Findings ACL 2026, [arXiv:2508.05234](https://arxiv.org/abs/2508.05234))</sub> | **Shangguan et al. (Findings ACL 2026, [arXiv:2508.05234](https://arxiv.org/abs/2508.05234))** Not reported *MulCoT-RD*（教师-助教-学生 CoT 蒸馏至 3B）。 |
+| 14 | Luo et al. (\[arXiv:2604.00013\](https://arxiv.org/abs/2604.00013), 2026)<br><sub>Luo et al. ([arXiv:2604.00013](https://arxiv.org/abs/2604.00013), 2026)</sub> | **Luo et al. ([arXiv:2604.00013](https://arxiv.org/abs/2604.00013), 2026)** Not reported *C2F-Thinker*（Hint-GRPO 解决连续情感 RL 稀疏奖励）。 |
+| 15 | Xu et al. (Findings ACL 2026, \[arXiv:2508.09145\](https://arxiv.org/abs/2508.09145))<br><sub>Xu et al. (Findings ACL 2026, [arXiv:2508.09145](https://arxiv.org/abs/2508.09145))</sub> | **Xu et al. (Findings ACL 2026, [arXiv:2508.09145](https://arxiv.org/abs/2508.09145))** Not reported *MoLAN / MoLAN+*（模态感知分块动态去噪）。 |
+| 16 | CoVeR (\[arXiv:2611.20349\](https://arxiv.org/abs/2611.20349), 2026-11)<br><sub>CoVeR ([arXiv:2611.20349](https://arxiv.org/abs/2611.20349), 2026-11)</sub> | **CoVeR ([arXiv:2611.20349](https://arxiv.org/abs/2611.20349), 2026-11)** Not reported *Words Speak Louder?*（语言捷径诊断基准 MR-Bench-A/H 与 LS/NS 权衡）。 |
 
 ## Open Problems for 2027
 

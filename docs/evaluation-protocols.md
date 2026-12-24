@@ -22,7 +22,7 @@
 
 ### 6.4 持续学习与测试时适应（TTA）MSA 协议
 
-已核验的该赛道演进链条包括：面向 MSA 分布偏移的 **TTA-MSA**（AAAI 2025）、面向复杂多模态噪声稳定适应的 **Smoothing the Shift**（ICLR 2025）、面向动态缺失模态的持续提示适应（NAACL 2025），以及解耦稳定性与可塑性的 **MM-TTA**（CVPR 2026）。但本次检索摘要未涵盖 `AIA`、`BWT`/遗忘率、端到端适应延迟与零回放 vs 回放对比的具体数值表，故在仓库中将此板块标为 `Protocol Pending Pass 2`。
+已核验的该赛道演进链条包括：面向 MSA 分布偏移的 **TTA-MSA**（AAAI 2025）、面向复杂多模态噪声稳定适应的 **Smoothing the Shift**（ICLR 2025）、面向动态缺失模态的持续提示适应（NAACL 2025），以及解耦稳定性与可塑性的 **MM-TTA**（CVPR 2026）。但本次检索摘要未涵盖 `AIA`、`BWT`/遗忘率、端到端适应延迟与零回放 vs 回放对比的具体数值表，故在仓库中将此板块标为 **Protocol Pending Pass 2**。
 
 
 
@@ -34,9 +34,9 @@ The Pass 2 packet groups `TomBERT`, `ESAFN`, `CapTrBERT`, `JML`, `VLP-MABSA`, `C
 
 ### 4.1 缺失模态、噪声与 TTA/持续学习协议核验
 
-- **`CMPL`（`arXiv:2608.20019`）— IMSAUMC 未见模态组合协议**：定义 7 种非空模态子集提示：单模态 $P_u = \{\hat{P}_1, \hat{P}_2, \hat{P}_3\}$、双模态 $P_d = \{\hat{P}_4, \hat{P}_5, \hat{P}_6\}$、全模态 $P_f = \{\hat{P}_7\}$，用于测试训练阶段隐藏某些组合（如 `{A,V}` 与 `{T,A,V}`）时推理期的泛化能力；具体 $\eta$ 扫描值 `null` 。
-- **`MoLAN`（Findings ACL 2026）— 模态分块动态去噪**：按 $P = m_v / k^*_v, Q = n_v / j^*_v$ 将视觉/声学张量分块，动态赋予去噪强度并注入跨模态注意力掩码；具体 SNR / 丢弃率表格 `null` 。
+- **`CMPL`（`arXiv:2608.20019`）— IMSAUMC 未见模态组合协议**：定义 7 种非空模态子集提示：单模态 $P_u = \{\hat{P}_1, \hat{P}_2, \hat{P}_3\}$、双模态 $P_d = \{\hat{P}_4, \hat{P}_5, \hat{P}_6\}$、全模态 $P_f = \{\hat{P}_7\}$，用于测试训练阶段隐藏某些组合（如 `{A,V}` 与 `{T,A,V}`）时推理期的泛化能力；具体 $\eta$ 扫描值未在可核验原文中报告。
+- **`MoLAN`（Findings ACL 2026）— 模态分块动态去噪**：按 $P = m_v / k^*_v, Q = n_v / j^*_v$ 将视觉/声学张量分块，动态赋予去噪强度并注入跨模态注意力掩码；具体 SNR / 丢弃率表格未在可核验原文中报告。
 - **`SemMSA`（`arXiv:2609.30238v2`）— 模态内缺失（Intra-Modal Missingness）**：在模态内部随机腐蚀部分 token、视频帧或声学片段（完整定量表已写入 `leaderboards_patch.json` 的 `missing_modality_intramodal`）；表头对应的确切缺失率 $\eta$ 数值在摘要中未显示 。
 - **Reliability-Aware MSA（2026, RG#412268889）**：在 `CMU-MOSI` / `CMU-MOSEI` 官方说话人独立划分下提出统一协议（`Non-0` 二分类、固定缺失模式、分级腐蚀、未见算子、校准与选择性预测），但具体数值表未获取 。
-- **`MPLMM`（ACL 2024）、`RCAP`（AAAI 2026）、`UCEA`（Findings ACL 2026）**：具体 $\eta$ 扫描表与 SNR/dB 分档表在本次摘录中均未暴露（`null`）。
-- **TTA 与持续学习指标（`TTA-MSA` AAAI 2025、`Smoothing the Shift` ICLR 2025、`Continual Prompt` NAACL 2025、`MM-TTA` CVPR 2026）**：论文元数据已确认，但具体的 `AIA`、`BWT` / 遗忘率、端到端适应延迟数值均不在检索摘要中（`null`）。
+- **`MPLMM`（ACL 2024）、`RCAP`（AAAI 2026）、`UCEA`（Findings ACL 2026）**：具体 $\eta$ 扫描表与 SNR/dB 分档表在本次可核验摘录中均未报告。
+- **TTA 与持续学习指标（`TTA-MSA` AAAI 2025、`Smoothing the Shift` ICLR 2025、`Continual Prompt` NAACL 2025、`MM-TTA` CVPR 2026）**：论文元数据已确认，但具体的 `AIA`、`BWT` / 遗忘率、端到端适应延迟数值均未在可核验原文中报告。

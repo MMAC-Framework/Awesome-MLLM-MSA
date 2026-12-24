@@ -40,6 +40,9 @@ class PageParser(HTMLParser):
         self.html_lang = ""
         self.has_viewport = False
         self.has_main = False
+        self.visible_text: list[str] = []
+        self.in_script = False
+        self.in_style = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
@@ -68,9 +71,13 @@ class PageParser(HTMLParser):
                 self.links.append(values["href"])
         elif tag == "main":
             self.has_main = True
-        elif tag == "script" and (values.get("type") or "").lower() == "application/ld+json":
-            self.in_json_ld = True
-            self.json_buffer = []
+        elif tag == "script":
+            self.in_script = True
+            if (values.get("type") or "").lower() == "application/ld+json":
+                self.in_json_ld = True
+                self.json_buffer = []
+        elif tag == "style":
+            self.in_style = True
         identifier = values.get("id")
         if identifier:
             self.ids.add(identifier)
@@ -78,15 +85,21 @@ class PageParser(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag == "title":
             self.in_title = False
-        elif tag == "script" and self.in_json_ld:
-            self.schema_blocks.append("".join(self.json_buffer).strip())
-            self.in_json_ld = False
+        elif tag == "script":
+            if self.in_json_ld:
+                self.schema_blocks.append("".join(self.json_buffer).strip())
+                self.in_json_ld = False
+            self.in_script = False
+        elif tag == "style":
+            self.in_style = False
 
     def handle_data(self, data: str) -> None:
         if self.in_title:
             self.title += data
         if self.in_json_ld:
             self.json_buffer.append(data)
+        if not self.in_script and not self.in_style:
+            self.visible_text.append(data)
 
 
 def parse_page(path: Path) -> PageParser:
@@ -274,6 +287,11 @@ class StaticSiteTests(unittest.TestCase):
             BASE_PATH + "/protocols/": build_site.PROTOCOL_FAQS,
             BASE_PATH + "/datasets/": build_site.DATASET_FAQS,
         }
+        faq_pages.update({
+            BASE_PATH + guide["path"]: guide_faqs
+            for guide in build_site.GUIDE_DEFINITIONS
+            if (guide_faqs := build_site.GUIDE_FAQS.get(guide["path"]))
+        })
         for path, expected_faqs in faq_pages.items():
             with self.subTest(path=path, schema="FAQPage"):
                 payload = json.loads(self.pages[path].schema_blocks[0])
@@ -292,6 +310,13 @@ class StaticSiteTests(unittest.TestCase):
         self.assertIn("Official release not located", dataset_html)
         self.assertNotIn("**", survey_html)
         self.assertNotIn("`arXiv:", survey_html)
+
+    def test_no_bare_metadata_placeholders_in_visible_text(self) -> None:
+        placeholder = re.compile(r"(?i)(?<![\w-])(?:null|none|n/a)(?![\w-])")
+        for path, page in self.pages.items():
+            visible = " ".join(page.visible_text)
+            with self.subTest(path=path, check="bare metadata placeholder"):
+                self.assertIsNone(placeholder.search(visible))
 
     def test_surveys_render_exact_titles_and_secondary_sources(self) -> None:
         surveys = json.loads((ROOT / "data" / "surveys.json").read_text(encoding="utf-8"))

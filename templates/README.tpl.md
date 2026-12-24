@@ -61,7 +61,7 @@ This is a modern continuation of [`thuiar/AWESOME-MSA`](https://github.com/thuia
 
 ## Protocol-Separated Leaderboards
 
-These snapshots are intentionally narrow. Each table states the task, metric family, alignment, Acc-2/F1 protocol, seed policy, and source table. A dash in the source packet is rendered as `N/A`; it is never inferred from another row.
+These snapshots are intentionally narrow. Each table states the task, metric family, alignment, Acc-2/F1 protocol, seed policy, and source table. A dash in the source packet is rendered as **Not reported**; it is never inferred from another row.
 
 <!-- BEGIN:LEADERBOARD_SNAPSHOT -->
 <!-- END:LEADERBOARD_SNAPSHOT -->
@@ -153,7 +153,7 @@ The preferred route is the structured Issue Form. Maintainers review provenance 
 
 ## Citation and License
 
-If this directory saves you time, cite the original papers and surveys rather than this curation. A starter BibTeX library is available at [`bibtex/references.bib`](bibtex/references.bib).
+If this directory saves you time, cite the original papers and surveys rather than this curation. A starter BibTeX library is available at [`bibtex/references.bib`](bibtex/references.bib), and repository-level citation metadata is available in [`CITATION.cff`](CITATION.cff).
 
 Curated data and documentation are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); scripts, schemas, and workflows use the MIT license. See [LICENSE](LICENSE).
 

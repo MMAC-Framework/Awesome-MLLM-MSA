@@ -84,6 +84,34 @@ PROTOCOL_FAQS = [
 ]
 
 
+GUIDE_FAQS = {
+    "/guides/cmu-mosi-mosei-benchmarks/": [
+        {"question": "Where is the aligned CMU-MOSI or CMU-MOSEI leaderboard?", "answer": "A complete aligned table is not published here until alignment, the Has-0 or Non-0 boundary, input features, seed aggregation, and source table all pass audit. The current complete-modality rows are unaligned and remain separate from the Pass 2 aligned-table tracker."},
+        {"question": "Can an aligned score and an unaligned score be ranked together?", "answer": "No. Aligned and unaligned inputs preserve different temporal structure and usually use different preprocessing and fusion assumptions. Compare only rows from the same alignment and metric protocol."},
+        {"question": "Can Has-0 and Non-0 Acc-2 values be compared directly?", "answer": "No. Has-0 and Non-0 evaluate different neutral-label boundaries and test populations. A lower or higher value is not evidence of a better method unless the evaluation subset is the same."},
+    ],
+    "/guides/missing-modality/": [
+        {"question": "Why are missing-modality scores separate from complete-modality leaderboards?", "answer": "Missing-modality experiments change the available inputs and often aggregate across missing rates, modality subsets, seeds, or checkpoint-selection rules. Those scores answer a different question from complete-input benchmark accuracy."},
+        {"question": "What must match before two missing-modality results are compared?", "answer": "The affected modality, missing rate, remaining inputs, missingness pattern, metric definition, seed set, and checkpoint-selection rule must match. Intra-modal corruption and whole-modality removal are also different protocols."},
+        {"question": "Is best-checkpoint selection at a missing rate a fair final score?", "answer": "It is a documented experimental protocol, not automatically a deployment estimate. Report the checkpoint-selection rule and keep it consistent across methods; otherwise the comparison is not protocol-matched."},
+    ],
+    "/guides/ch-sims-benchmarks/": [
+        {"question": "Are CH-SIMS and CH-SIMSv2 the same benchmark?", "answer": "No. CH-SIMS is the original Chinese video-audio-text dataset; CH-SIMSv2 is a larger later benchmark with additional labeled and unlabeled video material. Scores must keep the dataset and split explicit."},
+        {"question": "Does MGSI Table 2 state Has-0 or Non-0 Acc-2?", "answer": "No. The audited Table 2 does not state whether Acc-2 uses a Has-0 or Non-0 boundary, nor does it fully specify F1 aggregation and seed handling. The rows are therefore labelled as not stated and isolated."},
+        {"question": "Why does the CH-SIMS guide show 12 rows per table?", "answer": "The two isolated leaderboards each contain the 12 MGSI Table 2 rows for their corresponding dataset. They are transcribed from the same source table but are never merged into one cross-dataset ranking."},
+    ],
+    "/guides/mabsa/": [
+        {"question": "What does JMASA mean?", "answer": "JMASA means Joint Multimodal Aspect-Sentiment Analysis: the model extracts image-text aspect terms and predicts each aspect's sentiment polarity in one evaluation pipeline."},
+        {"question": "Which datasets are standard for JMASA?", "answer": "Twitter-2015 and Twitter-2017 are the common image-text JMASA benchmarks. Their reported precision, recall, and F1 are separate from video-audio-text CMU-MOSI or CMU-MOSEI metrics."},
+        {"question": "Can a MASC-only result be compared with an end-to-end JMASA result?", "answer": "No. MASC evaluates aspect-category sentiment with different outputs and metrics, while end-to-end JMASA jointly evaluates aspect extraction and polarity. They must remain separate tasks."},
+    ],
+    "/guides/llm-mllm-msa/": [
+        {"question": "What changed when LLMs entered multimodal sentiment analysis?", "answer": "The main shift is from pre-extracted feature fusion to frozen language backbones, adapters, prompting, end-to-end multimodal training, and explicit reasoning. Evaluation still depends on the dataset, task, alignment, metric boundary, and input stack."},
+        {"question": "Does a newer MLLM automatically beat a classic fusion baseline?", "answer": "No. A comparison is valid only when dataset splits, feature or raw-input regime, alignment, metric protocol, training budget, and aggregation are comparable. Protocol drift can dominate apparent model differences."},
+        {"question": "How should reasoning papers be evaluated?", "answer": "Separate answer accuracy from explanation quality and hallucination checks. A persuasive rationale does not establish a better sentiment prediction, and generated explanations require their own evidence standard."},
+    ],
+}
+
 GUIDE_DEFINITIONS = [
     {"path": "/guides/cmu-mosi-mosei-benchmarks/", "source": "cmu-mosi-mosei-benchmarks.md", "title": "CMU-MOSI and CMU-MOSEI benchmarks: how to compare results", "h1": "CMU-MOSI and CMU-MOSEI benchmarks without protocol drift", "description": "Use CMU-MOSI and CMU-MOSEI results correctly by separating aligned and unaligned settings, Has-0 and Non-0 protocols, feature stacks, and seed aggregation.", "eyebrow": "Benchmark guide · CMU-MOSI / CMU-MOSEI"},
     {"path": "/guides/missing-modality/", "source": "missing-modality.md", "title": "Missing-modality multimodal sentiment analysis: benchmarks and caveats", "h1": "Missing-modality multimodal sentiment analysis", "description": "Understand complete-modality versus intra-modal missingness, missing-rate protocols, best-checkpoint selection, and why these results require separate tables.", "eyebrow": "Robustness guide · missing modality"},
@@ -121,15 +149,19 @@ def truncate_description(value: str, limit: int = 158) -> str:
     return shortened + "…"
 
 
-def display(value: Any) -> str:
-    if value is None or value == "" or str(value).strip() in {"N/A", "null", "None"}:
-        return "Not stated"
-    return str(value)
+PLACEHOLDER_VALUES = {"N/A", "NULL", "NONE", "—"}
+
+
+def display(value: Any, fallback: str = "Not reported") -> str:
+    raw = "" if value is None else str(value).strip()
+    if not raw or raw.upper() in PLACEHOLDER_VALUES:
+        return fallback
+    return re.sub(r"(?i)(?<!\w)(null|none|n/a|—)(?!\w)", fallback, raw)
 
 
 def format_metric(value: Any) -> str:
     if value is None or value == "":
-        return "Not stated"
+        return "Not reported"
     if isinstance(value, float):
         return f"{value:.4g}"
     return display(value)
@@ -237,7 +269,12 @@ def rewrite_html_links(rendered: str) -> str:
 
 def markdown_body(path: Path) -> str:
     text = path.read_text(encoding="utf-8")
-    text = text.replace("`null` or `N/A`", "explicitly marked as missing")
+    text = re.sub(
+        r"`(?:null|N/A)`",
+        "`not reported`",
+        text,
+        flags=re.IGNORECASE,
+    )
     rendered = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc"]).convert(text)
     rendered = re.sub(r"<h1[^>]*>.*?</h1>", "", rendered, count=1, flags=re.DOTALL | re.IGNORECASE)
     return rewrite_html_links(rendered)
@@ -333,6 +370,7 @@ def build() -> None:
 
     env = Environment(loader=FileSystemLoader(WEB / "templates"), autoescape=select_autoescape(["html", "xml"]), trim_blocks=True, lstrip_blocks=True)
     env.globals.update(url=base_url, asset_url=asset_url, site_url=SITE_URL, site_repository=REPOSITORY, display=display, format_metric=format_metric, last_updated=LAST_MODIFIED)
+    env.filters.update(display=display, format_metric=format_metric)
     pages_for_sitemap: list[dict[str, Any]] = []
 
     def render_page(template_name: str, path: str, title: str, description: str, *, active_nav: str = "", breadcrumbs: list[dict[str, Any]] | None = None, schema: dict[str, Any] | None = None, faqs: list[dict[str, str]] | None = None, include_search: bool = False, og_type: str = "website", extra: dict[str, Any] | None = None, output: str | None = None) -> None:
@@ -409,8 +447,9 @@ def build() -> None:
     for guide in GUIDE_DEFINITIONS:
         body_html = markdown_body(WEB / "content" / guide["source"])
         schema_page = {"@type": "Article", "@id": canonical(guide["path"]), "headline": guide["h1"], "name": guide["title"], "url": canonical(guide["path"]), "description": guide["description"], "author": {"@id": SITE_URL + "/#organization"}}
-        render_page("markdown.html", guide["path"], guide["title"], guide["description"], active_nav="papers", schema=schema_page,
-            extra={"eyebrow": guide["eyebrow"], "h1": guide["h1"], "description": guide["description"], "body_html": body_html, "priority": "0.85"})
+        guide_faqs = GUIDE_FAQS.get(guide["path"])
+        render_page("markdown.html", guide["path"], guide["title"], guide["description"], active_nav="papers", schema=schema_page, faqs=guide_faqs,
+            extra={"eyebrow": guide["eyebrow"], "h1": guide["h1"], "description": guide["description"], "body_html": body_html, "faqs": guide_faqs, "priority": "0.85"})
 
     search_schema = {"@type": "WebPage", "@id": canonical("/search/"), "name": "Search multimodal sentiment analysis papers", "url": canonical("/search/"), "description": "Search verified multimodal sentiment analysis papers by title, author, venue, dataset, category, or research topic."}
     render_page("search.html", "/search/", "Search multimodal sentiment analysis papers",

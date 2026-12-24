@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this protocol-audited research directory, cite the original papers and this repository where appropriate."
+title: "Awesome-MLLM-MSA: Protocol-Audited LLM and MLLM Multimodal Sentiment Analysis Index"
+type: software
+authors:
+  - name: "Aplus 云组会"
+    alias: "Aplus-Nexus"
+    website: "https://github.com/Aplus-Nexus"
+repository-code: "https://github.com/MMAC-Framework/Awesome-MLLM-MSA"
+url: "https://mmac-framework.github.io/Awesome-MLLM-MSA/"
+abstract: "A source-audited index of LLM and MLLM multimodal sentiment analysis papers, protocol-separated benchmarks, datasets, surveys, and evaluation guides."
+keywords:
+  - multimodal sentiment analysis
+  - multimodal large language models
+  - CMU-MOSI
+  - CMU-MOSEI
+  - CH-SIMS
+  - MABSA
+  - benchmark reproducibility
+license: CC-BY-4.0
+version: "2026.12"
+date-released: 2026-12-24

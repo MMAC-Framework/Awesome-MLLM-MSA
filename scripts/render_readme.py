@@ -129,10 +129,12 @@ def linkify_text(value: str) -> str:
     return text
 
 
-def cell(value: Any, fallback: str = "N/A") -> str:
-    if value is None or value == "":
-        value = fallback
-    return linkify_text(str(value).replace("|", "\\|").replace("\n", " ").strip())
+def cell(value: Any, fallback: str = "Not reported") -> str:
+    raw = "" if value is None else str(value).strip()
+    if not raw or raw.upper() in {"N/A", "NULL", "NONE", "—"}:
+        raw = fallback
+    raw = re.sub(r"(?i)(?<!\w)(null|none|n/a|—)(?!\w)", fallback, raw)
+    return linkify_text(raw.replace("|", "\\|").replace("\n", " ").strip())
 
 
 def safe_link_text(value: str) -> str:
@@ -439,8 +441,8 @@ def ecosystem_table(ecosystem: list[dict[str, Any]]) -> str:
     lines = ["| Repository | Snapshot | Coverage | Type | Boundary / Gap |", "| --- | --- | --- | --- | --- |"]
     for item in ecosystem:
         lines.append(
-            f"| [{safe_link_text(item['repository'])}]({item['url']})<br><sub>Stars: {cell(item.get('stars_snapshot'))}"
-            f" · Updated: {cell(item.get('last_update'))}</sub> | {cell(item.get('classification'))} | "
+            f"| [{safe_link_text(item['repository'])}]({item['url']})<br><sub>Snapshot: {cell(item.get('stars_snapshot'))}"
+            f" · {cell(item.get('last_update'))}</sub> | {cell(item.get('classification'))} | "
             f"{cell(item.get('coverage'))} | {cell(item.get('gap'))} |"
         )
     return "\n".join(lines)
@@ -540,7 +542,7 @@ def generated_files() -> dict[Path, str]:
             "[← Back to the main directory](../../README.md)\n\n"
             f"# {category} · {title}\n\n"
             f"{description}\n\n"
-            f"**Verified records:** {len(category_papers)}. Missing source details remain `null` or `N/A`; "
+            f"**Verified records:** {len(category_papers)}. Missing source details remain **not reported**; "
             "secondary-category cross-links are visible in [`data/papers.json`](../../data/papers.json).\n\n"
             + paper_table(category_papers)
             + "\n"

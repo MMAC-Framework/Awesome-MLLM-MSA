@@ -265,10 +265,15 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(len(ecosystem), 17)
         self.assertNotIn("ttrikn-msmsa-sm", {item["id"] for item in ecosystem})
         venues = load("data/roadmap.json")["venues_2027"]
+        self.assertEqual(len(venues), 3)
         venue_text = " ".join(item["conference"] for item in venues)
         self.assertIn("ICML 2027", venue_text)
-        self.assertIn("ACL 2027 (ARR)", venue_text)
+        self.assertIn("ACL 2027 ARR", venue_text)
         self.assertIn("IJCAI 2027", venue_text)
+        self.assertIn("2027-01-28", venues[0]["notification_venue"])
+        for venue in venues:
+            for value in venue.values():
+                self.assertNotRegex(value or "", r"(?i)(?<!\w)(?:null|none|n/a)(?!\w)")
 
     def test_arxiv_links_are_canonical_and_unversioned(self):
         papers = load("data/papers.json")
@@ -457,6 +462,17 @@ class PipelineTests(unittest.TestCase):
         readme = render_readme.generated_files()[ROOT / "README.md"]
         self.assertIn("C2F-Thinker: Coarse-to-Fine Reasoning", readme)
         self.assertNotIn("MSA-Thinker", readme)
+
+    def test_repository_citation_and_readme_metadata(self) -> None:
+        citation = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
+        self.assertEqual(citation["cff-version"], "1.2.0")
+        self.assertEqual(citation["repository-code"], "https://github.com/MMAC-Framework/Awesome-MLLM-MSA")
+        self.assertEqual(citation["url"], "https://mmac-framework.github.io/Awesome-MLLM-MSA/")
+        self.assertEqual(citation["authors"][0]["name"], "Aplus 云组会")
+        self.assertEqual(citation["authors"][0]["alias"], "Aplus-Nexus")
+        readme = render_readme.generated_files()[ROOT / "README.md"]
+        self.assertNotRegex(readme, r"(?i)(?<!\w)(?:null|none|n/a)(?!\w)")
+        self.assertIn("[`CITATION.cff`](CITATION.cff)", readme)
 
 
 if __name__ == "__main__":

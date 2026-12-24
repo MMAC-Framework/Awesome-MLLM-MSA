@@ -20,7 +20,7 @@ Use this for schema changes, multiple linked records, documentation work, or fix
 ## Non-Negotiable Data Rules
 
 1. **Primary source first.** Use arXiv, ACL Anthology, CVF, OpenReview, AAAI OJS, IEEE/ACM, or the official project page. A list aggregator alone is not sufficient for a numeric claim.
-2. **Never guess.** Leave missing authors, years, venues, URLs, encoders, seeds, or metrics as `null` or `N/A`.
+2. **Never guess.** Leave missing authors, years, venues, URLs, encoders, seeds, or metrics explicitly marked as **not reported**; do not infer them from another paper or benchmark.
 3. **Separate protocols.** CMU-MOSI/MOSEI rows must state Aligned or Unaligned and Has-0 or Non-0. CH-SIMS rows must preserve the task's binary convention.
 4. **Separate feature stacks.** Record GloVe, BERT, COVAREP, Facet, OpenFace, CLIP, Whisper, and raw encoders; do not attribute gains across incompatible input versions.
 5. **Separate tasks and metrics.** End-to-end MABSA (P/R/F1), MASC (Acc/Macro-F1), MOSI/MOSEI regression, and DimABSA continuous VA metrics are never merged.
@@ -48,7 +48,7 @@ For a live metadata backfill, run `python scripts/hydrate_arxiv.py`. The hydrato
 - [ ] URLs use `https://` or `http://` and resolve to the intended resource.
 - [ ] CMU alignment and Acc-2/F1 protocols are explicit.
 - [ ] MABSA and MASC are not mixed.
-- [ ] Seeds and aggregation are stated or `N/A`.
+- [ ] Seeds and aggregation are either stated, or explicitly marked **not reported**.
 - [ ] New BibTeX keys are unique and braces are balanced.
 - [ ] Generated README, category pages, stats, and reading path are current.
 - [ ] No temporary files, API dumps, or unverified staging records are committed.

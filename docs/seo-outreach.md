@@ -1,6 +1,6 @@
 # SEO Outreach and Backlink Log
 
-Updated: 2026-12-22
+Updated: 2026-12-24
 
 The goal is relevant, editorial discovery rather than bulk link placement. No paid links, link
 farms, automated comments, or invented citations are used or recommended.
@@ -12,24 +12,26 @@ farms, automated comments, or invented citations are used or recommended.
   missing-modality, test-time adaptation, MABSA, and related research areas.
 - The README and every rendered website page link prominently to the repository with a clear
   invitation to star it.
-- The site is verified in Google Search Console. `sitemap.xml` was submitted successfully, and
-  priority indexing was requested for the homepage plus the CMU-MOSI/MOSEI, missing-modality,
-  and MABSA guides.
+- The site is verified in Google Search Console. `sitemap.xml` and `sitemap-index.xml` are
+  submitted, and priority indexing was requested for the homepage plus the CMU-MOSI/MOSEI,
+  missing-modality, CH-SIMS, and MABSA guides.
+- On 2026-12-24, URL Inspection confirmed that the CH-SIMS guide is on Google and that the
+  live sitemap XML is available to Google. The sitemap report still showed a stale
+  `Couldn't fetch` state at the last check; no sitemap record was deleted or re-added because
+  Google's live fetch succeeded.
 - Search Console ownership is retained through the HTML verification file
   `googlef854b2e830983ba9.html`, copied into every production build.
 
-## Submitted editorial placement
+## Current editorial PRs
 
-### `thuiar/AWESOME-MSA` — direct predecessor
+| Upstream project | Submission | Verified state on 2026-12-24 | Contribution scope |
+| --- | --- | --- | --- |
+| `thuiar/AWESOME-MSA` | [PR #3](https://github.com/thuiar/AWESOME-MSA/pull/3) | Open, mergeable, no review yet | Related-successor entry in an existing related-repositories section |
+| `laugustyniak/awesome-sentiment-analysis` | [PR #25](https://github.com/laugustyniak/awesome-sentiment-analysis/pull/25) | Open, mergeable, no review yet | Protocol-audited research index in an existing resources section |
+| `yuntaoshou/Awesome-Emotion-Reasoning` | [PR #4](https://github.com/yuntaoshou/Awesome-Emotion-Reasoning/pull/4) | Open, mergeable, no review yet | Relevant related-research resource entry |
+| `jmhmaxsat/Awesome-Multimodal-Affective-Computing` | [PR #1](https://github.com/jmhmaxsat/Awesome-Multimodal-Affective-Computing/pull/1) | Open, mergeable, no review yet | Relevant multimodal-affective-computing resource entry |
 
-- Project: https://github.com/thuiar/AWESOME-MSA
-- Submission: https://github.com/thuiar/AWESOME-MSA/pull/3
-- Status: open for maintainer review as of 2026-12-22.
-- Rationale: the upstream README already has a **Related Repos** section, and this project
-  explicitly presents itself as a maintained continuation covering the LLM/MLLM era while
-  retaining classic baselines. The PR changes one line only.
-
-A link is not claimed until the upstream maintainer merges it.
+A link is not claimed as a live backlink until an upstream maintainer merges it.
 
 ## Verified future opportunities
 

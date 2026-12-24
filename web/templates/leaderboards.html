@@ -17,10 +17,10 @@
       <h2>{% if board.id == "twitter_mabsa_jmasa_f1" %}Twitter-2015 / Twitter-2017 JMASA leaderboard{% else %}{{ board.task }}{% endif %}</h2>
       <p class="muted">{{ board.metric }}</p>
       <dl class="protocol-strip">
-        <div><dt>Alignment</dt><dd>{{ board.protocol.alignment }}</dd></div>
-        <div><dt>Acc-2</dt><dd>{{ board.protocol.acc2_protocol }}</dd></div>
-        <div><dt>F1</dt><dd>{{ board.protocol.f1_protocol }}</dd></div>
-        <div><dt>Source table</dt><dd>{{ board.protocol.table_reference or 'Not stated' }}</dd></div>
+        <div><dt>Alignment</dt><dd>{{ board.protocol.alignment|display }}</dd></div>
+        <div><dt>Acc-2</dt><dd>{{ board.protocol.acc2_protocol|display }}</dd></div>
+        <div><dt>F1</dt><dd>{{ board.protocol.f1_protocol|display }}</dd></div>
+        <div><dt>Source table</dt><dd>{{ board.protocol.table_reference|display }}</dd></div>
       </dl>
       <div class="table-wrap">{{ board.table_html|safe }}</div>
     </article>
@@ -35,10 +35,10 @@
       <span class="tag tag-teal">{{ board.dataset }}</span>
       <h2>{{ board.task }}</h2>
       <dl class="protocol-strip">
-        <div><dt>Alignment</dt><dd>{{ board.protocol.alignment }}</dd></div>
-        <div><dt>Acc-2</dt><dd>{{ board.protocol.acc2_protocol }}</dd></div>
-        <div><dt>F1</dt><dd>{{ board.protocol.f1_protocol }}</dd></div>
-        <div><dt>Source table</dt><dd>{{ board.protocol.table_reference or 'Not stated' }}</dd></div>
+        <div><dt>Alignment</dt><dd>{{ board.protocol.alignment|display }}</dd></div>
+        <div><dt>Acc-2</dt><dd>{{ board.protocol.acc2_protocol|display }}</dd></div>
+        <div><dt>F1</dt><dd>{{ board.protocol.f1_protocol|display }}</dd></div>
+        <div><dt>Source table</dt><dd>{{ board.protocol.table_reference|display }}</dd></div>
       </dl>
       <div class="table-wrap">{{ board.table_html|safe }}</div>
     </article>
