@@ -17,7 +17,7 @@
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-0D9488)](CONTRIBUTING.md)
 [![License: CC BY 4.0 + MIT](https://img.shields.io/badge/License-CC_BY_4.0_%2B_MIT-3730A3)](LICENSE)
 
-**A protocol-audited, machine-readable map of LLM- and MLLM-driven multimodal sentiment analysis.**
+**A protocol-audited, machine-readable `awesome-llm-msa` map of LLM- and MLLM-driven multimodal sentiment analysis.**
 
 **Contributor #1 / primary submitter:** **Aplus 云组会** ([@Aplus-Nexus](https://github.com/Aplus-Nexus))
 

@@ -249,6 +249,10 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(sum(len(board["rows"]) for board in missing.values()), 30)
         self.assertNotIn("missing_modality_cmu_mosi", complete)
         self.assertEqual(set(missing), {"missing_modality_cmu_mosi", "missing_modality_cmu_mosei", "missing_modality_ch_sims"})
+        self.assertTrue(all(board["protocol"]["seed_count"] == 3 for board in missing.values()))
+        semmsa_note = boards["leaderboard_notes"]["semmsa_intramodal_protocol"]
+        self.assertEqual(semmsa_note["seeds"], "1111, 1112, 1113")
+        self.assertIn("never merged", semmsa_note["isolation"])
 
     def test_pass2_dataset_corrections_and_calendar(self):
         dataset_rows = load("data/datasets.json")

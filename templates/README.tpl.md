@@ -11,7 +11,7 @@
 <!-- BEGIN:BADGES -->
 <!-- END:BADGES -->
 
-**A protocol-audited, machine-readable map of LLM- and MLLM-driven multimodal sentiment analysis.**
+**A protocol-audited, machine-readable `awesome-llm-msa` map of LLM- and MLLM-driven multimodal sentiment analysis.**
 
 **Contributor #1 / primary submitter:** **Aplus 云组会** ([@Aplus-Nexus](https://github.com/Aplus-Nexus))
 

@@ -1395,7 +1395,7 @@
         "alignment": "Not Stated",
         "acc2_protocol": "Both",
         "f1_protocol": "Both",
-        "seed_count": null,
+        "seed_count": 3,
         "table_reference": "arXiv:2609.30238v2 Table 1"
       },
       "rows": [
@@ -1590,7 +1590,7 @@
         "alignment": "Not Stated",
         "acc2_protocol": "Both",
         "f1_protocol": "Both",
-        "seed_count": null,
+        "seed_count": 3,
         "table_reference": "arXiv:2609.30238v2 Table 1"
       },
       "rows": [
@@ -1785,7 +1785,7 @@
         "alignment": "Not Stated",
         "acc2_protocol": "Both",
         "f1_protocol": "Both",
-        "seed_count": null,
+        "seed_count": 3,
         "table_reference": "arXiv:2609.30238v2 Table 1"
       },
       "rows": [
@@ -1980,6 +1980,13 @@
       "mulcot_rd": null,
       "status": "Unavailable in retrieved HTML snapshot of arXiv:2508.05234v2"
     },
-    "isolation_rule": "missing_modality_intramodal is never merged into complete-modality leaderboards."
+    "isolation_rule": "missing_modality_intramodal is never merged into complete-modality leaderboards.",
+    "semmsa_intramodal_protocol": {
+      "status": "verified",
+      "missing_rate": "0.0 to 0.9 in steps of 0.1",
+      "seeds": "1111, 1112, 1113",
+      "checkpoint_selection": "best checkpoint per metric selected at missing rate 0.5",
+      "isolation": "These intra-modal missingness tables are never merged into complete-modality leaderboards."
+    }
   }
 }
