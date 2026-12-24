@@ -130,7 +130,7 @@ class StaticSiteTests(unittest.TestCase):
         cls.pages = {public_path_for_file(path): parse_page(path) for path in html_files}
 
     def test_page_count_and_html_inventory(self) -> None:
-        self.assertEqual(len(self.pages), 133)
+        self.assertEqual(len(self.pages), 134)
         self.assertIn(BASE_PATH + "/", self.pages)
         self.assertIn(BASE_PATH + "/papers/", self.pages)
         self.assertIn(BASE_PATH + "/404.html", self.pages)
@@ -244,7 +244,7 @@ class StaticSiteTests(unittest.TestCase):
 
     def test_sitemap_and_robots(self) -> None:
         locs = self.sitemap_paths()
-        self.assertEqual(len(locs), 132)
+        self.assertEqual(len(locs), 133)
         self.assertEqual(len(locs), len(set(locs)))
         expected = set(self.pages) - {BASE_PATH + "/404.html"}
         self.assertEqual(set(locs), expected)
