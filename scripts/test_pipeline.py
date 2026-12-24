@@ -292,8 +292,7 @@ class PipelineTests(unittest.TestCase):
             ["git", "-C", str(ROOT), "shortlog", "-sne", "--all"],
             check=True,
             capture_output=True,
-            text=True,
-        ).stdout
+        ).stdout.decode("utf-8", errors="replace")
         self.assertNotIn("Jyun", shortlog)
         self.assertIn("Aplus 云组会", shortlog)
         self.assertIn("Jyun <15397706+jyun39@user.noreply.gitee.com>", (ROOT / ".mailmap").read_text(encoding="utf-8"))
