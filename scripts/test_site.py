@@ -318,6 +318,12 @@ class StaticSiteTests(unittest.TestCase):
             with self.subTest(path=path, check="bare metadata placeholder"):
                 self.assertIsNone(placeholder.search(visible))
 
+    def test_leaderboards_render_seed_policy_and_semmsa_isolation_note(self) -> None:
+        html = target_file(BASE_PATH + "/leaderboards/").read_text(encoding="utf-8")
+        self.assertIn("1111, 1112, 1113", html)
+        self.assertIn("best checkpoint per metric selected at missing rate 0.5", html)
+        self.assertIn("<dt>Seeds</dt><dd>3 seeds</dd>", html)
+
     def test_surveys_render_exact_titles_and_secondary_sources(self) -> None:
         surveys = json.loads((ROOT / "data" / "surveys.json").read_text(encoding="utf-8"))
         by_id = {survey["id"]: survey for survey in surveys}

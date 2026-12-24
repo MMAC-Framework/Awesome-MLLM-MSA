@@ -343,10 +343,19 @@ def build() -> None:
         item["table_html"] = leaderboard_table(board)
         boards.append(item)
     missing_boards = []
+    semmsa_note = leaderboards_data.get("leaderboard_notes", {}).get("semmsa_intramodal_protocol", {})
+    semmsa_note_text = ""
+    if semmsa_note:
+        semmsa_note_text = (
+            f"Missing rate: {semmsa_note.get('missing_rate', 'not reported')}; "
+            f"seeds: {semmsa_note.get('seeds', 'not reported')}; "
+            f"checkpoint selection: {semmsa_note.get('checkpoint_selection', 'not reported')}."
+        )
     for board in leaderboards_data.get("missing_modality_intramodal", []):
         item = dict(board)
         item["row_count"] = len(board["rows"])
         item["table_html"] = leaderboard_table(board)
+        item["protocol_note"] = semmsa_note_text
         missing_boards.append(item)
 
     prepared_datasets = []

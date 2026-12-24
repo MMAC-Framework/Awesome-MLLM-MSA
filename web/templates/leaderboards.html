@@ -20,6 +20,7 @@
         <div><dt>Alignment</dt><dd>{{ board.protocol.alignment|display }}</dd></div>
         <div><dt>Acc-2</dt><dd>{{ board.protocol.acc2_protocol|display }}</dd></div>
         <div><dt>F1</dt><dd>{{ board.protocol.f1_protocol|display }}</dd></div>
+        <div><dt>Seeds</dt><dd>{% if board.protocol.seed_count %}{{ board.protocol.seed_count }} seeds{% else %}Not reported{% endif %}</dd></div>
         <div><dt>Source table</dt><dd>{{ board.protocol.table_reference|display }}</dd></div>
       </dl>
       <div class="table-wrap">{{ board.table_html|safe }}</div>
@@ -34,10 +35,12 @@
     <article class="leaderboard-card" id="{{ board.id }}">
       <span class="tag tag-teal">{{ board.dataset }}</span>
       <h2>{{ board.task }}</h2>
+      {% if board.protocol_note %}<p class="muted"><strong>Protocol note:</strong> {{ board.protocol_note }}</p>{% endif %}
       <dl class="protocol-strip">
         <div><dt>Alignment</dt><dd>{{ board.protocol.alignment|display }}</dd></div>
         <div><dt>Acc-2</dt><dd>{{ board.protocol.acc2_protocol|display }}</dd></div>
         <div><dt>F1</dt><dd>{{ board.protocol.f1_protocol|display }}</dd></div>
+        <div><dt>Seeds</dt><dd>{% if board.protocol.seed_count %}{{ board.protocol.seed_count }} seeds{% else %}Not reported{% endif %}</dd></div>
         <div><dt>Source table</dt><dd>{{ board.protocol.table_reference|display }}</dd></div>
       </dl>
       <div class="table-wrap">{{ board.table_html|safe }}</div>
