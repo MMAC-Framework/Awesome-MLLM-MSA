@@ -422,11 +422,15 @@ def datasets_table(datasets: list[dict[str, Any]]) -> str:
         name = safe_link_text(cell(dataset["name"]))
         if dataset["id"] == "semeval2026_dimabsa":
             name += " <sub>`TEXT-ONLY`</sub>"
-        access = f"[Official]({dataset['download_url']})" if dataset.get("download_url") else "N/A"
+        access = f"[Official]({dataset['download_url']})" if dataset.get("download_url") else "Official release not located"
+        linfo = cell(dataset.get("language") or "Not stated")
+        modalities = cell(", ".join(dataset.get("modalities", [])) or "Not stated")
+        scale = cell(dataset.get("scale") or "Not stated")
+        label_schema = cell(dataset.get("label_schema") or "Not stated")
+        caveat = cell(dataset.get("caveats") or "No additional caveat recorded")
         lines.append(
-            f"| {name} | {cell(dataset.get('conference'))} | {cell(dataset.get('language'))} | "
-            f"{cell(', '.join(dataset.get('modalities', [])))} | {cell(dataset.get('scale'))} | "
-            f"{cell(dataset.get('label_schema'))} | {access} | {cell(dataset.get('caveats'))} |"
+            f"| {name} | {cell(dataset.get('conference') or 'Not stated')} | {linfo} | "
+            f"{modalities} | {scale} | {label_schema} | {access} | {caveat} |"
         )
     return "\n".join(lines)
 

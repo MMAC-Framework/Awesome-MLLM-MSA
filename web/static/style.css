@@ -338,6 +338,15 @@ details.leaderboard-card[open] summary { margin-bottom: 20px; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 30px; margin-top: 52px; padding-block: 20px 28px; border-top: 1px solid var(--line-dark); }
 .footer-bottom p { color: #9fb3c2; font-size: 0.74rem; margin: 0; }
 
+/* Avoid paying full layout cost for sections and cards below the initial viewport. */
+main > section:not(:first-of-type),
+.paper-row,
+.leaderboard-card,
+.category-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+}
+
 @media (max-width: 1080px) {
   .header-inner { grid-template-columns: 1fr auto; }
   .site-nav { grid-column: 1 / -1; width: 100%; overflow-x: auto; padding-bottom: 8px; order: 3; }

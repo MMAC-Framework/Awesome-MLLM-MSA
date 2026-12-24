@@ -168,15 +168,5 @@
     "coverage": "HuggingFace 多模态语言分析数据集镜像（含 CH-SIMSv2.0 视频包）",
     "classification": "数据托管",
     "gap": "仅数据仓库，无协议比较"
-  },
-  {
-    "id": "ttrikn-msmsa-sm",
-    "repository": "ttrikn/MSMSA-SM",
-    "url": "https://github.com/ttrikn/MSMSA-SM",
-    "stars_snapshot": "N/A",
-    "last_update": "N/A",
-    "coverage": "社交媒体小样本多模态情感分析代码与数据集",
-    "classification": "细分小样本基准",
-    "gap": "聚焦特定论文"
   }
 ]

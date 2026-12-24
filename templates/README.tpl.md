@@ -106,7 +106,7 @@ The dates below are reproduced from the Pass 2 verification packet. Third-party 
 
 ## Dataset Directory
 
-All 20 audited rows are visible. `SemEval-2026 Task 3 (DimABSA)` is explicitly **text-only adjacent**, not an MSA benchmark. Challenge datasets retain their licensing caveats.
+All audited rows are visible. `SemEval-2026 Task 3 (DimABSA)` is explicitly **text-only adjacent**, not an MSA benchmark. Challenge datasets retain their licensing caveats.
 
 <!-- BEGIN:DATASETS -->
 <!-- END:DATASETS -->

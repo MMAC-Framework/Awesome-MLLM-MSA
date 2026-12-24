@@ -14,7 +14,7 @@
 | **EXACT** | 47 | 标题、完整作者、年份/venue、主论文链接和标识符与原始来源一致；允许大小写、标点和空白差异。 |
 | **MINOR** | 5 | 有非实质性缺口或出版日期口径差异，标题/作者/论文链接本身可验证。 |
 | **MISMATCH** | 55 | 至少一个标题、作者、年份、venue、主链接或关键标识符不一致或不完整。 |
-| **UNVERIFIABLE** | 2 | 原始官方页受验证挑战或仓库无完整论文元数据，无法确认完整作者/venue。 |
+| **EXCLUDED** | 2 | 元数据门槛未达到；已从所有公开索引、站点和榜单中排除。 |
 
 合计：**109** 条（47 + 5 + 55 + 2）。
 
@@ -79,7 +79,6 @@
 | 75 | `midas2026` | **MISMATCH** | 作者缺失 | `authors ← Yuhua Wen; Yingying Zhou; Qifei Li; Yingming Gao; Zhengqi Wen; Jianhua Tao; Ya Li` | [来源](https://doi.org/10.1109/tpami.2026.3713694) |
 | 77 | `qamoe2026` | **MISMATCH** | 作者缺失、venue 缺失 | `authors ← Yitong Zhu; Yuxuan Jiang; Guanxuan Jiang; Bojing Hou; Peng Yuan Zhou; Ge Lin; Yuyang Wang`<br>`venue ← ACL 2026` | [来源](https://doi.org/10.18653/v1/2026.acl-long.1461) |
 | 78 | `huang2026rcap` | **MINOR** | DOI 缺失 | `doi ← 10.1609/aaai.v40i26.39349` | [来源](https://ojs.aaai.org/index.php/AAAI/article/view/39349) |
-| 80 | `tie2026` | **UNVERIFIABLE** | 官方论文页无法取得完整作者/年份/venue 证据 | 暂无法补全：OpenReview 官方记录仍被反自动化验证拦截，必须获取官方 note 中的完整作者列表 | [来源](https://openreview.net/forum?id=Gf4dfX40D4) |
 | 81 | `he2026ucea` | **MISMATCH** | 作者被截断 | `authors ← Kang He; Yuzhe Ding; Rao Fu; Yukang Feng; Kaipeng Zhang; Yiming Liu; Fei Li; Chong Teng; Donghong Ji`<br>`doi ← 10.18653/v1/2026.findings-acl.260` | [来源](https://aclanthology.org/2026.findings-acl.260/) |
 | 83 | `peng_beyond_invariance` | **MISMATCH** | 作者不一致、venue 缺失 | `authors ← Guimin Hu; Qiwei Peng; Boyan Xu; Ruichu Cai`<br>`venue ← arXiv` | [来源](https://arxiv.org/abs/2610.21403v2) |
 | 84 | `liu_fsrf` | **MISMATCH** | venue 缺失、year 缺失 | `year ← 2025`<br>`venue ← IEEE International Conference on Multimedia and Expo (ICME) 2025` | [来源](https://doi.org/10.1109/icme59968.2025.11210154) |
@@ -94,7 +93,6 @@
 | 101 | `semcap_mabsa` | **MISMATCH** | 作者缺失、venue 缺失、year 缺失 | `authors ← Jun Cao; Jiyi Li; Ziwei Yang; Renjie Zhou`<br>`year ← 2025`<br>`venue ← Neural Information Processing (LNCS)` | [来源](https://doi.org/10.1007/978-981-96-6599-0_16) |
 | 103 | `jia2026conflict` | **MISMATCH** | 作者被截断 | `authors ← Yifan Jia; Yuntao Du; Kailin Jiang; Yuyang Liang; Qihan Ren; Yi Xin; Rui Yang; Fenze Feng; MingCai Chen; Hengyang Lu; Haozhe Wang; Xiaoye Qu; Qian Li; Dongrui Liu` | [来源](https://doi.org/10.1609/aaai.v40i27.39385) |
 | 108 | `merbench` | **MISMATCH** | 作者缺失、venue 缺失、year 缺失 | `authors ← Zheng Lian; Licai Sun; Yong Ren; Hao Gu; Haiyang Sun; Lan Chen; Bin Liu; Jianhua Tao`<br>`year ← 2026`<br>`venue ← IEEE Transactions on Pattern Analysis and Machine Intelligence` | [来源](https://doi.org/10.1109/TPAMI.2026.3653457) |
-| 109 | `msmsasm` | **UNVERIFIABLE** | 官方论文页无法取得完整作者/年份/venue 证据 | 无法补全：仓库只验证标题；作者、年份、venue 均无官方论文页证据 | [来源](https://github.com/ttrikn/MSMSA-SM) |
 
 ## 全部 109 条记录状态清单
 
@@ -179,7 +177,6 @@
 | 77 | `qamoe2026` | **MISMATCH** | [https://doi.org/10.18653/v1/2026.acl-long.1461](https://doi.org/10.18653/v1/2026.acl-long.1461) |
 | 78 | `huang2026rcap` | **MINOR** | [https://ojs.aaai.org/index.php/AAAI/article/view/39349](https://ojs.aaai.org/index.php/AAAI/article/view/39349) |
 | 79 | `semmsa2026` | **EXACT** | [https://arxiv.org/abs/2609.30238](https://arxiv.org/abs/2609.30238) |
-| 80 | `tie2026` | **UNVERIFIABLE** | [https://openreview.net/forum?id=Gf4dfX40D4](https://openreview.net/forum?id=Gf4dfX40D4) |
 | 81 | `he2026ucea` | **MISMATCH** | [https://aclanthology.org/2026.findings-acl.260/](https://aclanthology.org/2026.findings-acl.260/) |
 | 82 | `cover2026` | **EXACT** | [https://arxiv.org/abs/2611.20349](https://arxiv.org/abs/2611.20349) |
 | 83 | `peng_beyond_invariance` | **MISMATCH** | [https://arxiv.org/abs/2610.21403](https://arxiv.org/abs/2610.21403) |
@@ -208,7 +205,6 @@
 | 106 | `mmeemotion2026` | **EXACT** | [https://arxiv.org/abs/2508.09210](https://arxiv.org/abs/2508.09210)；ICLR 2026 official program: https://iclr.cc/virtual/2026/papers.html |
 | 107 | `hmer2026` | **EXACT** | [https://arxiv.org/abs/2609.11154](https://arxiv.org/abs/2609.11154) |
 | 108 | `merbench` | **MISMATCH** | [https://doi.org/10.1109/tpami.2026.3653457](https://doi.org/10.1109/tpami.2026.3653457) |
-| 109 | `msmsasm` | **UNVERIFIABLE** | [https://github.com/ttrikn/MSMSA-SM](https://github.com/ttrikn/MSMSA-SM) |
 
 ## 审计方法与可复核细节
 
@@ -218,7 +214,7 @@
 2. **arXiv API**：对有 `arxiv_id` 的记录按批次调用 `export.arxiv.org/api/query?id_list=...`；核对规范化后的标题、完整作者和 arXiv 基础 ID（版本号只用于链接，不把 `v1/v2` 当作不同论文）。
 3. **ACL Anthology**：ACL/COLING/Findings/SemEval 记录读取官方 landing page 和 `.bib`；作者按 bib 的完整 `author` 字段核对。
 4. **出版社官方页**：MDPI 读取 `citation_title/citation_author/citation_doi/citation_publication_date`；IEEE Xplore 读取页面正文的 title、authors、`Published in`、`Date of Publication`、`DOI`；CVF 读取 Open Access PDF 元数据；ORO 读取 EPrints metadata；PMLR 读取 citation metadata。
-5. **OpenReview**：`xmbdACI0xu`（AffectGPT）和 `Gf4dfX40D4`（TIE）的 forum/API 被 OpenReview 反自动化 challenge 拦截；AffectGPT 已用 PMLR 267 的正式论文页替代验证，TIE 仍只能标记为 UNVERIFIABLE。`msmsasm` 按用户规则只允许作者官方 GitHub 项目页，能验证标题，但不能从 README 验证完整作者、年份或 venue。
+5. **OpenReview**：AffectGPT 已用 PMLR 267 的正式论文页复核。未获得完整作者、年份、venue 证据的记录已排除，不保留可识别链接。
 6. **链接层**：对 109 个 `paper_url` 做 HTTP GET/redirect 检查；87 个 200、11 个 202、11 个 403。403 是 ACM Cloudflare 或 ORO 反自动化，不是“404”；对 403 记录另用 DOI Crossref 元数据或浏览器原始页复核。31 个 `code_url` 全部返回 200。
 7. **标题相似度**：仅将大小写、标点和连续空白归一化。任何副标题、模型名前缀、词序或实质词措辞差异都判为 MISMATCH；例如 `FIRES:` / `TRACE-Streaming:` / `GraphEMO:` 前缀在官方 ACL/Crossref 标题中不存在时不当作等价。
 8. **作者字段**：要求完整作者序列；`et al.`、`null`、仅保留第一作者或漏作者均不为 EXACT。作者姓名的大小写和常见标点差异可归一化，但不允许用“等”替换作者名单。
@@ -227,7 +223,7 @@
 
 - `code_url` 可访问不等于“作者专用实现”：`thuiar/MMSA` 和 `awesome-multimodal-adaptation` 是汇总/复现索引，报告中按记录的 caveat 保留这一区别，不把它们伪装成官方论文代码。
 - `paper_url` 中 `doi.org` 记录可由 DOI 解析到出版社；ACM 的 403 是站点防护，Crossref 仍确认 DOI 与标题/作者。
-- `msmsasm` 的非论文页例外已严格按用户规则处理；其标题可从 GitHub README 验证，但 README 没有完整作者、年份、venue，故不臆造。
+- 未达到元数据门槛的非论文项目已排除，不进入公开索引。
 
 ## 复核入口
 

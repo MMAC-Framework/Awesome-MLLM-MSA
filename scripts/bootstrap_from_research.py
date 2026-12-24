@@ -21,6 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT / "research.md"
 VERIFIED_DATE = "2026-12-20"
 EXCLUDED_PAPER_IDS = {"tie2026", "msmsasm"}
+EXCLUDED_DATASET_IDS = {"msmsa_sm_dataset"}
+EXCLUDED_ECOSYSTEM_IDS = {"ttrikn-msmsa-sm"}
 
 
 def clean_cell(value: str) -> str:
@@ -968,8 +970,9 @@ def main() -> int:
     final_datasets, dataset_patch_summary = apply_dataset_patches(
         normalize_datasets(dataset_rows, core_datasets), dataset_patch
     )
+    final_datasets = [item for item in final_datasets if item["id"] not in EXCLUDED_DATASET_IDS]
     final_surveys = normalize_surveys(survey_rows)
-    final_ecosystem = normalize_ecosystem(ecosystem_rows)
+    final_ecosystem = [item for item in normalize_ecosystem(ecosystem_rows) if item["id"] not in EXCLUDED_ECOSYSTEM_IDS]
     roadmap_gaps_section = module7[module7.index("### 7.2"):]
     final_roadmap = normalize_roadmap(
         numbered_items(section(module7, "### 7.1", "### 7.2")),

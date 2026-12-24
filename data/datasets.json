@@ -118,7 +118,7 @@
       "audio",
       "video"
     ],
-    "scale": "130K (implied by name; split breakdown null)",
+    "scale": "130K total; official split breakdown not reported",
     "label_schema": "multi-task emotion perception, understanding, and interaction",
     "download_url": "https://github.com/waHAHJIAHAO/OneEmo",
     "is_multimodal": true,
@@ -138,7 +138,7 @@
     ],
     "scale": null,
     "label_schema": "categorical emotions (>=3 annotators) + SAMs",
-    "download_url": null,
+    "download_url": "https://sail.usc.edu/iemocap/",
     "is_multimodal": true,
     "caveats": "同上；表演数据域分布异于 YouTube 独白 Acted dyadic conversations (domain differs from YouTube monologues); exact counts and USC URL not verified in excerpt.",
     "verification_status": "needs-pass2"
@@ -173,7 +173,7 @@
     ],
     "scale": null,
     "label_schema": "joint emotion and intent understanding",
-    "download_url": null,
+    "download_url": "https://github.com/AI-S2-Lab/MC-EIU",
     "is_multimodal": true,
     "caveats": "Reference name only; exact stats and URL not verified.",
     "verification_status": "needs-pass2"
@@ -341,22 +341,6 @@
     "verification_status": "structured"
   },
   {
-    "id": "msmsa_sm_dataset",
-    "name": "MSMSA-SM-Dataset",
-    "year": null,
-    "conference": null,
-    "language": null,
-    "modalities": [
-      "`null`（社交媒体小样本）"
-    ],
-    "scale": null,
-    "label_schema": "社交媒体多模态情感",
-    "download_url": "https://github.com/ttrikn/MSMSA-SM",
-    "is_multimodal": true,
-    "caveats": "缺语言/模态明细/总量/许可信息",
-    "verification_status": "needs-pass2"
-  },
-  {
     "id": "mvsa_multiple",
     "name": "MVSA-Multiple",
     "year": null,
@@ -399,7 +383,7 @@
     "modalities": [
       "仅文本（非多模态）"
     ],
-    "scale": "`null`（多域：laptop/restaurant/finance/hotel）",
+    "scale": "Four domains: laptop, restaurant, finance, hotel",
     "label_schema": "连续效价-唤醒度 VA `[1.00, 9.00]`",
     "download_url": "https://www.codabench.org/competitions/10918/",
     "is_multimodal": false,

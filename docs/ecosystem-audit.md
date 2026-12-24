@@ -25,7 +25,6 @@
 | `zeroQiaoba/MERTools` | [https://github.com/zeroqiaoba/mertools](https://github.com/zeroqiaoba/mertools) | `N/A` | 持续更新至 MER2026 | MER2023–2026 挑战赛与 MERBench 官方工具包 | Legacy → LLM/生成式 MER | 聚焦分类/开放词汇 MER 挑战赛，非连续极性 MSA/MABSA 榜单 |
 | `Lum1104/MER-Factory` | [https://github.com/Lum1104/MER-Factory](https://github.com/Lum1104/MER-Factory) | `N/A` | Topics 快照显示 Updated on Mar 13（年份未标明；2025-07 已在 GitHub Issue 中推广） | LangGraph Agent 预处理、AU/语音/视频标注、无参考评估及 ShareGPT/MERR 导出 | LLM/MLLM 数据管线 | 属于标注训练流水线，不是论文清单或公开榜单 |
 | `THUIAR/MMLA-Datasets` | [https://huggingface.co/datasets/THUIAR/MMLA-Datasets](https://huggingface.co/datasets/THUIAR/MMLA-Datasets) | `N/A` | `N/A` | HuggingFace 多模态语言分析数据集镜像（含 CH-SIMSv2.0 视频包） | 数据托管 | 仅数据仓库，无协议比较 |
-| `ttrikn/MSMSA-SM` | [https://github.com/ttrikn/MSMSA-SM](https://github.com/ttrikn/MSMSA-SM) | `N/A` | `N/A` | 社交媒体小样本多模态情感分析代码与数据集 | 细分小样本基准 | 聚焦特定论文 |
 
 
 

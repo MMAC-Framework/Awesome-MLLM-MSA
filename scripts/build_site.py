@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import html
 import json
 import os
@@ -24,7 +25,7 @@ SITE_ORIGIN = os.environ.get("SITE_ORIGIN", "https://mmac-framework.github.io").
 BASE_PATH = os.environ.get("SITE_BASE_PATH", "/Awesome-MLLM-MSA").rstrip("/")
 SITE_URL = SITE_ORIGIN + BASE_PATH
 REPOSITORY = "https://github.com/MMAC-Framework/Awesome-MLLM-MSA"
-LAST_MODIFIED = "2026-12-21"
+LAST_MODIFIED = os.environ.get("SITE_LAST_MODIFIED", date.today().isoformat())
 
 CATEGORY_META: dict[str, dict[str, str]] = {
     "C1": {"title": "Classic Pre-LLM Bridge Baselines", "short": "Classic bridge baselines", "slug": "classic-bridge", "description": "Tensor fusion, cross-modal attention, self-supervised unimodal auxiliaries, and Chinese video-audio-text baselines.", "long": "C1 establishes the evaluation vocabulary inherited by later LLM work: aligned and unaligned inputs, Has-0 and Non-0 binary labels, tensor versus attention fusion, and text-feature choices such as GloVe versus BERT. These records are retained as comparison baselines, not presented as current MLLM methods.", "color": "#ef6a5b"},
@@ -130,6 +131,19 @@ def format_metric(value: Any) -> str:
     if isinstance(value, float):
         return f"{value:.4g}"
     return display(value)
+
+
+def related_source_label(source: str) -> str:
+    host = (urlparse(source).hostname or "").casefold()
+    if host == "arxiv.org":
+        return "arXiv"
+    if host == "github.com":
+        return "Companion repository"
+    if host == "ijcai.org":
+        return "Conference proceedings"
+    if host == "doi.org":
+        return "Publisher DOI"
+    return "Additional source"
 
 
 def short_source(source: str) -> str:
@@ -305,7 +319,14 @@ def build() -> None:
         {"label": "Core multimodal", "title": "Video, audio, and image-text sentiment datasets", "datasets": [d for d in prepared_datasets if d.get("is_multimodal")]},
         {"label": "Adjacent evaluation", "title": "Text-only and adjacent emotion datasets", "datasets": [d for d in prepared_datasets if not d.get("is_multimodal")]},
     ]
-    surveys = read_json("data/surveys.json")
+    surveys = []
+    for survey in read_json("data/surveys.json"):
+        item = dict(survey)
+        item["related_links"] = [
+            {"url": source_url, "label": related_source_label(source_url)}
+            for source_url in item.get("related_urls") or []
+        ]
+        surveys.append(item)
     counts = read_json("data/stats.json")["counts"]
 
     env = Environment(loader=FileSystemLoader(WEB / "templates"), autoescape=select_autoescape(["html", "xml"]), trim_blocks=True, lstrip_blocks=True)

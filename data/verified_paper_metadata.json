@@ -197,7 +197,7 @@
       "verified_date": "2026-12-21",
       "fields": {
         "title": "Semantic Purification and Time-Causal Stabilization With Energy-Inspired Arbitration for Multimodal Sentiment Analysis",
-        "authors": "Minghui Zhu, Yushan Pan, Zuhe Li, Yihong Wang, Di Wu, Kaiwei Wang",
+        "authors": "Minghui Zhu, Yushan Pan, Zuhe Li, Yihong Wang, Di Wu, Kaiwei Wang, Zhijie Xu",
         "doi": "10.1109/TAFFC.2026.3726054",
         "key_boundary_or_caveat": "Primary IEEE metadata confirms the exact title and full author list; feature details and the Has-0/Non-0 protocol remain unverified in the audited preview."
       }
@@ -561,7 +561,7 @@
       "verified_date": "2026-12-21",
       "fields": {
         "title": "EaNet: Enhanced Multimodal Awareness Alignment Network for Multimodal Aspect-Based Sentiment Analysis",
-        "authors": "Aoqiang Zhu, Min Hu, Xiaohua Wang, Yan Xing, Yiming Tang, Jiaoyun Yang",
+        "authors": "Aoqiang Zhu, Min Hu, Xiaohua Wang, Yan Xing, Yiming Tang, Jiaoyun Yang, Ning An, Fuji Ren",
         "doi": "10.1109/TAFFC.2025.3612991",
         "key_boundary_or_caveat": "Primary IEEE/DOI metadata confirms the exact title and full author list; clean absolute F1 values still require direct PDF/table review."
       }

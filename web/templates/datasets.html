@@ -17,7 +17,7 @@
       <h2>{{ group.title }}</h2>
       <div class="table-wrap"><table><thead><tr><th>Dataset</th><th>Year</th><th>Languages</th><th>Modalities</th><th>Scale / labels</th><th>Access</th></tr></thead><tbody>
       {% for dataset in group.datasets %}
-      <tr><td><strong>{{ dataset.name }}</strong><br><span class="muted">{{ dataset.caveats }}</span></td><td>{{ dataset.year or 'Not stated' }}</td><td>{{ dataset.language }}</td><td>{{ dataset.modalities_text }}</td><td>{{ dataset.scale }}<br><span class="muted">{{ dataset.label_schema }}</span></td><td>{% if dataset.download_url %}<a href="{{ dataset.download_url }}">Official access</a>{% else %}No stable public link{% endif %}</td></tr>
+      <tr><td><strong>{{ dataset.name }}</strong><br><span class="muted">{{ dataset.caveats or 'No additional caveat recorded' }}</span></td><td>{{ dataset.year or 'Not stated' }}</td><td>{{ dataset.language or 'Not stated' }}</td><td>{{ dataset.modalities_text or 'Not stated' }}</td><td>{{ dataset.scale or 'Not stated' }}<br><span class="muted">{{ dataset.label_schema or 'Not stated' }}</span></td><td>{% if dataset.download_url %}<a href="{{ dataset.download_url }}">Official access</a>{% else %}Official release not located{% endif %}</td></tr>
       {% endfor %}
       </tbody></table></div>
     </div>

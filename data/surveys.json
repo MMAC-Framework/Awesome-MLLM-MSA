@@ -13,15 +13,15 @@
   },
   {
     "id": "survey-02",
-    "title": "Large Language Models Meet Text-Centric Multimodal Sentiment Analysis: A Survey",
+    "title": "Large language models meet text-centric multimodal sentiment analysis: a survey",
     "authors": "Hao Yang, Yanyan Zhao, Yang Wu, Shilong Wang, Tian Zheng, Hongbo Zhang, Zongyang Ma, Wanxiang Che, Shijin Wang, Si Wei, Bing Qin",
-    "venue": "Science China Information Sciences 68(10) · 2025",
+    "venue": "Science China Information Sciences 68(10), article 200101 · 2025",
     "identifier": "DOI: 10.1007/s11432-024-4593-8 · arXiv: 2406.08068",
     "url": "https://doi.org/10.1007/s11432-024-4593-8",
     "related_urls": [
       "https://arxiv.org/abs/2406.08068"
     ],
-    "scope": "系统回顾文本中心 MSA 中 LLM/LMM 的范式、数据集与局限；**警示：arXiv 官方标注其与 `arXiv:2210.14556` 存在文本重叠**",
+    "scope": "系统回顾文本中心 MSA 中 LLM/LMM 的范式、数据集与局限；警示：arXiv 官方标注其与 arXiv:2210.14556 存在文本重叠。",
     "verified_date": "2026-12-21",
     "metadata_source": "Crossref DOI metadata + arXiv API"
   },
@@ -118,7 +118,7 @@
   },
   {
     "id": "survey-10",
-    "title": "A review of multimodal emotion recognition from datasets, preprocessing, features and fusion methods",
+    "title": "A review of multimodal emotion recognition from datasets, preprocessing, features, and fusion methods",
     "authors": "Bei Pan, Kaoru Hirota, Zhiyang Jia, Yaping Dai",
     "venue": "Neurocomputing 561, article 126866 · 2023-12",
     "identifier": "DOI: 10.1016/j.neucom.2023.126866",

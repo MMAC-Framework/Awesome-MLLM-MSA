@@ -230,6 +230,8 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(by_id["nanoemox2026"]["title"], "Nano-EmoX: Unifying Multimodal Emotional Intelligence from Perception to Empathy")
         self.assertEqual(by_id["oneemo2026"]["authors"], "Jiahao Huang, Zheng Lian, Jingyi Zhang, Zhide Chen, Xiaojiang Peng, Shaonan Wang")
         self.assertEqual(by_id["affectagent2026"]["code_url"], "https://github.com/Wz1h1NG1/AffectAgent")
+        self.assertEqual(by_id["scef2026"]["authors"], "Minghui Zhu, Yushan Pan, Zuhe Li, Yihong Wang, Di Wu, Kaiwei Wang, Zhijie Xu")
+        self.assertEqual(by_id["eanet2026"]["authors"], "Aoqiang Zhu, Min Hu, Xiaohua Wang, Yan Xing, Yiming Tang, Jiaoyun Yang, Ning An, Fuji Ren")
         self.assertIn("seeds 1111, 1112, 1113", by_id["semmsa2026"]["protocol_notes"])
 
     def test_leaderboard_isolation_and_full_cmu_tables(self):
@@ -244,14 +246,41 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(set(missing), {"missing_modality_cmu_mosi", "missing_modality_cmu_mosei", "missing_modality_ch_sims"})
 
     def test_pass2_dataset_corrections_and_calendar(self):
-        datasets = {dataset["id"]: dataset for dataset in load("data/datasets.json")}
+        dataset_rows = load("data/datasets.json")
+        datasets = {dataset["id"]: dataset for dataset in dataset_rows}
+        self.assertEqual(len(dataset_rows), 24)
+        self.assertNotIn("msmsa_sm_dataset", datasets)
         self.assertEqual(datasets["mmeverse"]["scale"], "130k training clips / 36k testing clips across 18 evaluation benchmarks (12 aggregated datasets)")
         self.assertEqual(datasets["meld"]["download_url"], "https://github.com/declare-lab/MELD")
+        self.assertEqual(datasets["iemocap"]["download_url"], "https://sail.usc.edu/iemocap/")
+        self.assertEqual(datasets["mc_eiu"]["download_url"], "https://github.com/AI-S2-Lab/MC-EIU")
+        self.assertEqual(datasets["emoworld_130k"]["scale"], "130K total; official split breakdown not reported")
+        self.assertEqual(datasets["semeval2026_dimabsa"]["scale"], "Four domains: laptop, restaurant, finance, hotel")
+        ecosystem = load("data/ecosystem.json")
+        self.assertEqual(len(ecosystem), 17)
+        self.assertNotIn("ttrikn-msmsa-sm", {item["id"] for item in ecosystem})
         venues = load("data/roadmap.json")["venues_2027"]
         venue_text = " ".join(item["conference"] for item in venues)
         self.assertIn("ICML 2027", venue_text)
         self.assertIn("ACL 2027 (ARR)", venue_text)
         self.assertIn("IJCAI 2027", venue_text)
+
+    def test_arxiv_links_are_canonical_and_unversioned(self):
+        papers = load("data/papers.json")
+        for paper in papers:
+            with self.subTest(paper=paper["id"]):
+                self.assertNotRegex(paper.get("arxiv_id") or "", r"v\d+$")
+                self.assertNotRegex(paper.get("paper_url") or "", r"arxiv\.org/(?:abs|html|pdf)/[^/]+v\d+")
+
+    def test_public_sources_hide_excluded_records(self):
+        public_sources = [ROOT / "README.md"]
+        for directory in ("docs", "data", "web", "templates"):
+            public_sources.extend(path for path in (ROOT / directory).rglob("*") if path.is_file() and path.suffix in {".md", ".json", ".html", ".tpl.md", ".txt"})
+        excluded = {"tie2026", "msmsasm", "msmsa-sm", "ttrikn"}
+        for path in public_sources:
+            text = path.read_text(encoding="utf-8").casefold()
+            for token in excluded:
+                self.assertNotIn(token, text, f"{token} remains public in {path.relative_to(ROOT)}")
 
     def test_yaml_syntax_and_issue_form_structure(self):
         files = list((ROOT / ".github").rglob("*.yml"))
@@ -294,6 +323,8 @@ class PipelineTests(unittest.TestCase):
                 for field in ("title", "authors", "venue", "identifier", "url"):
                     self.assertTrue(survey.get(field), f"{field} is missing")
                 self.assertTrue(survey["url"].startswith("https://"))
+        self.assertEqual(surveys[1]["title"], "Large language models meet text-centric multimodal sentiment analysis: a survey")
+        self.assertEqual(surveys[9]["title"], "A review of multimodal emotion recognition from datasets, preprocessing, features, and fusion methods")
         expected_dois = {
             "survey-01": "10.1109/TAFFC.2020.3038167",
             "survey-02": "10.1007/s11432-024-4593-8",

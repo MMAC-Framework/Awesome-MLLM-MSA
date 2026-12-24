@@ -14,12 +14,12 @@
     "missing_modality_sections": 3,
     "missing_modality_rows": 30,
     "pending_pass2_slots": 2,
-    "datasets": 25,
+    "datasets": 24,
     "surveys": 10,
-    "ecosystem_projects": 18,
+    "ecosystem_projects": 17,
     "reading_path_papers": 16,
     "open_gaps": 8,
     "venues_2027": 10
   },
-  "last_updated": "2026-12-20"
+  "last_updated": "2026-12-24"
 }

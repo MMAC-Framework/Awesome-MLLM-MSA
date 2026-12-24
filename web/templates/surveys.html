@@ -8,6 +8,6 @@
   </div>
 </section>
 <section class="section"><div class="shell"><div class="table-wrap"><table><thead><tr><th>Year / venue</th><th>Survey</th><th>Authors</th><th>Identifier</th><th>Scope</th></tr></thead><tbody>
-{% for survey in surveys %}<tr><td>{{ survey.venue }}</td><td><a href="{{ survey.url }}">{{ survey.title }}</a></td><td>{{ survey.authors }}</td><td><code>{{ survey.identifier }}</code></td><td>{{ survey.scope }}</td></tr>{% endfor %}
+{% for survey in surveys %}<tr><td>{{ survey.venue }}</td><td><a href="{{ survey.url }}">{{ survey.title }}</a></td><td>{{ survey.authors }}</td><td><code>{{ survey.identifier }}</code></td><td><p>{{ survey.scope }}</p>{% if survey.related_links %}<p class="muted">Additional sources: {% for link in survey.related_links %}<a href="{{ link.url }}">{{ link.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}</td></tr>{% endfor %}
 </tbody></table></div></div></section>
 {% endblock %}

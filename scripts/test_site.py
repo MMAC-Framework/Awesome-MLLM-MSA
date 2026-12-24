@@ -280,6 +280,25 @@ class StaticSiteTests(unittest.TestCase):
                 for item in expected_faqs:
                     self.assertIn(f'<summary>{item["question"]}</summary>', source_html)
 
+    def test_dataset_and_survey_pages_are_human_readable(self) -> None:
+        dataset_html = target_file(BASE_PATH + "/datasets/").read_text(encoding="utf-8")
+        survey_html = target_file(BASE_PATH + "/surveys/").read_text(encoding="utf-8")
+        self.assertIsNone(re.search(r"(?i)(?:>\s*(?:null|none|n/a)\s*<)", dataset_html))
+        self.assertIsNone(re.search(r"(?i)(?:>\s*(?:null|none|n/a)\s*<)", survey_html))
+        self.assertIn("Official release not located", dataset_html)
+        self.assertNotIn("**", survey_html)
+        self.assertNotIn("`arXiv:", survey_html)
+
+    def test_surveys_render_exact_titles_and_secondary_sources(self) -> None:
+        surveys = json.loads((ROOT / "data" / "surveys.json").read_text(encoding="utf-8"))
+        by_id = {survey["id"]: survey for survey in surveys}
+        self.assertEqual(by_id["survey-02"]["title"], "Large language models meet text-centric multimodal sentiment analysis: a survey")
+        self.assertEqual(by_id["survey-10"]["title"], "A review of multimodal emotion recognition from datasets, preprocessing, features, and fusion methods")
+        survey_html = target_file(BASE_PATH + "/surveys/").read_text(encoding="utf-8")
+        self.assertIn("https://arxiv.org/abs/2406.08068", survey_html)
+        self.assertIn("https://github.com/yuntaoshou/Awesome-Emotion-Reasoning", survey_html)
+        self.assertIn("Additional sources:", survey_html)
+
     def test_search_index_and_exclusions(self) -> None:
         records = json.loads((SITE / "assets" / "search-index.json").read_text(encoding="utf-8"))
         self.assertEqual(len(records), 107)
