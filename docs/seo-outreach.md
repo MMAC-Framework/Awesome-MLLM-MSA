@@ -19,6 +19,14 @@ farms, automated comments, or invented citations are used or recommended.
   live sitemap XML is available to Google. The sitemap report still showed a stale
   `Couldn't fetch` state at the last check; no sitemap record was deleted or re-added because
   Google's live fetch succeeded.
+- On 2026-12-24, live URL Inspection reported the homepage as `URL is on Google`, and a
+  `site:mmac-framework.github.io/Awesome-MLLM-MSA/` Google search returned the homepage plus
+  protocol, MABSA, missing-modality, and CMU-MOSI/MOSEI guide pages.
+- A manual Google check from Singapore on 2026-12-24 returned
+  `https://mmac-framework.github.io/Awesome-MLLM-MSA/leaderboards/` as the first organic Web
+  result for `multimodal sentiment analysis benchmark leaderboard`. Because results are
+  personalized and volatile, this is recorded as an observed discovery signal, not a ranking
+  guarantee.
 - Search Console ownership is retained through the HTML verification file
   `googlef854b2e830983ba9.html`, copied into every production build.
 
