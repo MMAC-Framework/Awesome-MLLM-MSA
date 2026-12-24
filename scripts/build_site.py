@@ -63,6 +63,7 @@ LEADERBOARD_FAQS = [
     {"question": "Can I compare Has-0 and Non-0 Acc-2 values directly?", "answer": "No. Has-0 and Non-0 evaluate different label boundaries and test subsets, so their Acc-2 and F1 values should be reported in separate columns and compared only within the same protocol."},
     {"question": "Why are missing-modality results isolated from complete-modality tables?", "answer": "Missing-modality experiments change the input distribution and often aggregate several missing rates, modality subsets, seeds, or checkpoint-selection rules. Keeping them separate prevents those scores from being presented as complete-modality rankings."},
     {"question": "Does a higher leaderboard score always mean a better method?", "answer": "No. First check that the dataset split, alignment setting, label boundary, feature extractor, metric aggregation, and training budget are comparable. The source-table column records the published comparison context."},
+    {"question": "What is JMASA and which benchmarks should I use?", "answer": "JMASA means Joint Multimodal Aspect-Sentiment Analysis: aspect terms and their sentiment polarities are evaluated together on an image-text pair. Twitter-2015 and Twitter-2017 are the standard comparison benchmarks; do not substitute an MASC-only score or a video MSA score."},
     {"question": "Where do the benchmark rows come from?", "answer": "Rows are transcribed from the linked source tables and retain a source link, reported seeds, and protocol notes. Corrections with a primary-source citation can be submitted through the repository issue forms."},
 ]
 
@@ -86,7 +87,7 @@ PROTOCOL_FAQS = [
 GUIDE_DEFINITIONS = [
     {"path": "/guides/cmu-mosi-mosei-benchmarks/", "source": "cmu-mosi-mosei-benchmarks.md", "title": "CMU-MOSI and CMU-MOSEI benchmarks: how to compare results", "h1": "CMU-MOSI and CMU-MOSEI benchmarks without protocol drift", "description": "Use CMU-MOSI and CMU-MOSEI results correctly by separating aligned and unaligned settings, Has-0 and Non-0 protocols, feature stacks, and seed aggregation.", "eyebrow": "Benchmark guide · CMU-MOSI / CMU-MOSEI"},
     {"path": "/guides/missing-modality/", "source": "missing-modality.md", "title": "Missing-modality multimodal sentiment analysis: benchmarks and caveats", "h1": "Missing-modality multimodal sentiment analysis", "description": "Understand complete-modality versus intra-modal missingness, missing-rate protocols, best-checkpoint selection, and why these results require separate tables.", "eyebrow": "Robustness guide · missing modality"},
-    {"path": "/guides/mabsa/", "source": "mabsa.md", "title": "Multimodal aspect-based sentiment analysis (MABSA) benchmarks", "h1": "A practical guide to MABSA benchmarks", "description": "Navigate image-text aspect sentiment methods and Twitter-2015, Twitter-2017, and MASC evaluation without confusing them with video-audio-text MSA.", "eyebrow": "Task guide · MABSA"},
+    {"path": "/guides/mabsa/", "source": "mabsa.md", "title": "JMASA and multimodal aspect-based sentiment analysis (MABSA) benchmarks", "h1": "JMASA and MABSA benchmarks: Twitter-2015 and Twitter-2017", "description": "Compare JMASA, end-to-end MABSA, Twitter-2015, Twitter-2017, and MASC results without confusing image-text aspect sentiment with video MSA.", "eyebrow": "Task guide · JMASA / MABSA"},
     {"path": "/guides/llm-mllm-msa/", "source": "llm-mllm-msa.md", "title": "LLM and MLLM multimodal sentiment analysis: a research map", "h1": "How LLMs changed multimodal sentiment analysis", "description": "A concise map from classic fusion baselines to frozen-LLM adapters, end-to-end MLLMs, reasoning, robustness, adaptation, and benchmark critique.", "eyebrow": "Research map · 2022–2026+"},
 ]
 
@@ -375,8 +376,8 @@ def build() -> None:
         paper_schema = {"@type": "ScholarlyArticle", "@id": canonical(path), "headline": paper["title"], "name": paper["title"], "author": [{"@type": "Person", "name": name.strip()} for name in re.split(r",\s*", paper["authors"]) if name.strip()], "datePublished": str(paper["year"]), "isPartOf": {"@type": "Periodical", "name": paper["venue"]}, **({"url": paper["paper_url"]} if paper.get("paper_url") else {}), **({"sameAs": f"https://doi.org/{paper['doi']}"} if paper.get("doi") else {}), "abstract": paper["one_line_contribution"], "citation": paper["identifier"] or paper["paper_url"]}
         render_page("paper.html", path, paper["title"], description, active_nav="papers", schema=paper_schema, og_type="article", extra={"paper": paper, "priority": "0.72"})
 
-    render_page("leaderboards.html", "/leaderboards/", "Multimodal sentiment analysis leaderboards",
-        "Protocol-separated CMU-MOSI, CMU-MOSEI, CH-SIMS, MABSA, and missing-modality results with explicit alignment, Acc-2, F1, seeds, and source tables.",
+    render_page("leaderboards.html", "/leaderboards/", "CMU-MOSI, CMU-MOSEI and JMASA leaderboards",
+        "Protocol-separated CMU-MOSI, CMU-MOSEI, CH-SIMS, Twitter-2015/2017 JMASA, and missing-modality results with explicit alignment, metrics, seeds, and source tables.",
         active_nav="leaderboards", schema=collection_schema("Multimodal sentiment analysis leaderboards", "/leaderboards/", []), faqs=LEADERBOARD_FAQS,
         extra={"boards": boards, "missing_boards": missing_boards, "priority": "0.9"})
 

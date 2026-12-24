@@ -1,3 +1,7 @@
+## What is JMASA?
+
+Joint Multimodal Aspect-Sentiment Analysis (JMASA) is the end-to-end image-text task that jointly identifies aspect terms and assigns each aspect its sentiment polarity. Twitter-2015 and Twitter-2017 are the two standard JMASA benchmarks most often used for this comparison. A JMASA score is therefore not interchangeable with an MASC-only score or a video-audio-text CMU-MOSI result.
+
 ## MABSA is an image-text task, not video MSA
 
 Multimodal aspect-based sentiment analysis identifies the sentiment toward an aspect in a text-image pair. Common benchmarks use precision, recall, and F1 over aspect sentiment. They should not be merged with video-audio-text CMU-MOSI or CMU-MOSEI Acc-2, MAE, and correlation results.
