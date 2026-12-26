@@ -15,7 +15,7 @@
       </div>
       <section class="detail-section"><h2>Contribution</h2><p>{{ paper.one_line_contribution }}</p></section>
       <section class="detail-section"><h2>Boundary condition</h2><p>{{ paper.key_boundary_or_caveat }}</p></section>
-      {% if paper.protocol_notes %}<section class="detail-section"><h2>Protocol note</h2><p>{{ paper.protocol_notes }}</p></section>{% endif %}
+      {% if paper.protocol_notes|default(None) %}<section class="detail-section"><h2>Protocol note</h2><p>{{ paper.protocol_notes }}</p></section>{% endif %}
       <section class="detail-section">
         <h2>Metadata provenance</h2>
         <p>{{ paper.metadata_source }}. Record verified {{ paper.verified_date }}. The primary URL is recorded independently from any secondary citation or code repository.</p>

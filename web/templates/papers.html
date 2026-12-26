@@ -22,7 +22,7 @@
       {% for category in categories %}
       <a class="category-card" href="{{ category.url }}" style="--accent: {{ category.color }}">
         <span class="category-code">{{ category.code }} · {{ category.count }} papers</span>
-        <h3>{{ category.short_title }}</h3>
+        <h3>{{ category.short }}</h3>
         <p>{{ category.description }}</p>
         <span class="category-meta">Open category →</span>
       </a>

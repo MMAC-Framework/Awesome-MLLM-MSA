@@ -17,7 +17,7 @@
     <aside class="search-box">
       <label for="paper-search">Title, author, venue, or topic</label>
       <input class="search-input" id="paper-search" name="q" type="search" autocomplete="off" placeholder="e.g. CMU-MOSEI or reasoning">
-      <div class="filter-group"><label for="category-filter">Category</label><select id="category-filter"><option value="">All categories</option>{% for category in categories %}<option value="{{ category.code }}">{{ category.code }} — {{ category.short_title }}</option>{% endfor %}</select></div>
+      <div class="filter-group"><label for="category-filter">Category</label><select id="category-filter"><option value="">All categories</option>{% for category in categories %}<option value="{{ category.code }}">{{ category.code }} — {{ category.short }}</option>{% endfor %}</select></div>
       <div class="filter-group"><label for="year-filter">Year</label><select id="year-filter"><option value="">All years</option>{% for year in years %}<option value="{{ year }}">{{ year }}</option>{% endfor %}</select></div>
     </aside>
   </div>

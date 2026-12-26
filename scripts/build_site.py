@@ -16,7 +16,7 @@ from urllib.parse import quote, urlparse
 from xml.sax.saxutils import escape
 
 import markdown
-from jinja2 import Environment, FileSystemLoader, select_autoescape
+from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
@@ -191,10 +191,13 @@ def short_source(source: str) -> str:
 
 def source_link(source: str) -> str:
     source = display(source)
-    match = re.fullmatch(r"arXiv:([0-9.]+)(v\d+)?", source)
+    match = re.fullmatch(r"arXiv:(\d{4}\.\d{4,5}(?:v\d+)?)(?: Table \d+)?", source)
     if match:
-        arxiv_id = match.group(1) + (match.group(2) or "")
+        arxiv_id = match.group(1)
         return f'<a href="https://arxiv.org/abs/{html.escape(arxiv_id)}">{html.escape(source)}</a>'
+    ieee = re.fullmatch(r"IEEE TAFFC \d{4} Early Access (\d+)", source)
+    if ieee:
+        return f'<a href="https://ieeexplore.ieee.org/document/{ieee.group(1)}/">{html.escape(source)}</a>'
     if source.startswith(("http://", "https://")):
         return f'<a href="{html.escape(source)}">{html.escape(short_source(source))}</a>'
     if re.fullmatch(r"10\.\d{4,9}/[^\s]+", source):
@@ -292,8 +295,8 @@ def breadcrumb_items(path: str, label: str) -> list[dict[str, str | None]]:
 
 def json_ld_graph(path: str, title: str, description: str, page_schema: dict[str, Any] | None = None, faqs: list[dict[str, str]] | None = None) -> str:
     graph: list[dict[str, Any]] = [
-        {"@type": "Organization", "@id": SITE_URL + "/#organization", "name": "Aplus 云组会 / MMAC-Framework", "url": REPOSITORY, "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/logo.svg"}, "sameAs": ["https://github.com/MMAC-Framework", "https://github.com/Aplus-Nexus"]},
-        {"@type": "WebSite", "@id": SITE_URL + "/#website", "url": SITE_URL + "/", "name": "Awesome-MLLM-MSA", "description": description, "publisher": {"@id": SITE_URL + "/#organization"}, "potentialAction": {"@type": "SearchAction", "target": SITE_URL + "/search/?q={search_term_string}", "query-input": "required name=search_term_string"}},
+        {"@type": "Organization", "@id": SITE_URL + "/#organization", "name": "Awesome-MLLM-MSA", "url": REPOSITORY, "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/logo.svg"}, "parentOrganization": {"@type": "Organization", "name": "MMAC-Framework", "url": "https://github.com/MMAC-Framework"}},
+        {"@type": "WebSite", "@id": SITE_URL + "/#website", "url": SITE_URL + "/", "name": "Awesome-MLLM-MSA", "description": "Multimodal sentiment analysis papers, datasets and benchmarks by evaluation protocol.", "maintainer": {"@type": "Organization", "name": "Aplus 云组会", "url": "https://github.com/Aplus-Nexus"}, "publisher": {"@id": SITE_URL + "/#organization"}, "potentialAction": {"@type": "SearchAction", "target": SITE_URL + "/search/?q={search_term_string}", "query-input": "required name=search_term_string"}},
     ]
     if page_schema: graph.append(page_schema)
     crumbs = breadcrumb_items(path, title)
@@ -377,7 +380,7 @@ def build() -> None:
         surveys.append(item)
     counts = read_json("data/stats.json")["counts"]
 
-    env = Environment(loader=FileSystemLoader(WEB / "templates"), autoescape=select_autoescape(["html", "xml"]), trim_blocks=True, lstrip_blocks=True)
+    env = Environment(undefined=StrictUndefined, loader=FileSystemLoader(WEB / "templates"), autoescape=select_autoescape(["html", "xml"]), trim_blocks=True, lstrip_blocks=True)
     env.globals.update(url=base_url, asset_url=asset_url, site_url=SITE_URL, site_repository=REPOSITORY, display=display, format_metric=format_metric, last_updated=LAST_MODIFIED)
     env.filters.update(display=display, format_metric=format_metric)
     pages_for_sitemap: list[dict[str, Any]] = []
@@ -395,7 +398,26 @@ def build() -> None:
             pages_for_sitemap.append({"path": path, "priority": extra.get("priority", "0.7") if extra else "0.7"})
 
     def collection_schema(name: str, path: str, items: list[dict[str, Any]]) -> dict[str, Any]:
-        return {"@type": "CollectionPage", "@id": canonical(path), "name": name, "url": canonical(path), "isPartOf": {"@id": SITE_URL + "/#website"}, "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": [{"@type": "ListItem", "position": index, "url": SITE_URL + item["url"], "name": item["title"]} for index, item in enumerate(items[:50], start=1)]}}
+        # Item URLs already include the Pages project path, just like the rendered links.
+        elements = [
+            {"@type": "ListItem", "position": position, "url": SITE_ORIGIN + item["url"], "name": item["title"]}
+            for position, item in enumerate(items, start=1)
+        ]
+        return {
+            "@type": "CollectionPage", "@id": canonical(path), "name": name, "url": canonical(path),
+            "isPartOf": {"@id": SITE_URL + "/#website"},
+            "mainEntity": {"@type": "ItemList", "numberOfItems": len(elements), "itemListElement": elements},
+        }
+
+    paper_items = [paper for category in categories for paper in category["papers"]]
+    board_items = [
+        {"title": f"{board['dataset']} · {board['task']}", "url": base_url("/leaderboards/#" + board["id"])}
+        for board in boards + missing_boards
+    ]
+    dataset_items = [
+        {"title": dataset["name"], "url": base_url("/datasets/#dataset-" + dataset["id"])}
+        for group in dataset_groups for dataset in group["datasets"]
+    ]
 
     recent_papers = sorted(papers, key=lambda p: (p.get("year") or 0, p.get("verified_date") or ""), reverse=True)[:6]
     featured_ids = {"cmu_mosi_unaligned", "cmu_mosei_unaligned", "twitter_mabsa_jmasa_f1", "mr_bench_h_shortcut"}
@@ -407,7 +429,7 @@ def build() -> None:
 
     render_page("papers.html", "/papers/", "Multimodal sentiment analysis papers",
         f"Browse {len(papers)} verified LLM and MLLM multimodal sentiment analysis papers with exact titles, complete author lists, venues, datasets, primary links, and caveats.",
-        active_nav="papers", schema=collection_schema("Multimodal sentiment analysis papers", "/papers/", papers),
+        active_nav="papers", schema=collection_schema("Multimodal sentiment analysis papers", "/papers/", paper_items),
         extra={"papers": papers, "categories": categories, "priority": "0.95"})
 
     for category in categories:
@@ -426,12 +448,12 @@ def build() -> None:
 
     render_page("leaderboards.html", "/leaderboards/", "CMU-MOSI, CMU-MOSEI and JMASA leaderboards",
         "Protocol-separated CMU-MOSI, CMU-MOSEI, CH-SIMS, Twitter-2015/2017 JMASA, and missing-modality results with explicit alignment, metrics, seeds, and source tables.",
-        active_nav="leaderboards", schema=collection_schema("Multimodal sentiment analysis leaderboards", "/leaderboards/", []), faqs=LEADERBOARD_FAQS,
+        active_nav="leaderboards", schema=collection_schema("Multimodal sentiment analysis leaderboards", "/leaderboards/", board_items), faqs=LEADERBOARD_FAQS,
         extra={"boards": boards, "missing_boards": missing_boards, "priority": "0.9"})
 
     render_page("datasets.html", "/datasets/", "Multimodal sentiment analysis datasets",
         f"Browse {len(prepared_datasets)} multimodal sentiment analysis and adjacent emotion datasets with modality coverage, scale, licensing caveats, and official access links.",
-        active_nav="datasets", schema=collection_schema("Multimodal sentiment analysis datasets", "/datasets/", []), faqs=DATASET_FAQS,
+        active_nav="datasets", schema=collection_schema("Multimodal sentiment analysis datasets", "/datasets/", dataset_items), faqs=DATASET_FAQS,
         extra={"datasets": prepared_datasets, "dataset_groups": dataset_groups, "priority": "0.86"})
 
     survey_schema = {"@type": "CollectionPage", "@id": canonical("/surveys/"), "name": "Multimodal sentiment analysis surveys", "url": canonical("/surveys/"), "about": ["Multimodal sentiment analysis surveys", "LLM surveys", "Multimodal emotion recognition surveys"]}

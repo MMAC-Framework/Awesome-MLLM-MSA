@@ -302,6 +302,56 @@ class StaticSiteTests(unittest.TestCase):
                 for item in expected_faqs:
                     self.assertIn(f'<summary>{item["question"]}</summary>', source_html)
 
+    def test_collection_entries_resolve_to_rendered_items(self) -> None:
+        boards = build_site.read_json("data/leaderboards.json")
+        expected = {
+            "/datasets/": len(build_site.read_json("data/datasets.json")),
+            "/leaderboards/": len(boards["leaderboards"]) + len(boards["missing_modality_intramodal"]),
+            "/papers/": len(build_site.read_json("data/papers.json")),
+        }
+        for category in build_site.CATEGORY_META.values():
+            relative = f"/categories/{category['slug']}/"
+            expected[relative] = sum(
+                link.startswith(BASE_PATH + "/papers/") and link.endswith("/") and link != BASE_PATH + "/papers/"
+                for link in self.pages[BASE_PATH + relative].links
+            )
+        for relative, count in expected.items():
+            path = BASE_PATH + relative
+            page = self.pages[path]
+            graph = json.loads(page.schema_blocks[0])["@graph"]
+            entity = next(node["mainEntity"] for node in graph if node["@type"] == "CollectionPage")
+            items = entity["itemListElement"]
+            self.assertEqual(entity["numberOfItems"], count, path)
+            self.assertEqual(len(items), count, path)
+            self.assertEqual(len({item["url"] for item in items}), count, path)
+            for position, item in enumerate(items, 1):
+                self.assertEqual(item["position"], position)
+                self.assertTrue(item["name"].strip())
+                url = urlparse(item["url"])
+                self.assertIn(url.path, self.pages)
+                self.assertEqual(item["url"].split("#")[0], self.pages[url.path].canonical)
+                if url.fragment:
+                    self.assertEqual(url.path, path)
+                    self.assertIn(url.fragment, page.ids)
+                else:
+                    self.assertIn(url.path, page.links)
+
+    def test_category_names_and_research_notes_are_visible(self) -> None:
+        from html import unescape
+        for category in build_site.CATEGORY_META.values():
+            for path in ["/", "/papers/", "/search/"]:
+                self.assertIn(category["short"], "".join(self.pages[BASE_PATH + path].visible_text))
+            page = self.pages[BASE_PATH + f"/categories/{category['slug']}/"]
+            self.assertIn(unescape(category["long"]), "".join(page.visible_text))
+
+    def test_all_leaderboard_rows_link_to_sources(self) -> None:
+        boards = build_site.read_json("data/leaderboards.json")
+        html = target_file(BASE_PATH + "/leaderboards/").read_text(encoding="utf-8")
+        rows = sum(len(b["rows"]) for b in boards["leaderboards"] + boards["missing_modality_intramodal"])
+        self.assertEqual(html.count('<td class="source-cell"><a href="https://'), rows)
+        self.assertIn('href="https://arxiv.org/abs/2612.29280v1">arXiv:2612.29280v1 Table 1</a>', html)
+        self.assertIn('href="https://ieeexplore.ieee.org/document/11662382/"', html)
+
     def test_dataset_and_survey_pages_are_human_readable(self) -> None:
         dataset_html = target_file(BASE_PATH + "/datasets/").read_text(encoding="utf-8")
         survey_html = target_file(BASE_PATH + "/surveys/").read_text(encoding="utf-8")
