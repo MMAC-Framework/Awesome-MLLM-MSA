@@ -1,18 +1,18 @@
 {
   "schema_version": "1.1",
-  "last_updated": "2026-12-24",
+  "last_updated": "2026-12-27",
   "leaderboards": [
     {
       "id": "twitter_mabsa_jmasa_f1",
       "dataset": "Twitter-2015 / Twitter-2017",
       "task": "End-to-End MABSA",
-      "metric": "Precision / Recall / F1",
+      "metric": "Micro-averaged precision, recall and F1",
       "protocol": {
         "alignment": "Image-Text",
         "acc2_protocol": "N/A",
-        "f1_protocol": "Macro-F1",
+        "f1_protocol": "Micro-F1",
         "seed_count": null,
-        "table_reference": "ACER comparison table (13 rows)"
+        "table_reference": "ACER Tables 1 and 2, Appendix A.4"
       },
       "rows": [
         {
@@ -27,8 +27,8 @@
             "t17_f1": 62.4
           },
           "seeds": null,
-          "source": "arXiv:2612.00684v1",
-          "table_reference": "ACER comparison table (13 rows)",
+          "source": "arXiv:2612.00684v1 Table 1",
+          "table_reference": "ACER Table 1, PDF p. 6",
           "notes": null
         },
         {
@@ -43,8 +43,8 @@
             "t17_f1": 66.0
           },
           "seeds": null,
-          "source": "arXiv:2612.00684v1",
-          "table_reference": "ACER comparison table (13 rows)",
+          "source": "arXiv:2612.00684v1 Table 1",
+          "table_reference": "ACER Table 1, PDF p. 6",
           "notes": null
         },
         {
@@ -59,8 +59,8 @@
             "t17_f1": 68.0
           },
           "seeds": null,
-          "source": "arXiv:2612.00684v1",
-          "table_reference": "ACER comparison table (13 rows)",
+          "source": "arXiv:2612.00684v1 Table 1",
+          "table_reference": "ACER Table 1, PDF p. 6",
           "notes": null
         },
         {
@@ -75,8 +75,8 @@
             "t17_f1": 68.5
           },
           "seeds": null,
-          "source": "arXiv:2612.00684v1",
-          "table_reference": "ACER comparison table (13 rows)",
+          "source": "arXiv:2612.00684v1 Table 1",
+          "table_reference": "ACER Table 1, PDF p. 6",
           "notes": null
         },
         {
@@ -91,8 +91,8 @@
             "t17_f1": 69.7
           },
           "seeds": null,
-          "source": "arXiv:2612.00684v1",
-          "table_reference": "ACER comparison table (13 rows)",
+          "source": "arXiv:2612.00684v1 Table 1",
+          "table_reference": "ACER Table 1, PDF p. 6",
           "notes": null
         },
         {
@@ -107,8 +107,8 @@
             "t17_f1": 64.1
           },
           "seeds": null,
-          "source": "arXiv:2612.00684v1",
-          "table_reference": "ACER comparison table (13 rows)",
+          "source": "arXiv:2612.00684v1 Table 1",
+          "table_reference": "ACER Table 1, PDF p. 6",
           "notes": null
         },
         {
@@ -123,8 +123,8 @@
             "t17_f1": 68.9
           },
           "seeds": null,
-          "source": "arXiv:2612.00684v1",
-          "table_reference": "ACER comparison table (13 rows)",
+          "source": "arXiv:2612.00684v1 Table 1",
+          "table_reference": "ACER Table 1, PDF p. 6",
           "notes": "standard deviation reported"
         },
         {
@@ -139,8 +139,8 @@
             "t17_f1": 73.1
           },
           "seeds": null,
-          "source": "arXiv:2612.00684v1",
-          "table_reference": "ACER comparison table (13 rows)",
+          "source": "arXiv:2612.00684v1 Table 1",
+          "table_reference": "ACER Table 1, PDF p. 6",
           "notes": null
         },
         {
@@ -155,8 +155,8 @@
             "t17_f1": 73.1
           },
           "seeds": null,
-          "source": "arXiv:2612.00684v1",
-          "table_reference": "ACER comparison table (13 rows)",
+          "source": "arXiv:2612.00684v1 Table 1",
+          "table_reference": "ACER Table 1, PDF p. 6",
           "notes": null
         },
         {
@@ -171,9 +171,9 @@
             "t17_f1": 56.0
           },
           "seeds": null,
-          "source": "arXiv:2612.00684v1",
-          "table_reference": "ACER comparison table (13 rows)",
-          "notes": null
+          "source": "arXiv:2612.00684v1 Table 2",
+          "table_reference": "ACER Table 2, PDF p. 6",
+          "notes": "Direct zero-shot prompting (Appendix D.1)"
         },
         {
           "model": "Claude Opus 4.8",
@@ -187,9 +187,9 @@
             "t17_f1": 58.1
           },
           "seeds": null,
-          "source": "arXiv:2612.00684v1",
-          "table_reference": "ACER comparison table (13 rows)",
-          "notes": null
+          "source": "arXiv:2612.00684v1 Table 2",
+          "table_reference": "ACER Table 2, PDF p. 6",
+          "notes": "Direct zero-shot prompting (Appendix D.1)"
         },
         {
           "model": "GPT-5.5",
@@ -203,9 +203,9 @@
             "t17_f1": 59.4
           },
           "seeds": null,
-          "source": "arXiv:2612.00684v1",
-          "table_reference": "ACER comparison table (13 rows)",
-          "notes": null
+          "source": "arXiv:2612.00684v1 Table 2",
+          "table_reference": "ACER Table 2, PDF p. 6",
+          "notes": "Direct zero-shot prompting (Appendix D.1)"
         },
         {
           "model": "ACER",
@@ -219,8 +219,8 @@
             "t17_f1": 75.4
           },
           "seeds": 3,
-          "source": "arXiv:2612.00684v1",
-          "table_reference": "ACER comparison table (13 rows)",
+          "source": "arXiv:2612.00684v1 Table 1",
+          "table_reference": "ACER Table 1, PDF p. 6",
           "notes": null
         }
       ]

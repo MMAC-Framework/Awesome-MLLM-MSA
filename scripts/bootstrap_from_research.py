@@ -20,6 +20,12 @@ import render_readme
 ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT / "research.md"
 VERIFIED_DATE = "2026-12-20"
+# ACER v1, Table 6, split order is train/dev/test.
+TWITTER_SCALES = {
+    "twitter_2015": "3,502 posts (2,101 / 727 / 674) · 5,338 aspects (3,179 / 1,122 / 1,037)",
+    "twitter_2017": "2,910 posts (1,746 / 577 / 587) · 5,972 aspects (3,562 / 1,176 / 1,234)",
+}
+TWITTER_PROTOCOL_NOTE = "ACER 附录 A.4 中，端到端 JMABSA 按方面跨度和情感极性计算 Micro-F1。MASC 使用给定的方面跨度，报告准确率和 Macro-F1。"
 EXCLUDED_PAPER_IDS = {"tie2026", "msmsasm"}
 EXCLUDED_DATASET_IDS = {"msmsa_sm_dataset"}
 EXCLUDED_ECOSYSTEM_IDS = {"ttrikn-msmsa-sm"}
@@ -158,6 +164,17 @@ def load_pass2_blocks(text: str) -> tuple[dict[str, Any], list[dict[str, Any]], 
 
 
 LIVE_PAPER_OVERRIDES: dict[str, dict[str, Any]] = {
+    "acer2026": {
+        "title": "Alignment Is Not Usefulness: Aspect-Centered Evidence Reasoning for Multimodal Aspect-Based Sentiment Analysis",
+        "authors": "Yitong Zhu, Hao Zheng, Yiwen Chen, Man Luo, David Whitney",
+        "paper_url": "https://arxiv.org/abs/2612.00684",
+        "backbone_llm": "RoBERTa-base text encoder with GPT-5.5 as an offline evidence teacher",
+        "non_text_encoders": "Frozen CLIP ViT-B/32 image encoder",
+        "one_line_contribution": "ACER learns to select evidence for each aspect. It reports 74.6 micro-F1 on Twitter-2015 and 75.4 on Twitter-2017 for end-to-end aspect and sentiment prediction.",
+        "key_boundary_or_caveat": "Table 1 reports ACER over three seeds. Table 2 uses direct zero-shot prompting for the general-purpose models. MASC supplies gold aspects and uses a separate scoring protocol.",
+        "metadata_source": "arXiv:2612.00684v1, Tables 1 and 2, Appendices A.4 and D.1",
+        "verified_date": "2026-12-27",
+    },
     "hcgmoe2026": {
         "title": "HCG-MoE: A Harsanyi Coalition Game Framework for Multimodal Sentiment Analysis",
         "authors": "Zhe Li, Wei Liu, Yongyi Wan, Hao Yan, Yanpeng Sun, Wei Tang",
@@ -373,20 +390,32 @@ def make_board(
     }
 
 
+def acer_board(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """ACER v1, Tables 1–2 and Appendix A.4. Keep the shared ACER row once."""
+    board = make_board(
+        "twitter_mabsa_jmasa_f1", "Twitter-2015 / Twitter-2017", "End-to-End MABSA",
+        "Micro-averaged precision, recall and F1", "Image-Text", "N/A", "Micro-F1",
+        rows, "ACER Tables 1 and 2, Appendix A.4",
+    )
+    main = {"UMT", "JML", "VLP", "CMMT", "AoM", "DEQA", "CLAMP", "MABSA-RL", "AETS", "ACER"}
+    prompted = {"Qwen3.7-Plus", "Claude Opus 4.8", "GPT-5.5"}
+    for row in board["rows"]:
+        if row["model"] in main:
+            table = 1
+        elif row["model"] in prompted:
+            table = 2
+            row["notes"] = "Direct zero-shot prompting (Appendix D.1)"
+        else:
+            raise ValueError(f"Unverified ACER source table for {row['model']}")
+        row["source"] = f"arXiv:2612.00684v1 Table {table}"
+        row["table_reference"] = f"ACER Table {table}, PDF p. 6"
+    return board
+
+
 def normalize_leaderboard(source: dict[str, Any], patch: dict[str, Any] | None = None) -> dict[str, Any]:
     patch = patch or {}
     leaderboards = [
-        make_board(
-            "twitter_mabsa_jmasa_f1",
-            "Twitter-2015 / Twitter-2017",
-            "End-to-End MABSA",
-            "Precision / Recall / F1",
-            "Image-Text",
-            "N/A",
-            "Macro-F1",
-            source["twitter_mabsa_jmasa_f1"],
-            "ACER comparison table (13 rows)",
-        ),
+        acer_board(source["twitter_mabsa_jmasa_f1"]),
         make_board(
             "mr_bench_h_shortcut",
             "MR-Bench-H",
@@ -527,7 +556,7 @@ def normalize_leaderboard(source: dict[str, Any], patch: dict[str, Any] | None =
     ]
     return {
         "schema_version": "1.1",
-        "last_updated": VERIFIED_DATE,
+        "last_updated": "2026-12-27",
         "leaderboards": leaderboards,
         "missing_modality_intramodal": missingness,
         "pending_pass2": pending,
@@ -713,6 +742,10 @@ def apply_dataset_patches(base: list[dict[str, Any]], patch: list[dict[str, Any]
         else:
             raise ValueError(f"Unknown dataset patch target: {target_id}")
 
+    # ACER v1, Appendix A.4 distinguishes the joint task from gold-aspect MASC.
+    for dataset_id, scale in TWITTER_SCALES.items():
+        by_id[dataset_id]["scale"] = scale
+        by_id[dataset_id]["caveats"] = TWITTER_PROTOCOL_NOTE
     # Live-verified spot-check correction for the MMEVerse scale.
     by_id["mmeverse"]["scale"] = "130k training clips / 36k testing clips across 18 evaluation benchmarks (12 aggregated datasets)"
     by_id["mmeverse"]["caveats"] = (
@@ -1032,6 +1065,12 @@ def main() -> int:
     }
     write_json(ROOT / "data" / "state" / "seen_arxiv.json", seen, args.force)
 
+    # Keep the original research packet intact while excluding the unverified TIE reference.
+    module6 = module6.replace("`TIE` 同样围绕文本先验强化（text-prior reinforcement）展开分析 ，", "")
+    module6 = module6.replace(
+        "务必区分 `End-to-End MABSA (P/R/F1)` 与 `MASC (Acc/Macro-F1)`",
+        "[ACER 附录 A.4](https://arxiv.org/pdf/2612.00684v1#page=11) 明确区分 `JMABSA (Micro-P/R/F1)` 与给定方面的 `MASC (Acc/Macro-F1)`",
+    )
     protocol_doc = (
         "# Evaluation Protocols and Failure Modes\n\n"
         f"> Generated from the verified Pass 1 and Pass 2 research packets ({VERIFIED_DATE}). "

@@ -1,11 +1,24 @@
-## Why these benchmarks are easy to misread
+## Has-0 vs Non-0 Acc-2 on CMU-MOSI and CMU-MOSEI
 
-CMU-MOSI and CMU-MOSEI are the most cited video-audio-text sentiment benchmarks, but a single “MOSI F1” number is not a complete result. Four choices usually decide whether two papers are comparable:
+A single model can have two binary accuracy scores because the evaluation changes which examples count and how a prediction of zero is classified. The [MMSA regression evaluator](https://github.com/thuiar/MMSA/blob/698bae04263663296d07cf77b6a16174b7b1e7a9/src/MMSA/utils/metricsTop.py#L81-L125) uses the following rules for both datasets.
 
-1. **Alignment.** Aligned word-level features preserve a fixed word-to-audio-to-video correspondence. Unaligned sequences preserve variable-length modality streams and require a fusion method that handles different temporal lengths.
-2. **Binary label boundary.** Has-0 and Non-0 Acc-2 use different treatment of neutral zero labels. The tick labels are not interchangeable.
-3. **Input stack.** GloVe, BERT, COVAREP, Facet, OpenFace, and newer encoders produce different feature distributions. A stronger model does not erase a feature mismatch.
-4. **Aggregation.** A best single run, a multi-seed mean, or a mean with standard deviation are not the same evidence.
+| Protocol | Examples included | Positive class | Prediction of zero |
+|---|---|---|---|
+| Has-0 | All reference labels | Score ≥ 0 | Non-negative |
+| Non-0 | Only nonzero reference labels | Score > 0 | Negative |
+
+For a reference label of **+1** and a prediction of **0**, Has-0 counts a correct prediction and Non-0 counts an error. A reference label of **0** drops out of Non-0 entirely.
+
+## Reading a pair of scores in a paper
+
+[HCG-MoE, Section 4.1 and Table 1](https://arxiv.org/pdf/2612.29280v1#page=6) reports unaligned inputs with BERT, librosa and OpenFace. The authors put Has-0 first and Non-0 second for both Acc-2 and F1.
+
+| HCG-MoE | Acc-2 Has-0 | Acc-2 Non-0 | F1 Has-0 | F1 Non-0 |
+|---|---:|---:|---:|---:|
+| [CMU-MOSI](/leaderboards/#cmu_mosi_unaligned) | 83.67 | 86.08 | 83.49 | 85.81 |
+| [CMU-MOSEI](/leaderboards/#cmu_mosei_unaligned) | 83.95 | 86.42 | 84.04 | 86.50 |
+
+The 2.41 percentage point gap between the two CMU-MOSI accuracy scores comes from changing the scoring rule for the same model. To compare models, stay in one column on the same dataset. Table 1 also marks which baselines the authors reproduced and which they took from earlier publications.
 
 ## The four checks before comparing a row
 
@@ -16,12 +29,7 @@ CMU-MOSI and CMU-MOSEI are the most cited video-audio-text sentiment benchmarks,
 | Feature stack | Text, audio, visual extractors | Explains a large part of benchmark movement |
 | Seeds | Count and aggregation | Prevents a single favorable run from becoming a leaderboard claim |
 
-The repository keeps complete-modality CMU-MOSI and CMU-MOSEI tables separately:
-
-- [CMU-MOSI unaligned leaderboard](/leaderboards/#cmu_mosi_unaligned)
-- [CMU-MOSEI unaligned leaderboard](/leaderboards/#cmu_mosei_unaligned)
-- [Dataset directory](/datasets/)
-- [Full evaluation protocol guide](/protocols/)
+See the [CMU-MOSI](/datasets/#dataset-cmu_mosi) and [CMU-MOSEI](/datasets/#dataset-cmu_mosei) dataset records and the [evaluation checklist](/protocols/).
 
 ## Rows that should stay separate
 

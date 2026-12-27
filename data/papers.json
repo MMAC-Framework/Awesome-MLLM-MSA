@@ -1523,17 +1523,17 @@
     "arxiv_id": "2612.00684",
     "code_url": null,
     "paradigm": "Reasoning/CoT/RL",
-    "backbone_llm": "Offline LLM/MLLM teacher (student backbone not printed)",
-    "non_text_encoders": null,
+    "backbone_llm": "RoBERTa-base text encoder with GPT-5.5 as an offline evidence teacher",
+    "non_text_encoders": "Frozen CLIP ViT-B/32 image encoder",
     "datasets": [
       "Twitter-2015",
       "Twitter-2017"
     ],
     "alignment": "Image-Text",
-    "one_line_contribution": "Uses offline LLM/MLLM teachers for structured aspect evidence annotation, hitting 74.6/75.4 F1 on Twitter-15/17.",
-    "key_boundary_or_caveat": "The student architecture and benchmark coverage require direct paper-table review.",
-    "metadata_source": "arxiv_api",
-    "verified_date": "2026-12-22",
+    "one_line_contribution": "ACER learns to select evidence for each aspect. It reports 74.6 micro-F1 on Twitter-2015 and 75.4 on Twitter-2017 for end-to-end aspect and sentiment prediction.",
+    "key_boundary_or_caveat": "Table 1 reports ACER over three seeds. Table 2 uses direct zero-shot prompting for the general-purpose models. MASC supplies gold aspects and uses a separate scoring protocol.",
+    "metadata_source": "arXiv:2612.00684v1, Tables 1 and 2, Appendices A.4 and D.1",
+    "verified_date": "2026-12-27",
     "verification_tier": "full",
     "aplus_session": null
   },

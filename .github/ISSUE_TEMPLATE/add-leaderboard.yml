@@ -57,7 +57,7 @@ body:
     id: f1-protocol
     attributes:
       label: F1 Protocol
-      options: [Has-0, Non-0, Both, Weighted-F1, Macro-F1, N/A]
+      options: [Has-0, Non-0, Both, Weighted-F1, Macro-F1, Micro-F1, N/A]
     validations:
       required: true
   - type: input

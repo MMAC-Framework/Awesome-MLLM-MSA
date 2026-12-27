@@ -13,7 +13,7 @@
 ![Benchmark rows](https://img.shields.io/badge/Benchmark_rows-76-D97706)
 ![Missing-modality rows](https://img.shields.io/badge/Missing--modality_rows-30-0E7490)
 ![Datasets](https://img.shields.io/badge/Datasets-24-3730A3)
-![Last audited](https://img.shields.io/badge/Audited-2026-12-24-475569)
+![Last audited](https://img.shields.io/badge/Audited-2026-12-27-475569)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-0D9488)](CONTRIBUTING.md)
 [![License: CC BY 4.0 + MIT](https://img.shields.io/badge/License-CC_BY_4.0_%2B_MIT-3730A3)](LICENSE)
 
@@ -143,23 +143,23 @@ These snapshots are intentionally narrow. Each table states the task, metric fam
 
 ### Twitter-2015 / 2017 End-to-End MABSA
 
-**Task:** image-text aspect sentiment · **Metrics:** Precision / Recall / F1 · **Protocol:** Image-Text, Macro-F1. Do not compare these rows with MASC accuracy.
+**Micro-F1** for exact aspect span and sentiment matches. [ACER Tables 1 and 2](https://arxiv.org/pdf/2612.00684v1#page=6) cover 10 main results and 3 additional zero-shot models. [Appendix A.4](https://arxiv.org/pdf/2612.00684v1#page=11) defines the separate MASC evaluation with gold aspects.
 
 | Model | Year | T15 P | T15 R | T15 F1 | T17 P | T17 R | T17 F1 | Seeds | Source |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| UMT | 2021 | 58.4 | 61.3 | 59.8 | 62.3 | 62.4 | 62.4 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) |
-| JML | 2022 | 65.0 | 63.2 | 64.1 | 66.5 | 65.5 | 66.0 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) |
-| VLP | 2022 | 65.1 | 68.3 | 66.6 | 66.9 | 69.2 | 68.0 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) |
-| CMMT | 2022 | 64.6 | 68.7 | 66.5 | 67.6 | 69.4 | 68.5 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) |
-| AoM | 2023 | 67.9 | 69.3 | 68.6 | 68.4 | 71.0 | 69.7 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) |
-| DEQA | 2025 | 64.0 | 64.7 | 64.4 | 64.3 | 63.9 | 64.1 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) |
-| CLAMP | 2025 | 67.2 | 68.3 | 67.7 | 68.2 | 69.7 | 68.9 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) |
-| MABSA-RL | 2025 | 70.3 | 71.7 | 71.0 | 73.2 | 73.1 | 73.1 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) |
-| AETS | 2025 | 69.7 | 74.7 | 72.1 | 72.6 | 73.7 | 73.1 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) |
-| Qwen3.7-Plus | 2026 | 50.2 | 53.4 | 51.8 | 55.1 | 56.9 | 56.0 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) |
-| Claude Opus 4.8 | 2026 | 53.7 | 59.7 | 56.5 | 57.4 | 58.9 | 58.1 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) |
-| GPT-5.5 | 2026 | 53.9 | 62.2 | 57.8 | 58.2 | 60.7 | 59.4 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) |
-| ACER | 2026 | 73.6 | 75.6 | 74.6 | 75.1 | 75.6 | 75.4 | 3 | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) |
+| UMT | 2021 | 58.4 | 61.3 | 59.8 | 62.3 | 62.4 | 62.4 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) Table 1 |
+| JML | 2022 | 65.0 | 63.2 | 64.1 | 66.5 | 65.5 | 66.0 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) Table 1 |
+| VLP | 2022 | 65.1 | 68.3 | 66.6 | 66.9 | 69.2 | 68.0 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) Table 1 |
+| CMMT | 2022 | 64.6 | 68.7 | 66.5 | 67.6 | 69.4 | 68.5 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) Table 1 |
+| AoM | 2023 | 67.9 | 69.3 | 68.6 | 68.4 | 71.0 | 69.7 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) Table 1 |
+| DEQA | 2025 | 64.0 | 64.7 | 64.4 | 64.3 | 63.9 | 64.1 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) Table 1 |
+| CLAMP | 2025 | 67.2 | 68.3 | 67.7 | 68.2 | 69.7 | 68.9 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) Table 1 |
+| MABSA-RL | 2025 | 70.3 | 71.7 | 71.0 | 73.2 | 73.1 | 73.1 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) Table 1 |
+| AETS | 2025 | 69.7 | 74.7 | 72.1 | 72.6 | 73.7 | 73.1 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) Table 1 |
+| Qwen3.7-Plus | 2026 | 50.2 | 53.4 | 51.8 | 55.1 | 56.9 | 56.0 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) Table 2 |
+| Claude Opus 4.8 | 2026 | 53.7 | 59.7 | 56.5 | 57.4 | 58.9 | 58.1 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) Table 2 |
+| GPT-5.5 | 2026 | 53.9 | 62.2 | 57.8 | 58.2 | 60.7 | 59.4 | Not reported | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) Table 2 |
+| ACER | 2026 | 73.6 | 75.6 | 74.6 | 75.1 | 75.6 | 75.4 | 3 | [arXiv:2612.00684v1](https://arxiv.org/abs/2612.00684v1) Table 1 |
 
 ### MR-Bench-H Language-Shortcut Diagnosis
 
@@ -388,7 +388,7 @@ Structured reasoning, chain-of-thought distillation, explanation evaluation, and
 | 2025 | [Agent-MER: A Cognitive Agent with Hierarchical Deliberation for Open-Vocabulary Multimodal Emotion Recognition](https://doi.org/10.1145/3746027.3762011)<br>[Paper](https://doi.org/10.1145/3746027.3762011) | ACM MM 2025 | Reasoning/CoT/RL | Not reported | Uses a hierarchical-deliberation cognitive agent for open-vocabulary multimodal emotion recognition.<br><sub><strong>Caveat:</strong> Open-vocabulary MER (adjacent to MSA); exact URLs not printed.</sub> |
 | 2025 | [Flexible Thinking for Multimodal Emotional Support Conversation via Reinforcement Learning](https://doi.org/10.18653/v1/2025.findings-emnlp.70)<br>[Paper](https://doi.org/10.18653/v1/2025.findings-emnlp.70) | Findings of EMNLP 2025 | Reasoning/CoT/RL | Not reported | Applies RL for flexible thinking in multimodal emotional support conversations.<br><sub><strong>Caveat:</strong> Adjacent MESC dialogue task; exact URLs pending.</sub> |
 | 2025 | [MERMAID: Multi-perspective Self-reflective Agents with Generative Augmentation for Emotion Recognition](https://doi.org/10.18653/v1/2025.emnlp-main.1252)<br>[Paper](https://doi.org/10.18653/v1/2025.emnlp-main.1252) | EMNLP 2025 | Reasoning/CoT/RL | Not reported | Combines multi-perspective self-reflective agents with generative augmentation for emotion recognition.<br><sub><strong>Caveat:</strong> Listed in Awesome-Affective-Intelligence-in-MLLMs; URLs/authors pending.</sub> |
-| 2026 | [Alignment Is Not Usefulness: Aspect-Centered Evidence Reasoning for Multimodal Aspect-Based Sentiment Analysis](https://arxiv.org/abs/2612.00684)<br>[arXiv](https://arxiv.org/abs/2612.00684) | arXiv | Reasoning/CoT/RL | Offline LLM/MLLM teacher (student backbone not printed) | Uses offline LLM/MLLM teachers for structured aspect evidence annotation, hitting 74.6/75.4 F1 on Twitter-15/17.<br><sub><strong>Caveat:</strong> The student architecture and benchmark coverage require direct paper-table review.</sub> |
+| 2026 | [Alignment Is Not Usefulness: Aspect-Centered Evidence Reasoning for Multimodal Aspect-Based Sentiment Analysis](https://arxiv.org/abs/2612.00684)<br>[arXiv](https://arxiv.org/abs/2612.00684) | arXiv | Reasoning/CoT/RL | RoBERTa-base text encoder with GPT-5.5 as an offline evidence teacher | ACER learns to select evidence for each aspect. It reports 74.6 micro-F1 on Twitter-2015 and 75.4 on Twitter-2017 for end-to-end aspect and sentiment prediction.<br><sub><strong>Caveat:</strong> Table 1 reports ACER over three seeds. Table 2 uses direct zero-shot prompting for the general-purpose models. MASC supplies gold aspects and uses a separate scoring protocol.</sub> |
 | 2026 | [AffectAgent: Collaborative Multi-Agent Reasoning for Retrieval-Augmented Multimodal Emotion Recognition](https://arxiv.org/abs/2604.12735)<br>[arXiv](https://arxiv.org/abs/2604.12735) · [Code](https://github.com/Wz1h1NG1/AffectAgent) | ACM MM 2026 | Reasoning/CoT/RL | Not reported | Uses collaborative multi-agent reasoning with retrieval augmentation for multimodal emotion recognition.<br><sub><strong>Caveat:</strong> Benchmark protocol and dataset-level metrics require direct paper-table review; the author-linked code URL is verified.</sub> |
 | 2026 | [AffectGPT-RL: Revealing Roles of Reinforcement Learning in Open-Vocabulary Emotion Recognition](https://arxiv.org/abs/2605.06126)<br>[arXiv](https://arxiv.org/abs/2605.06126) · [Code](https://github.com/zeroQiaoba/AffectGPT) | NeurIPS 2026 (listed as AffectGPT-RL) | Reasoning/CoT/RL | Not reported | Uses EW-based metrics as RL reward functions (GRPO / AffectGPT-R1) to align generative emotion understanding with evaluation.<br><sub><strong>Caveat:</strong> The official AffectGPT repository links [arXiv:2605.06126](https://arxiv.org/abs/2605.06126) and provides the NeurIPS 2026 citation and full author list.</sub> |
 | 2026 | [C2F-Thinker: Coarse-to-Fine Reasoning with Hint-Guided Reinforcement Learning for Multimodal Sentiment Analysis](https://arxiv.org/abs/2604.00013)<br>[arXiv](https://arxiv.org/abs/2604.00013) | arXiv | Reasoning/CoT/RL | Not reported | Applies Hint-GRPO combining early polarity tags and continuous score rewards to stabilize CoT-based MSA and cross-domain transfer.<br><sub><strong>Caveat:</strong> The official arXiv title is C2F-Thinker; model backbone details and complete ID/OOD tables still require full-text review, and the arXiv timestamp remains inconsistent with the 2604 ID.</sub> |
@@ -567,8 +567,8 @@ All audited rows are visible. `SemEval-2026 Task 3 (DimABSA)` is explicitly **te
 | MVSA-Multiple | Not stated | EN | image, text | 13,619 train / 1,702 dev / 1,702 test（合计 17,023） | 极性分类（评估常报 Weighted-F1） | Official release not located | 同上 |
 | MVSA-Single | Not stated | EN | image, text | 3,608 train / 451 dev / 452 test（合计 4,511） | 极性分类（评估常报 Weighted-F1） | Official release not located | 需区分 MulCoT-RD（Liu et al. 2024 预处理）与早期划分 |
 | SemEval-2026 Task 3（DimABSA） <sub>`TEXT-ONLY`</sub> | 2026 / SemEval-2026 | eng/zho/jpn/rus/tat/ukr | 仅文本（非多模态） | Four domains: laptop, restaurant, finance, hotel | 连续效价-唤醒度 VA `[1.00, 9.00]` | [Official](https://www.codabench.org/competitions/10918/) | **重要核验**：非多模态基准，仅作连续维度情感邻近参考 |
-| Twitter-2015 | 2019（Yu & Jiang） | EN | image, text | 3,179 train / 1,122 dev / 1,037 test（合计 5,338） | 方面级 `{neg, neu, pos}` | Official release not located | 评估易混 `MABSA (P/R/F1)` 与 `MASC (Acc/Macro-F1)`；图像噪声大 |
-| Twitter-2017 | 2019（Yu & Jiang） | EN | image, text | 3,562 train / 1,176 dev / 1,234 test（合计 5,972） | 方面级 `{neg, neu, pos}` | Official release not located | 同上；评估报 Macro-F1 而非 Weighted-F1 |
+| Twitter-2015 | 2019（Yu & Jiang） | EN | image, text | 3,502 posts (2,101 / 727 / 674) · 5,338 aspects (3,179 / 1,122 / 1,037) | 方面级 `{neg, neu, pos}` | Official release not located | ACER 附录 A.4 中，端到端 JMABSA 按方面跨度和情感极性计算 Micro-F1。MASC 使用给定的方面跨度，报告准确率和 Macro-F1。 |
+| Twitter-2017 | 2019（Yu & Jiang） | EN | image, text | 2,910 posts (1,746 / 577 / 587) · 5,972 aspects (3,562 / 1,176 / 1,234) | 方面级 `{neg, neu, pos}` | Official release not located | ACER 附录 A.4 中，端到端 JMABSA 按方面跨度和情感极性计算 Micro-F1。MASC 使用给定的方面跨度，报告准确率和 Macro-F1。 |
 
 ## Ecosystem & Toolkits
 

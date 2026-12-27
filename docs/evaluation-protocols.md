@@ -10,7 +10,7 @@
 
 第二是 **特征版本与编码器时代污染**。`thuiar/MMSA` 明确提示其预提 `CMU-MOSI`/`MOSEI` 文本特征基于 **BERT**，不同于 `CMU-Multimodal-SDK` 原始 **GloVe** ；历史非文本特征多采用 **COVAREP**（74 维） 与 **Facet**（35 维），`CH-SIMS/v2` 采用 **BERT-Chinese** 与 **OpenFace** 。而 2025–2026 年 LLM-MSA 方法往往混入 `d=4096` 冻结大模型嵌入 或原生端到端视频/音频编码器，不同输入特征栈之间的增益不能简单归因于融合模块 。
 
-第三是 **对齐方式（Aligned vs Unaligned）与种子方差混排**。`MMSA` 内置的是 `MulT (without CTC)` ，且不同对齐设定不宜直接横向排名 。在随机种子规范上，`MMSA` 示范使用多种子（如 `[1111, 1112, 1113]`），`ACER` 报告 3 种子均值±标准差 ，`LA-GCA-UOT` 在 `CH-SIMS` 上采用 3 匹配种子均值 ，但大量排行榜仍混排单次最优、原文摘录（`†`/`♡`/`♢`）与本地复现值（`*`）。第四是在 **MABSA** 领域，务必区分 `End-to-End MABSA (P/R/F1)` 与 `MASC (Acc/Macro-F1)`，以及 `MulCoT-RD` README 特别提醒的 **`MVSA` 用 Weighted-F1、`Twitter` 用 Macro-F1** 规则 。而在邻近维度任务 `SemEval-2026 DimABSA` 中，`Subtask 1` 用 RMSE，`Subtasks 2/3` 用连续 F1（`cF1`），其单样本真阳性折算为 `cTP = 1 - dist(VA_pred, VA_gold) / sqrt(128)`（对应 `[1, 9]²` 空间对角线），完全不同于 `MOSI/MOSEI` 的 `[-3, 3]` MAE/Corr。
+第三是 **对齐方式（Aligned vs Unaligned）与种子方差混排**。`MMSA` 内置的是 `MulT (without CTC)` ，且不同对齐设定不宜直接横向排名 。在随机种子规范上，`MMSA` 示范使用多种子（如 `[1111, 1112, 1113]`），`ACER` 报告 3 种子均值±标准差 ，`LA-GCA-UOT` 在 `CH-SIMS` 上采用 3 匹配种子均值 ，但大量排行榜仍混排单次最优、原文摘录（`†`/`♡`/`♢`）与本地复现值（`*`）。第四是在 **MABSA** 领域，[ACER 附录 A.4](https://arxiv.org/pdf/2612.00684v1#page=11) 明确区分 `JMABSA (Micro-P/R/F1)` 与给定方面的 `MASC (Acc/Macro-F1)`，以及 `MulCoT-RD` README 特别提醒的 **`MVSA` 用 Weighted-F1、`Twitter` 用 Macro-F1** 规则 。而在邻近维度任务 `SemEval-2026 DimABSA` 中，`Subtask 1` 用 RMSE，`Subtasks 2/3` 用连续 F1（`cF1`），其单样本真阳性折算为 `cTP = 1 - dist(VA_pred, VA_gold) / sqrt(128)`（对应 `[1, 9]²` 空间对角线），完全不同于 `MOSI/MOSEI` 的 `[-3, 3]` MAE/Corr。
 
 ### 6.2 缺失模态、噪声与语义冲突评测标准
 
@@ -18,7 +18,7 @@
 
 ### 6.3 LLM/MLLM 特有失效模式
 
-综合 2024–2026 年多项实证研究，LLM/MLLM 在 MSA 上的退化机制呈现四类高频共性：第一是 **语言捷径 / 文本主导（Language Shortcut）**，`CoVeR` 在 `MR-Bench-H` 上揭示，即使对于不看文本即可做对的 LS 片段，加入文本后仍会导致 `30.1%`（CoVeR）乃至 `32.2%`（LLM-Fusion）的样本反而判错 ；`TIE` 同样围绕文本先验强化（text-prior reinforcement）展开分析 ，`EMT-DLFR` 在语义冲突样例中也退回文本极性 。第二是 **零样本落后与细粒度情感盲区**，`IJCAI 2026` 综述指出零样本 MLLM 在 MER 上远逊于常规多模态任务 ；`Emotion-LLaMA` 指出 GPT-4V 面临无音频输入与微表情漏检难题 ；`ACER` 论文对比表显示 **GPT-5.5（57.8 / 59.4 F1）、Claude Opus 4.8（56.5 / 58.1 F1）、Qwen3.7-Plus（51.8 / 56.0 F1）在 Twitter-15/17 上均大幅落后监督式微调蒸馏模型 ACER（74.6 / 75.4 F1）** 。第三是 **极负样本向正向均值回归**，`SemEval-2026 DimASR` 误差分析显示效价（Valence）比唤醒度（Arousal）更难预测，且强负向样本会被拉向训练集偏正均值，使微调 `XLM-R` 相对领先 `Kimi-K2 Thinking` 与 `QLoRA Qwen-3 14B` 基线 **31%–63%** 。第四是 **情感幻觉、推理缺乏金标准与提示敏感性**，这正是 `EmotionHallucer`（ICLR 2026）、`ERV`（AAAI 2026）、`EmoCaliber`（PR 2026） 以及早期 ChatGPT 提示敏感性审计 重点揭示的问题；同时 `MulCoT-RD` README 明确提示公共测试集并无黄金 CoT 推理链，推理质量尚难统一自动化打分 。
+综合 2024–2026 年多项实证研究，LLM/MLLM 在 MSA 上的退化机制呈现四类高频共性：第一是 **语言捷径 / 文本主导（Language Shortcut）**，`CoVeR` 在 `MR-Bench-H` 上揭示，即使对于不看文本即可做对的 LS 片段，加入文本后仍会导致 `30.1%`（CoVeR）乃至 `32.2%`（LLM-Fusion）的样本反而判错 ；`EMT-DLFR` 在语义冲突样例中也退回文本极性 。第二是 **零样本落后与细粒度情感盲区**，`IJCAI 2026` 综述指出零样本 MLLM 在 MER 上远逊于常规多模态任务 ；`Emotion-LLaMA` 指出 GPT-4V 面临无音频输入与微表情漏检难题 ；`ACER` 论文对比表显示 **GPT-5.5（57.8 / 59.4 F1）、Claude Opus 4.8（56.5 / 58.1 F1）、Qwen3.7-Plus（51.8 / 56.0 F1）在 Twitter-15/17 上均大幅落后监督式微调蒸馏模型 ACER（74.6 / 75.4 F1）** 。第三是 **极负样本向正向均值回归**，`SemEval-2026 DimASR` 误差分析显示效价（Valence）比唤醒度（Arousal）更难预测，且强负向样本会被拉向训练集偏正均值，使微调 `XLM-R` 相对领先 `Kimi-K2 Thinking` 与 `QLoRA Qwen-3 14B` 基线 **31%–63%** 。第四是 **情感幻觉、推理缺乏金标准与提示敏感性**，这正是 `EmotionHallucer`（ICLR 2026）、`ERV`（AAAI 2026）、`EmoCaliber`（PR 2026） 以及早期 ChatGPT 提示敏感性审计 重点揭示的问题；同时 `MulCoT-RD` README 明确提示公共测试集并无黄金 CoT 推理链，推理质量尚难统一自动化打分 。
 
 ### 6.4 持续学习与测试时适应（TTA）MSA 协议
 

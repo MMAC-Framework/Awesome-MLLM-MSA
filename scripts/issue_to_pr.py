@@ -189,13 +189,13 @@ def leaderboard_from_issue(body: str, issue_number: int = 0) -> dict[str, Any]:
     f1 = optional(fields.get("F1 Protocol")) or "N/A"
     if acc2 not in {"Has-0", "Non-0", "Both", "N/A"}:
         raise ValueError("Invalid Acc-2 protocol")
-    if f1 not in {"Has-0", "Non-0", "Both", "Weighted-F1", "Macro-F1", "N/A"}:
+    if f1 not in {"Has-0", "Non-0", "Both", "Weighted-F1", "Macro-F1", "Micro-F1", "N/A"}:
         raise ValueError("Invalid F1 protocol")
     if "mosi" in dataset.casefold() and acc2 == "N/A":
         raise ValueError("CMU-MOSI/MOSEI rows require an explicit Has-0 or Non-0 Acc-2 protocol")
     if "mosei" in dataset.casefold() and acc2 == "N/A":
         raise ValueError("CMU-MOSI/MOSEI rows require an explicit Has-0 or Non-0 Acc-2 protocol")
-    alignment = "Image-Text" if "JMASA" in subtrack or "MABSA" in subtrack else (
+    alignment = "Image-Text" if any(task in subtrack for task in ("JMASA", "JMABSA", "MABSA", "MASC")) else (
         "Aligned" if "Aligned" in subtrack and "Unaligned" not in subtrack
         else "Unaligned" if "Unaligned" in subtrack
         else "Video-Audio-Text" if "MR-Bench" in subtrack

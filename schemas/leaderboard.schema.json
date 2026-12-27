@@ -21,7 +21,7 @@
       "properties": {
         "alignment": {"type": "string", "minLength": 1},
         "acc2_protocol": {"type": "string", "enum": ["Has-0", "Non-0", "Both", "Not Stated", "N/A"]},
-        "f1_protocol": {"type": "string", "enum": ["Has-0", "Non-0", "Both", "Weighted-F1", "Macro-F1", "Not Stated", "N/A"]},
+        "f1_protocol": {"type": "string", "enum": ["Has-0", "Non-0", "Both", "Weighted-F1", "Macro-F1", "Micro-F1", "Not Stated", "N/A"]},
         "seed_count": {"type": ["integer", "null"], "minimum": 1},
         "table_reference": {"type": ["string", "null"]}
       }
@@ -62,7 +62,7 @@
         "split": {"type": "string"},
         "alignment": {"type": "string"},
         "acc2_protocol": {"type": "string", "enum": ["Has-0", "Non-0", "Both", "Not Stated", "N/A"]},
-        "f1_protocol": {"type": "string", "enum": ["Has-0", "Non-0", "Both", "Weighted-F1", "Macro-F1", "Not Stated", "N/A"]},
+        "f1_protocol": {"type": "string", "enum": ["Has-0", "Non-0", "Both", "Weighted-F1", "Macro-F1", "Micro-F1", "Not Stated", "N/A"]},
         "seed_count": {"type": ["integer", "null"], "minimum": 1},
         "status": {"type": "string", "enum": ["pending_pass2"]},
         "reason": {"type": "string", "minLength": 1}

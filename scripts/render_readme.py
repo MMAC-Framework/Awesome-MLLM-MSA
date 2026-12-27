@@ -313,8 +313,9 @@ def leaderboard_snapshot(leaderboards: dict[str, Any]) -> str:
         )
     sections.append(
         "### Twitter-2015 / 2017 End-to-End MABSA\n\n"
-        "**Task:** image-text aspect sentiment · **Metrics:** Precision / Recall / F1 · **Protocol:** Image-Text, Macro-F1. "
-        "Do not compare these rows with MASC accuracy.\n\n"
+        f"**{jmasa['protocol']['f1_protocol']}** for exact aspect span and sentiment matches. "
+        "[ACER Tables 1 and 2](https://arxiv.org/pdf/2612.00684v1#page=6) cover 10 main results and 3 additional zero-shot models. "
+        "[Appendix A.4](https://arxiv.org/pdf/2612.00684v1#page=11) defines the separate MASC evaluation with gold aspects.\n\n"
         + "\n".join(rows)
     )
 

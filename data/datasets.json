@@ -400,11 +400,11 @@
       "image",
       "text"
     ],
-    "scale": "3,179 train / 1,122 dev / 1,037 test（合计 5,338）",
+    "scale": "3,502 posts (2,101 / 727 / 674) · 5,338 aspects (3,179 / 1,122 / 1,037)",
     "label_schema": "方面级 `{neg, neu, pos}`",
     "download_url": null,
     "is_multimodal": true,
-    "caveats": "评估易混 `MABSA (P/R/F1)` 与 `MASC (Acc/Macro-F1)`；图像噪声大",
+    "caveats": "ACER 附录 A.4 中，端到端 JMABSA 按方面跨度和情感极性计算 Micro-F1。MASC 使用给定的方面跨度，报告准确率和 Macro-F1。",
     "verification_status": "structured"
   },
   {
@@ -417,11 +417,11 @@
       "image",
       "text"
     ],
-    "scale": "3,562 train / 1,176 dev / 1,234 test（合计 5,972）",
+    "scale": "2,910 posts (1,746 / 577 / 587) · 5,972 aspects (3,562 / 1,176 / 1,234)",
     "label_schema": "方面级 `{neg, neu, pos}`",
     "download_url": null,
     "is_multimodal": true,
-    "caveats": "同上；评估报 Macro-F1 而非 Weighted-F1",
+    "caveats": "ACER 附录 A.4 中，端到端 JMABSA 按方面跨度和情感极性计算 Micro-F1。MASC 使用给定的方面跨度，报告准确率和 Macro-F1。",
     "verification_status": "structured"
   }
 ]

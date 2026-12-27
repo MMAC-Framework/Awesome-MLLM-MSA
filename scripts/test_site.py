@@ -352,6 +352,27 @@ class StaticSiteTests(unittest.TestCase):
         self.assertIn('href="https://arxiv.org/abs/2612.29280v1">arXiv:2612.29280v1 Table 1</a>', html)
         self.assertIn('href="https://ieeexplore.ieee.org/document/11662382/"', html)
 
+    def test_guide_citations_and_examples(self) -> None:
+        index = (SITE / "llms.txt").read_text(encoding="utf-8")
+        for guide in build_site.GUIDE_DEFINITIONS:
+            page = self.pages[BASE_PATH + guide["path"]]
+            self.assertIn(page.canonical, index)
+            article = next(n for n in json.loads(page.schema_blocks[0])["@graph"] if n["@type"] == "Article")
+            for source in article.get("citation", []):
+                self.assertIn(source, page.links)
+
+        mabsa = self.pages[BASE_PATH + "/guides/mabsa/"]
+        self.assertIn("https://arxiv.org/pdf/2612.00684v1#page=11", mabsa.links)
+        self.assertIn("Micro-F1", "".join(mabsa.visible_text))
+        self.assertNotIn("aspect-category sentiment", "".join(mabsa.visible_text))
+        cmu = self.pages[BASE_PATH + "/guides/cmu-mosi-mosei-benchmarks/"]
+        self.assertIn("https://arxiv.org/pdf/2612.29280v1#page=6", cmu.links)
+        boards = {b["id"]: b for b in build_site.read_json("data/leaderboards.json")["leaderboards"]}
+        for name in ("cmu_mosi_unaligned", "cmu_mosei_unaligned"):
+            metrics = next(r["metrics"] for r in boards[name]["rows"] if r["model"] == "HCG-MoE")
+            for key in ("acc2_has0", "acc2_non0", "f1_has0", "f1_non0"):
+                self.assertIn(f"{metrics[key]:.2f}", cmu.visible_text)
+
     def test_dataset_and_survey_pages_are_human_readable(self) -> None:
         dataset_html = target_file(BASE_PATH + "/datasets/").read_text(encoding="utf-8")
         survey_html = target_file(BASE_PATH + "/surveys/").read_text(encoding="utf-8")

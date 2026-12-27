@@ -88,7 +88,7 @@ GUIDE_FAQS = {
     "/guides/cmu-mosi-mosei-benchmarks/": [
         {"question": "Where is the aligned CMU-MOSI or CMU-MOSEI leaderboard?", "answer": "A complete aligned table is not published here until alignment, the Has-0 or Non-0 boundary, input features, seed aggregation, and source table all pass audit. The current complete-modality rows are unaligned and remain separate from the Pass 2 aligned-table tracker."},
         {"question": "Can an aligned score and an unaligned score be ranked together?", "answer": "No. Aligned and unaligned inputs preserve different temporal structure and usually use different preprocessing and fusion assumptions. Compare only rows from the same alignment and metric protocol."},
-        {"question": "Can Has-0 and Non-0 Acc-2 values be compared directly?", "answer": "No. Has-0 and Non-0 evaluate different neutral-label boundaries and test populations. A lower or higher value is not evidence of a better method unless the evaluation subset is the same."},
+        {"question": "Can Has-0 and Non-0 Acc-2 values be compared directly?", "answer": "No. In the MMSA regression evaluator, Has-0 keeps neutral labels and treats zero as non-negative. Non-0 removes zero reference labels and requires a score above zero for a positive prediction."},
     ],
     "/guides/missing-modality/": [
         {"question": "Why are missing-modality scores separate from complete-modality leaderboards?", "answer": "Missing-modality experiments change the available inputs and often aggregate across missing rates, modality subsets, seeds, or checkpoint-selection rules. Those scores answer a different question from complete-input benchmark accuracy."},
@@ -103,7 +103,7 @@ GUIDE_FAQS = {
     "/guides/mabsa/": [
         {"question": "What does JMASA mean?", "answer": "JMASA means Joint Multimodal Aspect-Sentiment Analysis: the model extracts image-text aspect terms and predicts each aspect's sentiment polarity in one evaluation pipeline."},
         {"question": "Which datasets are standard for JMASA?", "answer": "Twitter-2015 and Twitter-2017 are the common image-text JMASA benchmarks. Their reported precision, recall, and F1 are separate from video-audio-text CMU-MOSI or CMU-MOSEI metrics."},
-        {"question": "Can a MASC-only result be compared with an end-to-end JMASA result?", "answer": "No. MASC evaluates aspect-category sentiment with different outputs and metrics, while end-to-end JMASA jointly evaluates aspect extraction and polarity. They must remain separate tasks."},
+        {"question": "Can a MASC-only result be compared with an end-to-end JMASA result?", "answer": "No. ACER evaluates MASC on supplied gold aspect spans using accuracy and Macro-F1. Its end-to-end JMABSA evaluation uses Micro-F1 and requires a match on both the aspect span and sentiment."},
     ],
     "/guides/llm-mllm-msa/": [
         {"question": "What changed when LLMs entered multimodal sentiment analysis?", "answer": "The main shift is from pre-extracted feature fusion to frozen language backbones, adapters, prompting, end-to-end multimodal training, and explicit reasoning. Evaluation still depends on the dataset, task, alignment, metric boundary, and input stack."},
@@ -113,10 +113,10 @@ GUIDE_FAQS = {
 }
 
 GUIDE_DEFINITIONS = [
-    {"path": "/guides/cmu-mosi-mosei-benchmarks/", "source": "cmu-mosi-mosei-benchmarks.md", "title": "CMU-MOSI and CMU-MOSEI benchmarks: how to compare results", "h1": "CMU-MOSI and CMU-MOSEI benchmarks without protocol drift", "description": "Use CMU-MOSI and CMU-MOSEI results correctly by separating aligned and unaligned settings, Has-0 and Non-0 protocols, feature stacks, and seed aggregation.", "eyebrow": "Benchmark guide · CMU-MOSI / CMU-MOSEI"},
+    {"path": "/guides/cmu-mosi-mosei-benchmarks/", "source": "cmu-mosi-mosei-benchmarks.md", "title": "CMU-MOSI and CMU-MOSEI benchmarks: Has-0 vs Non-0 Acc-2 and F1", "h1": "How to compare CMU-MOSI and CMU-MOSEI scores", "description": "Read Has-0 and Non-0 Acc-2 and F1 with a worked example from HCG-MoE. Check alignment, feature extractors and seeds before comparing results.", "eyebrow": "Benchmark guide · CMU-MOSI / CMU-MOSEI"},
     {"path": "/guides/missing-modality/", "source": "missing-modality.md", "title": "Missing-modality multimodal sentiment analysis: benchmarks and caveats", "h1": "Missing-modality multimodal sentiment analysis", "description": "Understand complete-modality versus intra-modal missingness, missing-rate protocols, best-checkpoint selection, and why these results require separate tables.", "eyebrow": "Robustness guide · missing modality"},
     {"path": "/guides/ch-sims-benchmarks/", "source": "ch-sims-benchmarks.md", "title": "CH-SIMS and CH-SIMSv2 benchmarks: MGSI Table 2", "h1": "CH-SIMS and CH-SIMSv2 benchmarks: how to read MGSI Table 2", "description": "Compare CH-SIMS and CH-SIMSv2 results while keeping dataset scale, alignment, Has-0 or Non-0 boundaries, F1 aggregation, and seed counts explicit.", "eyebrow": "Benchmark guide · CH-SIMS / CH-SIMSv2"},
-    {"path": "/guides/mabsa/", "source": "mabsa.md", "title": "JMASA and multimodal aspect-based sentiment analysis (MABSA) benchmarks", "h1": "JMASA and MABSA benchmarks: Twitter-2015 and Twitter-2017", "description": "Compare JMASA, end-to-end MABSA, Twitter-2015, Twitter-2017, and MASC results without confusing image-text aspect sentiment with video MSA.", "eyebrow": "Task guide · JMASA / MABSA"},
+    {"path": "/guides/mabsa/", "source": "mabsa.md", "title": "Twitter-2015 and Twitter-2017 MABSA benchmarks: JMASA vs MASC", "h1": "JMASA and MABSA benchmarks: Twitter-2015 and Twitter-2017", "description": "Compare end-to-end JMASA Micro-F1 and gold-aspect MASC Macro-F1 on Twitter-2015 and Twitter-2017 using ACER’s scoring rules and source tables.", "eyebrow": "Task guide · JMASA / MABSA"},
     {"path": "/guides/llm-mllm-msa/", "source": "llm-mllm-msa.md", "title": "LLM and MLLM multimodal sentiment analysis: a research map", "h1": "How LLMs changed multimodal sentiment analysis", "description": "A concise map from classic fusion baselines to frozen-LLM adapters, end-to-end MLLMs, reasoning, robustness, adaptation, and benchmark critique.", "eyebrow": "Research map · 2022–2026+"},
 ]
 
@@ -194,6 +194,8 @@ def source_link(source: str) -> str:
     match = re.fullmatch(r"arXiv:(\d{4}\.\d{4,5}(?:v\d+)?)(?: Table \d+)?", source)
     if match:
         arxiv_id = match.group(1)
+        if arxiv_id == "2612.00684v1" and source.endswith((" Table 1", " Table 2")):
+            return f'<a href="https://arxiv.org/pdf/{arxiv_id}#page=6">{html.escape(source)}</a>'
         return f'<a href="https://arxiv.org/abs/{html.escape(arxiv_id)}">{html.escape(source)}</a>'
     ieee = re.fullmatch(r"IEEE TAFFC \d{4} Early Access (\d+)", source)
     if ieee:
@@ -381,7 +383,7 @@ def build() -> None:
     counts = read_json("data/stats.json")["counts"]
 
     env = Environment(undefined=StrictUndefined, loader=FileSystemLoader(WEB / "templates"), autoescape=select_autoescape(["html", "xml"]), trim_blocks=True, lstrip_blocks=True)
-    env.globals.update(url=base_url, asset_url=asset_url, site_url=SITE_URL, site_repository=REPOSITORY, display=display, format_metric=format_metric, last_updated=LAST_MODIFIED)
+    env.globals.update(url=base_url, asset_url=asset_url, site_url=SITE_URL, site_repository=REPOSITORY, display=display, format_metric=format_metric, last_updated=leaderboards_data["last_updated"])
     env.filters.update(display=display, format_metric=format_metric)
     pages_for_sitemap: list[dict[str, Any]] = []
 
@@ -478,6 +480,9 @@ def build() -> None:
     for guide in GUIDE_DEFINITIONS:
         body_html = markdown_body(WEB / "content" / guide["source"])
         schema_page = {"@type": "Article", "@id": canonical(guide["path"]), "headline": guide["h1"], "name": guide["title"], "url": canonical(guide["path"]), "description": guide["description"], "author": {"@id": SITE_URL + "/#organization"}}
+        citations = list(dict.fromkeys(re.findall(r'href="(https://[^"]+)"', body_html)))
+        if citations:
+            schema_page["citation"] = [html.unescape(link) for link in citations]
         guide_faqs = GUIDE_FAQS.get(guide["path"])
         render_page("markdown.html", guide["path"], guide["title"], guide["description"], active_nav="papers", schema=schema_page, faqs=guide_faqs,
             extra={"eyebrow": guide["eyebrow"], "h1": guide["h1"], "description": guide["description"], "body_html": body_html, "faqs": guide_faqs, "priority": "0.85"})
@@ -523,9 +528,11 @@ def build() -> None:
         f"User-agent: *\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\nSitemap: {sitemap_url}\nSitemap: {SITE_URL}/sitemap-index.xml\n",
         encoding="utf-8",
     )
+    guide_links = "\n".join(f"- [{guide['title']}]({canonical(guide['path'])})" for guide in GUIDE_DEFINITIONS)
     (OUT / "llms.txt").write_text(
         "# Awesome-MLLM-MSA\n\n> A protocol-audited, machine-readable research directory for LLM and MLLM multimodal sentiment analysis.\n\n"
-        f"Canonical site: {SITE_URL}/\nPapers: {SITE_URL}/papers/\nLeaderboards: {SITE_URL}/leaderboards/\nDatasets: {SITE_URL}/datasets/\nProtocols: {SITE_URL}/protocols/\nSource data: {REPOSITORY}/tree/main/data\n",
+        f"Canonical site: {SITE_URL}/\nPapers: {SITE_URL}/papers/\nLeaderboards: {SITE_URL}/leaderboards/\nDatasets: {SITE_URL}/datasets/\nProtocols: {SITE_URL}/protocols/\nSource data: {REPOSITORY}/tree/main/data\n\n"
+        f"## Evaluation and research guides\n\n{guide_links}\n",
         encoding="utf-8")
 
     feed_entries = []

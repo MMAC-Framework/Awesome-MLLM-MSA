@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import arxiv_radar
+import bootstrap_from_research as bootstrap
 import issue_to_pr
 import render_readme
 import validate
@@ -238,6 +239,32 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(by_id["unimse2022"]["doi"], "10.18653/v1/2022.emnlp-main.534")
         self.assertEqual(by_id["wang2023tetfn"]["title"], "TETFN: A text enhanced transformer fusion network for multimodal sentiment analysis")
         self.assertIn("seeds 1111, 1112, 1113", by_id["semmsa2026"]["protocol_notes"])
+
+    def test_acer_micro_f1_and_source_tables(self):
+        board = next(b for b in load("data/leaderboards.json")["leaderboards"] if b["id"] == "twitter_mabsa_jmasa_f1")
+        papers, packet, _ = bootstrap.load_json_blocks(bootstrap.RESEARCH.read_text(encoding="utf-8"))
+        _, patches, *_ = bootstrap.load_pass2_blocks((ROOT / "research_pass2.md").read_text(encoding="utf-8"))
+        rebuilt = bootstrap.apply_paper_patches(papers, patches)[0]
+        self.assertEqual(
+            next(p for p in rebuilt if p["id"] == "acer2026"),
+            next(p for p in load("data/papers.json") if p["id"] == "acer2026"),
+        )
+        self.assertEqual(bootstrap.acer_board(packet[board["id"]]), board)
+        self.assertEqual(board["protocol"]["f1_protocol"], "Micro-F1")
+        table_two = {r["model"] for r in board["rows"] if r["source"].endswith(" Table 2")}
+        self.assertEqual(table_two, {"Qwen3.7-Plus", "Claude Opus 4.8", "GPT-5.5"})
+        self.assertEqual(sum(r["source"].endswith(" Table 1") for r in board["rows"]), 10)
+        self.assertEqual(sum(r["model"] == "ACER" for r in board["rows"]), 1)
+        self.assertNotIn("`TIE`", (ROOT / "docs/evaluation-protocols.md").read_text(encoding="utf-8"))
+
+    def test_twitter_submission_protocols(self):
+        for task, f1 in [("JMASA", "Micro-F1"), ("MASC", "Macro-F1")]:
+            body = LEADERBOARD_ISSUE.replace("CMU-MOSI", "Twitter-2015").replace(
+                "MOSI Aligned", f"Twitter-2015 / 2017 {task}"
+            ).replace("Non-0", "N/A", 1).replace("Non-0", f1).replace("Acc-2=83.2; F1=82.9", "F1=74.6")
+            board = issue_to_pr.leaderboard_from_issue(body, issue_number=45)
+            self.assertEqual(board["protocol"]["f1_protocol"], f1)
+            self.assertEqual(board["protocol"]["alignment"], "Image-Text")
 
     def test_leaderboard_isolation_and_full_cmu_tables(self):
         boards = load("data/leaderboards.json")

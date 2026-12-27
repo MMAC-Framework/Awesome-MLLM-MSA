@@ -1,28 +1,26 @@
-## What is JMASA?
+## How does JMASA differ from MASC?
 
-Joint Multimodal Aspect-Sentiment Analysis (JMASA) is the end-to-end image-text task that jointly identifies aspect terms and assigns each aspect its sentiment polarity. Twitter-2015 and Twitter-2017 are the two standard JMASA benchmarks most often used for this comparison. A JMASA score is therefore not interchangeable with an MASC-only score or a video-audio-text CMU-MOSI result.
+In joint multimodal aspect-sentiment analysis (JMASA), a system must find the aspect in the text and predict its sentiment. In the gold-aspect MASC setting, the evaluator supplies the aspect and scores the sentiment prediction. [ACER, Appendix A.4](https://arxiv.org/pdf/2612.00684v1#page=11) calls the joint task **JMABSA**.
 
-## MABSA is an image-text task, not video MSA
+For example, consider a photo of a phone with the caption “Love the camera, hate the battery.” The joint task expects two pairs, **camera → positive** and **battery → negative**. Predicting only the first pair misses the battery. A MASC classifier receives both aspect spans as inputs.
 
-Multimodal aspect-based sentiment analysis identifies the sentiment toward an aspect in a text-image pair. Common benchmarks use precision, recall, and F1 over aspect sentiment. They should not be merged with video-audio-text CMU-MOSI or CMU-MOSEI Acc-2, MAE, and correlation results.
-
-## Common benchmark families
-
-| Benchmark family | Typical task | Reported metrics |
+| Task in ACER | What the model predicts | Reported metrics |
 |---|---|---|
-| Twitter-2015 / Twitter-2017 | End-to-end MABSA | Precision, Recall, F1 |
-| MASC | Multimodal aspect sentiment classification | Accuracy or Macro-F1 depending on the paper |
-| Adjacent dimensional tasks | Valence-arousal or aspect-level dimensional sentiment | Regression and classification metrics |
+| MATE | Aspect spans | Micro-averaged precision, recall and F1 |
+| MASC | Sentiment for each supplied aspect span | Accuracy and Macro-F1 |
+| JMABSA | Aspect spans paired with sentiment | Micro-averaged precision, recall and F1 |
 
-The index currently keeps the Twitter-2015 / Twitter-2017 comparison slice at [Twitter-2015 / 2017 End-to-End MABSA](/leaderboards/#twitter_mabsa_jmasa_f1). Each row links to its source table where available.
+Check how each paper selects aspects. [VLP-MABSA, Table 6](https://aclanthology.org/2022.acl-long.152.pdf#page=7) distinguishes evaluation on all gold aspects from evaluation restricted to correctly extracted aspects.
 
-## Questions to ask before comparing MABSA systems
+## Twitter-2015 and Twitter-2017 Micro-F1
 
-1. Is the task end-to-end MABSA, MASC, or aspect-level dimensional sentiment?
-2. Does the metric aggregate over aspects, sentences, or images?
-3. Are precision, recall, and F1 macro-averaged?
-4. Is the input image-text only, or does the paper add external knowledge?
-5. Does the system use a frozen vision-language model, a task-specific encoder, or an LLM API?
+The [13-row JMASA leaderboard](/leaderboards/#twitter_mabsa_jmasa_f1) combines [ACER Tables 1 and 2](https://arxiv.org/pdf/2612.00684v1#page=6). A match requires both the exact aspect span and the correct polarity. Micro-F1 pools matching, missed and extra pairs across examples.
+
+Table 1 contains ten results, including ACER at **74.6** on Twitter-2015 and **75.4** on Twitter-2017, averaged over three seeds. Table 2 adds three [zero-shot comparisons](https://arxiv.org/pdf/2612.00684v1#page=13) with Qwen3.7-Plus, Claude Opus 4.8 and GPT-5.5. The shared ACER row appears once.
+
+## How many test examples are there?
+
+[ACER Table 6](https://arxiv.org/pdf/2612.00684v1#page=11) counts posts and annotated aspects separately. The [Twitter-2015 test set](/datasets/#dataset-twitter_2015) has 674 posts with 1,037 aspects. The [Twitter-2017 test set](/datasets/#dataset-twitter_2017) has 587 posts with 1,234 aspects. A post can contribute several predictions.
 
 ## Start with these records
 

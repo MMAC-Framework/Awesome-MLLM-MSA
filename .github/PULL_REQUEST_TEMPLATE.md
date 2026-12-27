@@ -23,7 +23,7 @@
 
 - [ ] Alignment (Aligned / Unaligned / Not Stated) is explicit where required.
 - [ ] Acc-2 convention (Has-0 / Non-0 / Both / Not Stated) is explicit where required.
-- [ ] F1 convention is explicit, including Weighted-F1 or Macro-F1 where relevant.
+- [ ] F1 convention is explicit, including Weighted-F1, Macro-F1 or Micro-F1 where relevant.
 - [ ] Feature stack and backbone/checkpoint are named or marked unknown.
 - [ ] Seed count and aggregation are stated or `N/A`.
 - [ ] MABSA and MASC metrics are not mixed.

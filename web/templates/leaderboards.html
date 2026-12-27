@@ -16,6 +16,9 @@
       <span class="tag">{{ board.dataset }}</span>
       <h2>{% if board.id == "twitter_mabsa_jmasa_f1" %}Twitter-2015 / Twitter-2017 JMASA leaderboard{% else %}{{ board.task }}{% endif %}</h2>
       <p class="muted">{{ board.metric }}</p>
+      {% if board.id == "twitter_mabsa_jmasa_f1" %}
+      <p><a href="{{ url('/guides/mabsa/') }}">Scoring guide</a> · Table 1 includes ACER and nine baselines. Table 2 adds three zero-shot models. <a href="https://arxiv.org/pdf/2612.00684v1#page=11">Appendix A.4</a> defines exact aspect and sentiment matches.</p>
+      {% endif %}
       <dl class="protocol-strip">
         <div><dt>Alignment</dt><dd>{{ board.protocol.alignment|display }}</dd></div>
         <div><dt>Acc-2</dt><dd>{{ board.protocol.acc2_protocol|display }}</dd></div>
