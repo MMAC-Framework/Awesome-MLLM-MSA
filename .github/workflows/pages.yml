@@ -41,7 +41,7 @@ jobs:
       - name: Test SEO, crawlability, schema, and links
         run: python scripts/test_site.py
       - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
   deploy:
