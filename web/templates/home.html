@@ -3,28 +3,28 @@
 <section class="hero">
   <div class="shell hero-grid">
     <div>
-      <p class="eyebrow">Multimodal sentiment analysis · 2022–2026+</p>
-      <h1>Find the paper. Check the protocol. Compare what is comparable.</h1>
-      <p class="hero-lede">A source-audited research index for LLM and MLLM multimodal sentiment analysis, spanning CMU-MOSI and CMU-MOSEI benchmarks, CH-SIMS, MABSA, missing-modality evaluation, test-time adaptation, and multimodal emotion reasoning.</p>
+      <p class="eyebrow">Awesome-MLLM-MSA · <a href="{{ url('/zh/') }}" lang="zh-Hans">中文指南</a></p>
+      <h1>Multimodal sentiment analysis</h1>
+      <p class="hero-lede">Find LLM and MLLM papers, code and datasets. Compare CMU-MOSI, CMU-MOSEI, CH-SIMS and Twitter benchmarks with the original tables and scoring rules.</p>
       <div class="hero-actions">
         <a class="button button-primary" href="{{ url('/papers/') }}">Browse {{ counts.papers }} verified papers</a>
-        <a class="button button-secondary" href="{{ url('/protocols/') }}">Read the protocol guide</a>
+        <a class="button button-secondary" href="{{ url('/leaderboards/') }}">Compare results</a>
         <a class="button button-star" href="{{ site_repository }}#start-of-content" target="_blank" rel="noopener"><span aria-hidden="true">★</span> Star on GitHub</a>
       </div>
     </div>
     <aside class="evidence-panel" aria-label="Repository evidence summary">
       <p class="evidence-label">Current audited snapshot</p>
       <p class="evidence-number">{{ counts.papers }}</p>
-      <p>papers with traceable primary sources and complete title, author, year, and venue metadata.</p>
+      <p>papers with authors, venues and primary sources.</p>
       <div class="evidence-grid">
         <div class="evidence-stat"><strong>{{ counts.benchmark_rows }}</strong><span>benchmark rows</span></div>
         <div class="evidence-stat"><strong>{{ counts.datasets }}</strong><span>datasets</span></div>
-        <div class="evidence-stat"><strong>{{ counts.papers_with_code }}</strong><span>with linked code</span></div>
+        <div class="evidence-stat"><strong>{{ counts.papers_with_code }}</strong><span>with project links</span></div>
       </div>
       <ul class="evidence-list">
-        <li><a href="{{ url('/leaderboards/') }}"><span>Separated leaderboards</span><span>→</span></a></li>
+        <li><a href="{{ url('/code/') }}"><span>Papers with code and projects</span><span>→</span></a></li>
         <li><a href="{{ url('/guides/cmu-mosi-mosei-benchmarks/') }}"><span>CMU-MOSI / MOSEI guide</span><span>→</span></a></li>
-        <li><a href="{{ url('/guides/missing-modality/') }}"><span>Missing-modality caveats</span><span>→</span></a></li>
+        <li><a href="{{ url('/downloads/') }}"><span>Download data and BibTeX</span><span>→</span></a></li>
       </ul>
     </aside>
   </div>
@@ -42,7 +42,7 @@
 <section class="section">
   <div class="shell">
     <div class="section-heading">
-      <div><p class="kicker">Research map</p><h2>Nine categories, one evidence standard</h2></div>
+      <div><p class="kicker">Research map</p><h2>Browse papers by research question</h2></div>
       <p>The taxonomy separates architectural changes from robustness, efficiency, and evaluation critique. Each category links directly to its audited paper set.</p>
     </div>
     <div class="card-grid">
@@ -61,7 +61,7 @@
 <section class="section section-alt">
   <div class="shell">
     <div class="section-heading">
-      <div><p class="kicker">Protocol-first benchmarks</p><h2>Numbers are grouped by evaluation assumptions—not forced into one leaderboard</h2></div>
+      <div><p class="kicker">Protocol-first benchmarks</p><h2>Compare results by dataset and protocol</h2></div>
       <p>Alignment, Has-0 versus Non-0 Acc-2, input features, metric aggregation, and seed handling stay attached to the result.</p>
     </div>
     <div class="card-grid">
@@ -81,7 +81,7 @@
 <section class="section">
   <div class="shell">
     <div class="section-heading">
-      <div><p class="kicker">Recently indexed</p><h2>Current work across reasoning, robustness, and adaptation</h2></div>
+      <div><p class="kicker">Recent papers</p><h2>Current work across reasoning, robustness, and adaptation</h2></div>
       <p>Every record opens to a dedicated page with authors, venue, datasets, primary links, contribution, and known boundary conditions.</p>
     </div>
     <div class="paper-list">

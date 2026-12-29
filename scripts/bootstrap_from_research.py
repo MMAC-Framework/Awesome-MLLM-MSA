@@ -742,6 +742,11 @@ def apply_dataset_patches(base: list[dict[str, Any]], patch: list[dict[str, Any]
         else:
             raise ValueError(f"Unknown dataset patch target: {target_id}")
 
+    # The CH-SIMS v2.0 authors give two different totals in the same paper.
+    by_id["ch_simsv2"].update({
+        "scale": "4,402 labeled in the paper text, 4,403 by Table 1 (2,722 / 647 / 1,034), plus 10,161 unlabeled",
+        "caveats": "CH-SIMS v2.0 (arXiv:2209.02604), pp. 5 and 9. Report the split counts and release used.",
+    })
     # ACER v1, Appendix A.4 distinguishes the joint task from gold-aspect MASC.
     for dataset_id, scale in TWITTER_SCALES.items():
         by_id[dataset_id]["scale"] = scale

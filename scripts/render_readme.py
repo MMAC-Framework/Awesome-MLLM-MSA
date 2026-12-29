@@ -507,7 +507,7 @@ def generated_files() -> dict[Path, str]:
     badges = "\n".join(
         [
             f"![Verified papers](https://img.shields.io/endpoint?url={endpoint})",
-            f"![With code](https://img.shields.io/badge/Papers_with_code-{with_code}-0D9488)",
+            f"![Code and project links](https://img.shields.io/badge/Code_or_project_links-{with_code}-0D9488)",
             f"![Benchmark rows](https://img.shields.io/badge/Benchmark_rows-{benchmark_rows}-D97706)",
             f"![Missing-modality rows](https://img.shields.io/badge/Missing--modality_rows-{missingness_rows}-0E7490)",
             f"![Datasets](https://img.shields.io/badge/Datasets-{len(datasets)}-3730A3)",

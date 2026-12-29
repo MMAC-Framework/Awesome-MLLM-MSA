@@ -11,23 +11,29 @@
 <!-- BEGIN:BADGES -->
 <!-- END:BADGES -->
 
-**A protocol-audited, machine-readable `awesome-llm-msa` map of LLM- and MLLM-driven multimodal sentiment analysis.**
+# Awesome-MLLM-MSA
 
-**Contributor #1 / primary submitter:** **Aplus 云组会** ([@Aplus-Nexus](https://github.com/Aplus-Nexus))
+**Multimodal sentiment analysis papers, code and benchmarks for LLMs and multimodal large language models.**
 
-[Website](https://mmac-framework.github.io/Awesome-MLLM-MSA/) · [Search papers](https://mmac-framework.github.io/Awesome-MLLM-MSA/search/) · [★ Star this repository](https://github.com/MMAC-Framework/Awesome-MLLM-MSA#start-of-content) · [Contents](#contents) · [Leaderboards](#protocol-separated-leaderboards) · [Surveys](#surveys--anchor-papers) · [C1–C9](#curated-paper-lists) · [Datasets](#dataset-directory) · [Reading Path](#aplus-reading-group-path) · [Protocols](docs/evaluation-protocols.md) · [Contribute](#contribute) · [Automation](#automated-contribution-pipeline)
+[Research website](https://mmac-framework.github.io/Awesome-MLLM-MSA/) · [Papers & code](https://mmac-framework.github.io/Awesome-MLLM-MSA/code/) · [Leaderboards](#protocol-separated-leaderboards) · [中文指南](https://mmac-framework.github.io/Awesome-MLLM-MSA/zh/) · [★ Star on GitHub](https://github.com/MMAC-Framework/Awesome-MLLM-MSA#start-of-content)
+
+**Contributor #1 / primary submitter** · **Aplus 云组会** ([@Aplus-Nexus](https://github.com/Aplus-Nexus))
 
 </div>
 
-> **Scope:** 2022–2026+ LLM/MLLM methods, with pre-LLM bridge baselines retained for comparison. Every visible field is sourced from the verified research packet or the official arXiv API. When primary metadata or a benchmark value could not be verified, the pages say so explicitly; no metric is interpolated.
+Use this list to find a baseline, check a score against the original table, or choose a dataset. Each paper links to its primary source. The tables separate alignment, neutral labels, missing inputs and seed counts.
 
-## Why This Repository?
+| Research question | Start here |
+| --- | --- |
+| Why does the same model have two Acc-2 scores on CMU-MOSI or CMU-MOSEI? | [Has-0 vs Non-0 with a worked example](https://mmac-framework.github.io/Awesome-MLLM-MSA/guides/cmu-mosi-mosei-benchmarks/) |
+| Which Chinese multimodal sentiment dataset should I use? | [CH-SIMS vs CH-SIMSv2 splits and labels](https://mmac-framework.github.io/Awesome-MLLM-MSA/guides/ch-sims-benchmarks/) |
+| What happens when audio or video is incomplete? | [Missing-modality experiments and SemMSA results](https://mmac-framework.github.io/Awesome-MLLM-MSA/guides/missing-modality/) |
+| How is aspect extraction scored on Twitter-2015 and Twitter-2017? | [MABSA, JMASA and MASC metrics](https://mmac-framework.github.io/Awesome-MLLM-MSA/guides/mabsa/) |
+| How can I reuse the tables and metadata? | [Download JSON and BibTeX](https://mmac-framework.github.io/Awesome-MLLM-MSA/downloads/) |
 
-- **Protocols before rankings.** Aligned and unaligned settings, Has-0 and Non-0 Acc-2/F1, legacy and foundation encoders, video-audio-text MSA and image-text MABSA/MASC never collapse into one leaderboard.
-- **Provenance before volume.** Paper records carry verification tiers and source links. Benchmark rows carry a table reference and explicit seeds where available.
-- **Failure modes are first-class.** Language shortcuts, affective hallucination, extreme-negative regression, missing-modality combinations, and evaluation contamination are documented alongside the methods.
+多模态情感分析（MSA）与多模态大语言模型（MLLM）研究资料，由 **Aplus 云组会** 发起。可按任务查找[论文与代码](https://mmac-framework.github.io/Awesome-MLLM-MSA/code/)，按数据集核对[评测结果与原始出处](https://mmac-framework.github.io/Awesome-MLLM-MSA/leaderboards/)。
 
-This is a modern continuation of [`thuiar/AWESOME-MSA`](https://github.com/thuiar/AWESOME-MSA) and complement to [`thuiar/MMSA`](https://github.com/thuiar/MMSA). The earlier repositories remain excellent references for pre-LLM MSA; this project focuses on the post-2022 protocol drift introduced by LLM and MLLM research.
+For earlier work, see [thuiar/AWESOME-MSA](https://github.com/thuiar/AWESOME-MSA). For a shared baseline framework, see [thuiar/MMSA](https://github.com/thuiar/MMSA).
 
 ## Contents
 

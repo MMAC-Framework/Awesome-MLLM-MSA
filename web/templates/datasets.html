@@ -5,12 +5,12 @@
     <p class="eyebrow">{{ datasets|length }} dataset records</p>
     <h1>Multimodal sentiment analysis datasets</h1>
     <p class="lede">A practical directory of video, audio, text, image, and adjacent emotion datasets used in multimodal sentiment analysis. Licensing, modality coverage, and protocol caveats stay visible.</p>
-    <div class="page-hero-meta"><a class="tag tag-coral" href="{{ url('/leaderboards/') }}">Benchmark rows</a><a class="tag tag-teal" href="{{ url('/protocols/') }}">Evaluation protocols</a><a class="tag tag-gold" href="{{ url('/guides/cmu-mosi-mosei-benchmarks/') }}">CMU-MOSI/MOSEI</a></div>
+    <div class="page-hero-meta"><a class="tag tag-teal" href="{{ url('/downloads/#datasets') }}">Download metadata</a><a class="tag tag-coral" href="{{ url('/leaderboards/') }}">Benchmark rows</a><a class="tag tag-teal" href="{{ url('/protocols/') }}">Evaluation protocols</a><a class="tag tag-gold" href="{{ url('/guides/cmu-mosi-mosei-benchmarks/') }}">CMU-MOSI/MOSEI</a></div>
   </div>
 </section>
 <section class="section">
   <div class="shell">
-    <div class="section-heading"><div><p class="kicker">Dataset directory</p><h2>Coverage before convenience</h2></div><p>Download links point to maintained project pages or original distribution channels. A dataset being multimodal does not mean it evaluates the same task.</p></div>
+    <div class="section-heading"><div><p class="kicker">Dataset directory</p><h2>Dataset splits and access links</h2></div><p>Download links point to maintained project pages or original distribution channels. A dataset being multimodal does not mean it evaluates the same task.</p></div>
     {% for group in dataset_groups %}
     <div class="leaderboard-card">
       <p class="kicker">{{ group.label }}</p>

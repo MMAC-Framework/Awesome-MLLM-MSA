@@ -9,7 +9,7 @@
       <p class="paper-venue">{{ paper.venue }} · {{ paper.status }}</p>
       <div class="paper-links">
         {% if paper.paper_url %}<a class="button button-primary" href="{{ paper.paper_url }}">Primary paper</a>{% endif %}
-        {% if paper.code_url %}<a class="button button-secondary" href="{{ paper.code_url }}">Code / project</a>{% endif %}
+        {% if paper.code_url %}<a class="button button-secondary" href="{{ paper.code_url }}">{{ paper.resource_label }}</a>{% endif %}
         <a class="button button-secondary" href="{{ paper.category_url }}">{{ paper.category }} category</a>
         <a class="button button-secondary" href="{{ paper.search_url }}">Find related papers</a>
       </div>
@@ -38,7 +38,7 @@
         <div><dt>Backbone</dt><dd>{{ display(paper.backbone_llm) }}</dd></div>
         <div><dt>Datasets</dt><dd>{{ paper.datasets_text }}</dd></div>
         <div><dt>Alignment</dt><dd>{{ display(paper.alignment) }}</dd></div>
-        <div><dt>Identifier</dt><dd>{{ display(paper.identifier) if paper.identifier else 'Primary-link record' }}</dd></div>
+        <div><dt>Identifier</dt><dd>{% if paper.doi %}<a href="https://doi.org/{{ paper.doi }}">DOI {{ paper.doi }}</a>{% endif %}{% if paper.arxiv_id %} <a href="https://arxiv.org/abs/{{ paper.arxiv_id }}">arXiv {{ paper.arxiv_id }}</a>{% endif %}{% if not paper.identifier %}<a href="{{ paper.paper_url }}">Original record</a>{% endif %}</dd></div>
       </dl>
     </aside>
   </div>

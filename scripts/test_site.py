@@ -143,7 +143,7 @@ class StaticSiteTests(unittest.TestCase):
         cls.pages = {public_path_for_file(path): parse_page(path) for path in html_files}
 
     def test_page_count_and_html_inventory(self) -> None:
-        self.assertEqual(len(self.pages), 134)
+        self.assertEqual(len(self.pages), 137)
         self.assertIn(BASE_PATH + "/", self.pages)
         self.assertIn(BASE_PATH + "/papers/", self.pages)
         self.assertIn(BASE_PATH + "/404.html", self.pages)
@@ -151,9 +151,10 @@ class StaticSiteTests(unittest.TestCase):
 
     def test_each_page_has_core_seo_fields(self) -> None:
         titles = set()
+        descriptions = set()
         for path, page in self.pages.items():
             with self.subTest(path=path):
-                self.assertEqual(page.html_lang, "en")
+                self.assertEqual(page.html_lang, "zh-Hans" if path == BASE_PATH + "/zh/" else "en")
                 self.assertTrue(page.has_viewport)
                 self.assertTrue(page.has_main)
                 self.assertEqual(page.h1_count, 1)
@@ -163,6 +164,8 @@ class StaticSiteTests(unittest.TestCase):
                 description = page.meta.get("description", "")
                 self.assertTrue(description)
                 self.assertLessEqual(len(description), 160)
+                self.assertNotIn(description, descriptions)
+                descriptions.add(description)
                 self.assertTrue(page.canonical.startswith(ORIGIN + BASE_PATH))
                 self.assertEqual(urlparse(page.canonical).path, path)
                 robots = page.meta.get("robots", "")
@@ -257,7 +260,7 @@ class StaticSiteTests(unittest.TestCase):
 
     def test_sitemap_and_robots(self) -> None:
         locs = self.sitemap_paths()
-        self.assertEqual(len(locs), 133)
+        self.assertEqual(len(locs), 136)
         self.assertEqual(len(locs), len(set(locs)))
         expected = set(self.pages) - {BASE_PATH + "/404.html"}
         self.assertEqual(set(locs), expected)
@@ -305,6 +308,7 @@ class StaticSiteTests(unittest.TestCase):
     def test_collection_entries_resolve_to_rendered_items(self) -> None:
         boards = build_site.read_json("data/leaderboards.json")
         expected = {
+            "/code/": sum(bool(p.get("code_url")) for p in build_site.read_json("data/papers.json")),
             "/datasets/": len(build_site.read_json("data/datasets.json")),
             "/leaderboards/": len(boards["leaderboards"]) + len(boards["missing_modality_intramodal"]),
             "/papers/": len(build_site.read_json("data/papers.json")),
@@ -335,6 +339,29 @@ class StaticSiteTests(unittest.TestCase):
                     self.assertIn(url.fragment, page.ids)
                 else:
                     self.assertIn(url.path, page.links)
+
+    def test_resource_links_and_downloads_match_the_public_index(self) -> None:
+        records = build_site.read_json("data/papers.json")
+        code_page = self.pages[BASE_PATH + "/code/"]
+        for paper in records:
+            if paper.get("code_url"):
+                self.assertIn(paper["code_url"], code_page.links)
+                self.assertIn(BASE_PATH + "/papers/" + paper["id"] + "/", code_page.links)
+        downloads = self.pages[BASE_PATH + "/downloads/"]
+        graph = json.loads(downloads.schema_blocks[0])["@graph"]
+        dataset = next(node for node in graph if node["@type"] == "Dataset")
+        self.assertEqual(len(dataset["distribution"]), 4)
+        for item in dataset["distribution"]:
+            path = urlparse(item["contentUrl"]).path
+            self.assertIn(path, downloads.links)
+            source = ROOT / ("bibtex" if path.endswith(".bib") else "data") / Path(path).name
+            self.assertEqual(source.read_bytes(), target_file(path).read_bytes())
+        for key in ("code", "zh", "downloads"):
+            self.assertIn(self.pages[BASE_PATH + f"/{key}/"].canonical, (SITE / "llms.txt").read_text(encoding="utf-8"))
+        zh = self.pages[BASE_PATH + "/zh/"]
+        self.assertIn("https://arxiv.org/pdf/2209.02604#page=9", zh.links)
+        self.assertIn("4,402", "".join(zh.visible_text))
+        self.assertIn("4,403", "".join(zh.visible_text))
 
     def test_category_names_and_research_notes_are_visible(self) -> None:
         from html import unescape

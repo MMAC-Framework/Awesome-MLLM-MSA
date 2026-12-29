@@ -28,11 +28,11 @@
       "audio",
       "video"
     ],
-    "scale": "4,403 有标注（2,722/647/1,034）+ 10,161 无标注，11 类日常场景",
+    "scale": "4,402 labeled in the paper text, 4,403 by Table 1 (2,722 / 647 / 1,034), plus 10,161 unlabeled",
     "label_schema": "多模态 + 独立单模态 `[-1, 1]`",
     "download_url": "https://huggingface.co/datasets/THUIAR/MMLA-Datasets",
     "is_multimodal": true,
-    "caveats": "**文献勘误**：有 ACL 2025 论文误写为“2121 段”（疑混淆增量 `4,403-2,281=2,122` 与总量）",
+    "caveats": "CH-SIMS v2.0 (arXiv:2209.02604), pp. 5 and 9. Report the split counts and release used.",
     "verification_status": "structured"
   },
   {

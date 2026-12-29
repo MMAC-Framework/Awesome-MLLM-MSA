@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="shell">
+    <p class="eyebrow">Awesome-MLLM-MSA</p>
+    <h1>Multimodal sentiment analysis research data</h1>
+    <p class="lede">Download paper metadata, benchmark results and dataset descriptions for literature reviews and reproducibility checks.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="shell">
+    <div class="card-grid download-grid">
+      {% for file in files %}
+      <article class="feature-card" id="{{ file.id }}">
+        <h2>{{ file.name }}</h2>
+        <p>{{ file.description }}</p>
+        <a class="button button-small button-secondary" href="{{ url(file.path) }}" download>Download {{ file.filename }}</a>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="prose">
+      <h2>How to read a benchmark row</h2>
+      <p>In <code>leaderboards.json</code>, select a table by its <code>id</code>. For example, <a href="{{ url('/leaderboards/#cmu_mosi_unaligned') }}">cmu_mosi_unaligned</a> reports two Acc-2 columns. Check <code>protocol</code> before comparing <code>rows[].metrics</code>. The <code>source</code> and <code>table_reference</code> fields identify the original evidence.</p>
+      <p>The separate <code>missing_modality_intramodal</code> array contains incomplete-input evaluations. Missing metric values indicate unavailable results. Keep them out of averages.</p>
+      <h2>How to cite this collection</h2>
+      <p>Cite the original authors for findings. For the curation, credit <a href="{{ site_repository }}">MMAC-Framework/Awesome-MLLM-MSA</a> and Aplus 云组会. Record the <a href="{{ site_repository }}/commits/main/data/">data revision</a> used in your analysis.</p>
+      <p>The <a href="{{ site_repository }}/blob/main/LICENSE">CC BY 4.0 license</a> covers the curated records. External papers, source code and datasets retain their own licenses.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

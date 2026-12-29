@@ -3,9 +3,11 @@
 | Dataset | Language and inputs | Verified scale | Label space | Primary record |
 |---|---|---|---|---|
 | CH-SIMS | Chinese; text, audio, video | 1,368 / 456 / 457 clips (2,281 total; 60 raw videos) | Multimodal and independent unimodal labels in `[-1, 1]` | [ACL 2020 paper](https://aclanthology.org/2020.acl-main.343/) |
-| CH-SIMSv2 | Chinese; text, audio, video | 4,403 labeled clips (2,722 / 647 / 1,034) plus 10,161 unlabeled clips across 11 everyday scenarios | Multimodal and independent unimodal labels in `[-1, 1]` | [ACM ICMI 2022 paper](https://doi.org/10.1145/3536221.3556630) |
+| CH-SIMSv2 | Chinese; text, audio, video | 4,402 labeled clips in the text, 4,403 across the splits, plus 10,161 unlabeled clips | Multimodal and independent unimodal labels in `[-1, 1]` | [ACM ICMI 2022 paper](https://doi.org/10.1145/3536221.3556630) |
 
-CH-SIMSv2 is not simply a renamed rerun of CH-SIMS. Its labeled split is larger, and the dataset adds unlabeled video material. One later paper has incorrectly described CH-SIMSv2 as having 2,121 clips; that number is consistent with the added clips rather than the full labeled benchmark, so do not use it as the total.
+## Does CH-SIMSv2 have 4,402 or 4,403 labeled clips?
+
+The [paper text on page 5](https://arxiv.org/pdf/2209.02604#page=5) and [dataset homepage](https://thuiar.github.io/sims.github.io/chsims) report **4,402**. [Table 1 on page 9](https://arxiv.org/pdf/2209.02604#page=9) gives 2,722 training, 647 validation and 1,034 test clips, totaling **4,403**. For a reproduction, report the counts from the release you used and identify its split files. The 10,161 unlabeled examples are a separate pool.
 
 ## What does the MGSI Table 2 comparison contain?
 

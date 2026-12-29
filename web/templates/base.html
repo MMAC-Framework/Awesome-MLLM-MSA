@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-type="research-directory">
+<html lang="{{ lang|default('en') }}" data-type="research-directory">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,7 +36,7 @@
 </head>
 <body class="{{ body_class|default('') }}"{% if include_search %} data-index-url="{{ asset_url('search-index.json') }}"{% endif %}>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="site-header">
+  <header class="site-header" lang="en">
     <div class="shell header-inner">
       <a class="brand" href="{{ url('/') }}">
         <img src="{{ asset_url('logo.svg') }}" width="46" height="46" alt="Awesome-MLLM-MSA logo">
@@ -70,7 +70,7 @@
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" lang="en">
     <div class="shell footer-grid">
       <div>
         <a class="footer-brand" href="{{ url('/') }}">Awesome-MLLM-MSA</a>
@@ -81,6 +81,9 @@
       <div>
         <p class="footer-label">Explore</p>
         <a href="{{ url('/papers/') }}">Paper index</a>
+        <a href="{{ url('/code/') }}">Code &amp; projects</a>
+        <a href="{{ url('/downloads/') }}">Data &amp; citations</a>
+        <a href="{{ url('/zh/') }}" lang="zh-Hans">中文指南</a>
         <a href="{{ url('/surveys/') }}">Surveys</a>
         <a href="{{ url('/ecosystem/') }}">Ecosystem audit</a>
         <a href="{{ url('/search/') }}">Search</a>
@@ -95,7 +98,7 @@
     </div>
     <div class="shell footer-bottom">
       <p>Data updated {{ last_updated }}. Curated text is CC BY 4.0; code and schemas are MIT.</p>
-      <p>Built for researchers. Stars help other researchers find it.</p>
+      <p>Maintained by <a href="https://github.com/Aplus-Nexus">Aplus 云组会</a>.</p>
     </div>
   </footer>
   {% block scripts %}{% endblock %}

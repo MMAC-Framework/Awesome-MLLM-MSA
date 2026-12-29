@@ -7,6 +7,7 @@
     <p class="lede">Browse {{ papers|length }} source-audited papers on LLM and MLLM multimodal sentiment analysis. Every record has a dedicated page with exact title, complete author list, venue, datasets, primary links, and known caveats.</p>
     <div class="page-hero-meta">
       <a class="tag tag-coral" href="{{ url('/search/') }}">Search papers</a>
+      <a class="tag tag-teal" href="{{ url('/code/') }}">Code &amp; projects</a>
       <a class="tag tag-teal" href="{{ url('/surveys/') }}">Surveys</a>
       <a class="tag tag-gold" href="{{ url('/leaderboards/') }}">Benchmarks</a>
     </div>
@@ -33,8 +34,8 @@
 <section class="section" id="guides">
   <div class="shell">
     <div class="section-heading">
-      <div><p class="kicker">Long-form guides</p><h2>Start with the comparison rule, not the ranking</h2></div>
-      <p>These guides explain the protocol differences behind common multimodal sentiment analysis search queries.</p>
+      <div><p class="kicker">Long-form guides</p><h2>How to compare benchmark results</h2></div>
+      <p>Check the label boundary, input features and evaluation task before comparing two scores.</p>
     </div>
     <div class="card-grid">
       <a class="category-card" href="{{ url('/guides/llm-mllm-msa/') }}" style="--accent: #7c6acf"><span class="category-code">RESEARCH MAP</span><h3>How LLMs changed multimodal sentiment analysis</h3><p>A stage-by-stage map from classic fusion to adapters, MLLMs, reasoning, robustness, and evaluation critique.</p><span class="category-meta">Read the guide →</span></a>
@@ -48,7 +49,7 @@
 <section class="section section-alt">
   <div class="shell">
     <div class="section-heading">
-      <div><p class="kicker">A–Z within each category</p><h2>All verified records</h2></div>
+      <div><p class="kicker">By research area</p><h2>All verified records</h2></div>
       <p>Use the search page for title, author, venue, and topic matching. This complete list keeps every paper reachable without JavaScript.</p>
     </div>
     {% for category in categories %}

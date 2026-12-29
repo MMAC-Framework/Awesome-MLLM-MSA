@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero">
+  <div class="shell">
+    <p class="eyebrow">{{ resources|length }} resources · {{ papers|length }} papers</p>
+    <h1>Multimodal sentiment analysis papers with code</h1>
+    <p class="lede">Browse repositories, shared frameworks and evaluation sites. Dataset names reflect the index and may include later comparisons. Check each project for supported experiments.</p>
+    <div class="page-hero-meta">
+      {% for kind in resources|map(attribute="kind")|unique %}
+      <a class="tag tag-teal" href="#{{ kind|lower|replace(' ', '-') }}">{{ kind }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="shell">
+    {% for kind, group in resources|groupby('kind') %}
+    <section class="leaderboard-card" id="{{ kind|lower|replace(' ', '-') }}">
+      <h2>{{ kind }}</h2>
+      {% for resource in group %}
+      <article class="detail-section">
+        <h3 style="font-size:1.25rem;overflow-wrap:anywhere"><a href="{{ resource.url }}">{{ resource.name }} ↗</a></h3>
+        <ul>
+          {% for paper in resource.papers %}
+          <li><a href="{{ paper.url }}">{{ paper.title }}</a> · {{ paper.venue }} · {{ paper.year }}{% if paper.datasets %}<br><span class="muted">{{ paper.datasets_text }}</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </section>
+    {% endfor %}
+    <p>Before reproducing a score, check the <a href="{{ url('/protocols/') }}">evaluation protocol</a> and the repository revision. A project link alone does not establish that the reported experiment is reproducible.</p>
+  </div>
+</section>
+{% endblock %}
