@@ -54,6 +54,6 @@ jobs:
       - uses: actions/checkout@v7
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - name: Notify IndexNow
         run: python scripts/indexnow.py --origin https://mmac-framework.github.io/Awesome-MLLM-MSA
