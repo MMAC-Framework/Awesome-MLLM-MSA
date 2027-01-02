@@ -1,0 +1,518 @@
+[
+  {
+    "arxiv_id": "2612.40256",
+    "title": "Emotion-o3: Thinking with Emotion Primitives for Multimodal Emotion Reasoning",
+    "summary": "Multimodal emotion reasoning increasingly relies on textual chain-of-thought to interpret audiovisual cues, yet the lack of explicit spatiotemporal references makes the evidence difficult to verify or revisit. To address this challenge, we propose Thinking with Emotion Primitives, a new reasoning paradigm built on structured audiovisual evidence units, each coupling semantic descriptions with spatiotemporal grounding. This paradigm makes emotion evidence both verifiable and actionable. To support research in this setting, we construct MEG-Bench with 2,986 training samples and 309 test samples, all featuring expert-verified emotion primitive annotations. The dataset shows that emotion cues are distributed across time and space, highlighting the need for comprehensive evidence acquisition and integration. To this end, we introduce Emotion-o3 with an Exploration-Observation-Inference Chain-of-Thought (EOI-CoT), progressively transforming global audiovisual exploration into targeted evidence observation and holistic emotion reasoning. Emotion-o3 is initialized on the training split of MEG-Bench and further optimized on MER-Caption with GRPO. On MEG-Bench, Emotion-o3-7B demonstrates competitive performance against closed-source commercial MLLMs across temporal grounding, spatial grounding, and evidence faithfulness. It achieves the highest tIoU of 55.1% and sIoU of 36.0%, surpassing Gemini-3.8-Flash by 14.6 and 11.4 points, while attaining an average score of 81.43% across nine multimodal emotion recognition datasets in MER-UniBench.",
+    "published": "2026-12-24",
+    "updated": "2026-12-24",
+    "url": "https://arxiv.org/abs/2612.40256",
+    "authors": [
+      "Bowen Zeng",
+      "Sitai Ye",
+      "Peipei Song",
+      "Beier Zhu",
+      "Xun Yang"
+    ],
+    "comment": "",
+    "journal_ref": "",
+    "suggested_category": "C5",
+    "benchmark_tags": [
+      "MER",
+      "Reasoning/RL"
+    ],
+    "github_urls": [],
+    "status": "needs-human-audit"
+  },
+  {
+    "arxiv_id": "2612.10920",
+    "title": "MemMESC: An Emotional Schema Memory Framework for Multimodal Emotional Support Conversation",
+    "summary": "Multimodal Emotional Support Conversation (MESC) aims to alleviate emotional issues by generating supportive and context-aware responses tailored to the client. Cognitive schema theory suggests that emotional issues are usually shaped by influential past events, significant people, and their interactions, which are gradually revealed throughout long-term conversation histories. However, existing methods typically generate responses based on current or short-term contexts, neglecting the client's long-term historical information. Furthermore, existing dialogue memory frameworks are primarily designed for general open-domain conversations, failing to capture these emotionally influential factors essential for effective MESC. To address these issues, we propose MemMESC, a novel emotional schema memory framework for MESC. We maintain a dynamic emotional schema memory bank (ESM) that organizes the client profile, important relationships, influential events, and their interactions within a coherent network. An ESM manager is trained to select appropriate ESM management skills, acting as guides for LLMs to generate schema-editing actions to update memories. An ESM management optimization module is further introduced to optimize the ESM manager and continuously evolve those ESM management skills, enhancing the system's ESM management capabilities. By retrieving relevant memories from the ESM, the system can produce more context-aware, tailored, and emotionally supportive responses. Extensive experiments on the MESC dataset demonstrate that MemMESC outperforms various baselines, validating its effectiveness.",
+    "published": "2026-12-07",
+    "updated": "2026-12-07",
+    "url": "https://arxiv.org/abs/2612.10920",
+    "authors": [
+      "Bojun Jin",
+      "Geng Tu",
+      "Taiyu Niu",
+      "Yang Sun",
+      "Qianlong Wang",
+      "Ruifeng Xu"
+    ],
+    "comment": "Accepted by AAAI 2027",
+    "journal_ref": "",
+    "suggested_category": "C6",
+    "benchmark_tags": [],
+    "github_urls": [],
+    "status": "needs-human-audit"
+  },
+  {
+    "arxiv_id": "2612.07862",
+    "title": "Evaluating AI Large Language Models for Multimodal Sentiment Analysis: A Brief Inter-Rater Reliability Study of Political Expressions in X",
+    "summary": "The emergence of large language models (LLMs) and their application to content analysis in the context of natural language processing (NLP) has opened new avenues for research. One promising area is the use of artificial intelligence for sentiment analysis, an increasingly popular empirical approach to understanding people's emotions, attitudes, and opinions. In this study, we conduct an exploratory assessment of the sentiment inference capabilities of several leading large language models: ChatGPT, DeepSeek, Llama, Gemini, and Claude. Specifically, we analyze 195 political posts in the social media platform X related to the U.S. elections to compare model performance in sentiment classification tasks, benchmarking their judgments against human-coded ground truth. Results of the study reveal that the LLM majority decision of all LLMs outperformed individual models with an accuracy of 0.831 and Cohen's Kappa of 0.662, compared to individual models, with Claude achieving the highest individual performance (accuracy 0.826, F1-score 0.823). Strong interrater agreement was observed among LLMs (Krippendorff's Alpha 0.739), though alignment with human ground truth was lower (Alpha 0.660), with discrepancies often due to sarcasm and multimedia misinterpretation. Overall, the study contributes to current applications of artificial intelligence in the analysis of textual and visual data, suggesting that large language models can serve as reliable tools for automated sentiment classification when benchmarked against human coding, especially when their combined inference power is computed, as the collective judgment of LLMs outperform those of individual models.",
+    "published": "2026-12-04",
+    "updated": "2026-12-04",
+    "url": "https://arxiv.org/abs/2612.07862",
+    "authors": [
+      "José-María Gutiérrez-Martínez",
+      "Luis de-Marcos",
+      "Manuel Goyanes"
+    ],
+    "comment": "",
+    "journal_ref": "",
+    "suggested_category": "C8",
+    "benchmark_tags": [],
+    "github_urls": [],
+    "status": "needs-human-audit"
+  },
+  {
+    "arxiv_id": "2611.40573",
+    "title": "Toward Multimodal Emotion Recognition and Generation with Large Language Models",
+    "summary": "Multimodal affective computing aims to understand and generate human affect through language, voice, facial expressions, and other behavioral signals. This long-standing research field is undergoing a profound paradigm shift as Large Language Models (LLMs) bring extensive world knowledge, flexible instruction following, and powerful reasoning capabilities to affective modeling, fueling rapidly growing research on recognition and generation. This survey organizes these developments into two overarching paradigms by consolidating related tasks around affective understanding and expression. We adopt a challenge-oriented perspective centered on \\textit{Subjective and Contextual Variability}, the \\textit{Multimodal Affective Gap}, and \\textit{Affective Process Opacity}. Within this framework, methods are grouped by the challenges they address and the mechanisms they employ, revealing methodological connections across task boundaries. The review examines shared design principles and methodological differences within and across categories, alongside the data resources supporting their development. A field-wide analysis places these approaches in a broader context, examining temporal trends, task coverage, and the relationship between recognition and generation. Through this synthesis, we aim to clarify an increasingly diverse research landscape and help researchers navigate existing approaches, assess their connections, and identify opportunities for further investigation.",
+    "published": "2026-11-30",
+    "updated": "2026-11-30",
+    "url": "https://arxiv.org/abs/2611.40573",
+    "authors": [
+      "Daiqing Wu",
+      "Hongrui Zhang",
+      "Yuman Wang",
+      "Siyuan Liu",
+      "Hangshek Lau",
+      "Shuo Lu",
+      "Guiguang Ding",
+      "Björn Schuller",
+      "Sicheng Zhao"
+    ],
+    "comment": "Extended version of the IJCAI-2026 survey paper \"Multimodal Emotion Recognition with Large Language Models\"",
+    "journal_ref": "",
+    "suggested_category": "C5",
+    "benchmark_tags": [
+      "MER"
+    ],
+    "github_urls": [],
+    "status": "needs-human-audit"
+  },
+  {
+    "arxiv_id": "2611.34184",
+    "title": "Hierarchical Semantic Learning for Multimodal Sentiment Analysis with Missing Modalities",
+    "summary": "Multimodal sentiment analysis (MSA) in real-world systems must handle unpredictable modality missingness caused by sensor failures, privacy masking, and unstable transmission. Existing methods either learn reliability-aware representations or reconstruct missing inputs, often using a single flattened encoder output. This overlooks deep encoders' semantic hierarchy and intra- and inter-modal interactions, causing semantic averaging and ill-posed mappings. We propose Hierarchical Semantic Learning (HSL), a framework that exploits semantic hierarchy for robust MSA with missing modalities. Hierarchical Semantic Decoupling exposes low-, mid-, and high-level feature streams from each modality encoder. Cross-Modal Cross-Level Semantic Reconstruction performs ladder-style recovery, using high-level semantics from observed modalities as global anchors to progressively reconstruct mid-level structures and low-level details of missing modalities. To stabilize cross-level reconstruction, Hierarchical Cascade Error Supervisor applies prototypical contrastive regularization to observed and reconstructed features, enforcing level-specific semantic consistency and limiting error propagation. Finally, Hierarchical Interactive Fusion captures dense interactions across modalities and semantic levels to produce robust predictions under diverse missingness patterns. Experiments on CMU-MOSI, CMU-MOSEI, IEMOCAP, and CH-SIMS show that HSL outperforms baselines in most missing-modality settings.",
+    "published": "2026-11-25",
+    "updated": "2026-11-25",
+    "url": "https://arxiv.org/abs/2611.34184",
+    "authors": [
+      "Chunlei Meng",
+      "Rong Fu",
+      "Zhan Chen",
+      "Yi Liu",
+      "Zhuo Zou",
+      "LiDa Xu",
+      "Chun Ouyang",
+      "Zhongxue Gan"
+    ],
+    "comment": "Accepted for Publication in IEEE Transactions on Multimedia (TMM), 2026",
+    "journal_ref": "",
+    "suggested_category": "C6",
+    "benchmark_tags": [
+      "MOSI",
+      "MOSEI",
+      "CH-SIMS"
+    ],
+    "github_urls": [],
+    "status": "needs-human-audit"
+  },
+  {
+    "arxiv_id": "2611.30288",
+    "title": "Face Is Not All You Need: MIME Benchmark for Incomplete Multimodal Emotion Recognition",
+    "summary": "Multimodal Emotion Recognition (MER) is a fundamental task in multimedia understanding, where state-of-the-art methods have achieved prominent success relying on the assumption of complete, well-aligned multimodal inputs. However, real-world unconstrained scenarios often suffer from unpredictable modality degradation and information loss, leading to catastrophic performance collapse of existing MER models that heavily depend on facial cues as the core inference anchor. However, few systematic works evaluate model robustness under diverse, fine-grained incomplete settings, as prior works are limited to coarse-grained full-modality removal and neglect interpretable analysis of emotional reasoning. To bridge this gap, we formally define the Incomplete Multimodal Emotion Recognition (IMER) task, which benchmarks model generalization and robustness under multi-grained modality and emotional information loss. We further construct MIME, a dedicated IMER benchmark with 2,000 video segments covering realistic fine-grained facial-detail degradation, severe facial degradation, and extreme full-modality loss, surpassing the limited coarse-grained settings of prior works. We also propose the Chain of Emotion (CoE) analysis paradigm with tailored metrics to dissect the fine-grained emotional cue perception and reasoning process of Multimodal Large Language Models (MLLMs). Extensive experiments on seven mainstream MLLMs reveal that body language and scene context act as critical compensatory mechanisms under facial degradation, while a pronounced gap exists between models' basic visual perception ability and high-level cognitive reasoning. Our work provides a focused evaluation platform and actionable insights for advancing robust multimodal emotion recognition. Our dataset and code are public at https://yuxinokk.github.io/MIME.",
+    "published": "2026-11-23",
+    "updated": "2026-11-23",
+    "url": "https://arxiv.org/abs/2611.30288",
+    "authors": [
+      "Yuxin Jia",
+      "Xing Lan",
+      "Wensong Wang",
+      "Jian Xue",
+      "Feiliang Ren",
+      "Ke Lu"
+    ],
+    "comment": "Published in the Proceedings of the 34th ACM International Conference on Multimedia (ACM MM '26), November 10--14, 2026, Rio de Janeiro, Brazil",
+    "journal_ref": "Proceedings of the 34th ACM International Conference on Multimedia (MM '26), 2026",
+    "suggested_category": "C6",
+    "benchmark_tags": [
+      "MER",
+      "Missing modality"
+    ],
+    "github_urls": [],
+    "status": "needs-human-audit"
+  },
+  {
+    "arxiv_id": "2611.28960",
+    "title": "EmoRouter: Adaptive Modality Cascading for Multimodal Emotion Recognition",
+    "summary": "Multimodal Emotion Recognition (MER) involves detecting the underlying emotion behind each utterance within a conversation, which is essential for emotionally aware human-computer interaction. While omni-modal large language models (Omni-LLMs) demonstrate strong capability for MER by jointly processing modalities including text, audio, and vision, different modality combinations yield different prediction outcomes across utterances: acoustic and visual inputs can help recover annotated labels missed by text-only inference, but can also turn correct predictions into errors. Processing all modalities for every utterance is also computationally expensive. To this end, we introduce EmoRouter, a training-free, model-agnostic framework for adaptive modality cascading that selects an exit tier for each utterance along a predefined modality order. The routing is guided by prediction-uncertainty estimates derived from Conformal Prediction. EmoRouter routes each utterance through a sequence of increasing-cost modality levels and exits at the first level when the model is confident in the emotion. To determine when to exit, we propose Conformal Set Contraction, a structural calibration criterion that calibrates the per-tier CP error budgets used for these exit decisions. Comprehensive evaluations on 4 MER benchmarks and 3 Omni-LLMs reveal that EmoRouter matches or outperforms the full modalities while reducing inference latency by 67.9--94.5%. Furthermore, EmoRouter demonstrates high transferability across different models, validating its robustness. Code is available at https://github.com/tianyi-lab/EmoRouter.",
+    "published": "2026-11-21",
+    "updated": "2026-11-21",
+    "url": "https://arxiv.org/abs/2611.28960",
+    "authors": [
+      "Fangxu Yu",
+      "Lingzhi Yuan",
+      "Dehai Min",
+      "Tao Feng",
+      "Ge Liu",
+      "Furong Huang",
+      "Tianyi Zhou"
+    ],
+    "comment": "Accepted to Transactions on Machine Learning Research, 2026",
+    "journal_ref": "",
+    "suggested_category": "C7",
+    "benchmark_tags": [
+      "MER"
+    ],
+    "github_urls": [
+      "https://github.com/tianyi-lab/EmoRouter."
+    ],
+    "status": "needs-human-audit"
+  },
+  {
+    "arxiv_id": "2611.24481",
+    "title": "UEmo-D1: An Efficient and Calibrated Decision Model for Unified Multimodal Emotion Recognition",
+    "summary": "Multimodal Emotion Recognition (MER) seeks to identify emotions conveyed through or elicited by media comprising diverse modality compositions. Research in this field has largely evolved along two paradigms: task-specific models and approaches based on Multimodal Large Language Models (MLLMs). Despite their distinct strengths, neither fully reconciles three capabilities essential to human-like emotion understanding: cross-task generalization, efficient decision-making, and receptiveness to multiple plausible interpretations. Inspired by recent advances in decision models, we explore a unified framework that maps multimodal inputs, guided by natural language instructions, directly to distributions over candidate options, addressing these requirements through direct probabilistic decisions. We instantiate this framework in UEmo-D1, the first decision model for MER to our knowledge. To support joint training and systematic evaluation, we also curate UEmo-Data, comprising 977,270 training samples and 41 evaluation subsets across six MER tasks. Extensive experiments demonstrate UEmo-D1's combination of strong recognition performance, low inference latency, and well-calibrated confidence estimates. Complementary analyses further reveal how training strategies and data composition influence these capabilities, providing practical insights into unified MER modeling. Together, our findings establish decision models as a feasible direction toward human-level emotion recognition. Project page: https://github.com/wdqqdw/UEmo-D1.",
+    "published": "2026-11-18",
+    "updated": "2026-11-19",
+    "url": "https://arxiv.org/abs/2611.24481",
+    "authors": [
+      "Daiqing Wu",
+      "Junqiao Wang",
+      "Chengyang Fang",
+      "Runhao Zeng",
+      "Fei Ma",
+      "Sicheng Zhao"
+    ],
+    "comment": "",
+    "journal_ref": "",
+    "suggested_category": "C7",
+    "benchmark_tags": [
+      "MER"
+    ],
+    "github_urls": [
+      "https://github.com/wdqqdw/UEmo-D1."
+    ],
+    "status": "needs-human-audit"
+  },
+  {
+    "arxiv_id": "2611.11994",
+    "title": "EmoHarness: Boosting Multimodal Emotion Understanding with Meta-Harness Evolving",
+    "summary": "Small multimodal models can misjudge emotion when words, voice, and visual cues conflict. We present EmoHarness, which runs such a model, the frozen student, inside a harness: the prompts, settings, and verification code around its calls. A human-written starting harness, the scaffold, numbers the student's visual observations, transcript, and prosody descriptions as citable evidence and has the student weigh candidate emotions against it. In Meta-Harness Evolving (MHE), a stronger LLM, the Builder, reads the student's errors and execution traces offline and edits the harness; static checks and validation gates decide which edits are kept, and the Builder never sees evaluation items. On 5,507 MME-Emotion items, EmoHarness raises task-macro Recognition by 7.6-13.4 points over a single video-only call for all four students and both Builders. Transcripts and prosody descriptions supply most of this boost (+5.38 to +10.71); the scaffold changes the audio-augmented call by -0.79 to +2.54, partly through extra multi-label predictions, and evolved edits add at most +0.95, although no evolved increment survives Holm correction. The harness's emotion context also transfers to IntentQA, with small gains for three of four students, none of which survives correction. EmoHarness thus boosts small multimodal students chiefly by supplying and organizing audio-derived evidence.",
+    "published": "2026-11-09",
+    "updated": "2026-11-09",
+    "url": "https://arxiv.org/abs/2611.11994",
+    "authors": [
+      "Fenghai Li",
+      "Bingxuan Li",
+      "Jiawen Zhang",
+      "Yifan Shen",
+      "Jiateng Liu",
+      "Yutong Zhang",
+      "Yue Guo"
+    ],
+    "comment": "18 pages, 11 figures, 6 tables. Project page: https://emo-harness.github.io. Code: https://github.com/Emo-Harness/EmoHarness",
+    "journal_ref": "",
+    "suggested_category": "C6",
+    "benchmark_tags": [],
+    "github_urls": [
+      "https://github.com/Emo-Harness/EmoHarness"
+    ],
+    "status": "needs-human-audit"
+  },
+  {
+    "arxiv_id": "2611.11907",
+    "title": "Layer Roles Matter: Mitigating Modality Imbalance in Multimodal Emotion Reasoning via Adaptive Layer Profiling",
+    "summary": "Multimodal Emotion Reasoning (MER) requires perceiving and integrating emotion cues from multiple modalities. Recent advances increasingly leverage Multimodal Large Language Models (MLLMs) to enhance reasoning capacity. However, due to the inherent heterogeneity in conveying emotions across modalities, these models often suffer from modality imbalance and confront flawed emotion understanding. In this paper, we conduct an in-depth analysis on MER models and uncover two key empirical insights. (i) In MER, modality imbalance manifests two distinct failure modes: unimodal over-reliance and insufficient cross-modal utilization, which call for different intervention strategies. (ii) MLLM layers exhibit implicit functional hierarchies in multimodal emotion processing, playing separable roles in stabilizing unimodal representations and integrating cross-modal information. Motivated by these observations, we propose a Layer-Aware Modality Rebalancing (LAMR) framework by explicitly aligning intervention strategies with layer roles. Specifically, we first introduce two quantized metrics for adaptive layer role profiling. In each layer, Modality Entropy (ME) measures the dispersion of modality contributions, and Cross-modal Intensity (CMI) captures the strength of cross-modal interactions. Then, we respectively enhance modality equilibrium in stabilization layers and cross-modal propagation in integration layers. Extensive experiments on two comprehensive MER benchmarks demonstrate that LAMR effectively mitigates modality imbalance and improves emotion reasoning across diverse MLLM backbones, without additional training.",
+    "published": "2026-11-09",
+    "updated": "2026-11-09",
+    "url": "https://arxiv.org/abs/2611.11907",
+    "authors": [
+      "Pengyu Huang",
+      "Peipei Song",
+      "Beier Zhu",
+      "Zhiyuan Han",
+      "Jinpeng Hu",
+      "Xun Yang"
+    ],
+    "comment": "",
+    "journal_ref": "",
+    "suggested_category": "C5",
+    "benchmark_tags": [
+      "MER"
+    ],
+    "github_urls": [],
+    "status": "needs-human-audit"
+  },
+  {
+    "arxiv_id": "2611.08860",
+    "title": "Mind the Divergence: Divergence-Guided Reliability-Aware Fusion and Adaptive LLM Prompting for Conversational Emotion Recognition",
+    "summary": "Multimodal emotion recognition in conversations (MERC) integrates textual, acoustic, and visual cues to identify utterance-level emotions. However, existing approaches generally do not explicitly adapt multimodal processing to the degree of inter-modal predictive disagreement. In real conversations, semantic incongruity, concealed emotion, noisy observations, and ambiguity can affect modality-specific emotional evidence differently, while the reliability of individual modalities varies across samples. Rather than identifying each source of inconsistency separately, we model their common consequence for emotion recognition as predictive disagreement among unimodal emotion distributions over the same emotion-label set. Such disagreement makes indiscriminate fusion prone to propagating unreliable or competing evidence. Inspired by the Brunswik Lens Model, we propose MiD-ERC, a divergence-centric framework that quantifies inter-modal predictive disagreement using a normalized divergence score and estimates sample-specific modality reliability. MiD-ERC uses these signals to coordinate divergence-guided cross-modal gating, divergence-modulated reliability weighting, and divergence-conditioned adaptive LLM prompting. The framework is trained end-to-end using only standard emotion annotations, without requiring additional conflict labels, auxiliary data construction, or external retrieval modules. Experiments on IEMOCAP and MELD demonstrate that MiD-ERC achieves state-of-the-art performance, with particularly pronounced improvements on high-divergence samples.",
+    "published": "2026-11-06",
+    "updated": "2026-12-06",
+    "url": "https://arxiv.org/abs/2611.08860",
+    "authors": [
+      "Jingwen Wang",
+      "Jiao Li",
+      "Yuhang Qian",
+      "Yuyin Wang",
+      "Min Zhang"
+    ],
+    "comment": "Accepted by AAAI 2027",
+    "journal_ref": "",
+    "suggested_category": "C6",
+    "benchmark_tags": [
+      "MELD",
+      "MER"
+    ],
+    "github_urls": [],
+    "status": "needs-human-audit"
+  },
+  {
+    "arxiv_id": "2611.02725",
+    "title": "AffToM: Benchmarking Recursive Affective Theory of Mind in Dynamic Multi-Party Interactions",
+    "summary": "Understanding emotion in realistic social interactions requires more than recognizing facial expressions or assigning affective labels. The same event can elicit different emotions depending on what each participant knows, what they believe others know or feel, and how these nested mental states evolve over time. Existing benchmarks largely study higher-order epistemic Theory of Mind (ToM) and multimodal emotion reasoning in isolation, leaving recursive affective reasoning under asymmetric and dynamically changing information underexplored. Therefore, we introduce AffToM, a benchmark for affective ToM with 1,922 test pairs and 19,759 training pairs. AffToM evaluates Individual Affective Reasoning (IAR), which infers emotions from events and socio-cognitive context, and Multi-party Affective Reasoning (MPAR), which recursively tracks participants' nested beliefs and emotions as new evidence emerges. We develop an event-driven multi-agent generation pipeline grounded in dynamic character interaction graphs that explicitly capture event sequences, interpersonal relations, and mental-state updates. Furthermore, we propose AffToM-R1, a two-stage post-training framework combining supervised fine-tuning with perspective-aware rubric-guided reinforcement learning. Experiments show that MPAR remains challenging, with even the strongest evaluated MLLM achieving less than 60% accuracy, while AffToM-R1 improves MPAR accuracy by 13.38 percentage points over its base model. Our dataset is available at: https://github.com/MindIntLab-HFUT/AffToM.",
+    "published": "2026-11-02",
+    "updated": "2026-11-02",
+    "url": "https://arxiv.org/abs/2611.02725",
+    "authors": [
+      "Jinpeng Hu",
+      "Yiduo Jin",
+      "Erqiang Wang",
+      "Jia Li",
+      "Jingjing Wu",
+      "Peipei Song"
+    ],
+    "comment": "",
+    "journal_ref": "",
+    "suggested_category": "C5",
+    "benchmark_tags": [
+      "Reasoning/RL"
+    ],
+    "github_urls": [
+      "https://github.com/MindIntLab-HFUT/AffToM."
+    ],
+    "status": "needs-human-audit"
+  },
+  {
+    "arxiv_id": "2611.01943",
+    "title": "Beyond Multimodal Emotion Conflict: Temporal Context-Aware Hidden Emotion Detection with Multimodal Large Language Models",
+    "summary": "Multimodal emotion recognition commonly combines textual, acoustic, and visual signals to infer affective states. Recent work has begun to study conflicts among modalities, but a conflict does not necessarily indicate that a person is concealing an emotion. It may also result from mixed emotions, individual expressive styles, or contextual factors. This proposal aims to distinguish ordinary emotional inconsistency from emotion concealment and to infer the underlying emotion when supported by evidence. We plan to construct a multimodal benchmark with explicit annotations of expressed emotion, internal emotion, and concealment conditions, and to develop an MLLM-based framework that integrates fine-grained facial Action Units (AUs), cross-modal features, and temporal context.",
+    "published": "2026-11-01",
+    "updated": "2026-11-01",
+    "url": "https://arxiv.org/abs/2611.01943",
+    "authors": [
+      "Yonghao Wang",
+      "Jiaxin Zhou"
+    ],
+    "comment": "6 pages, 4 figures",
+    "journal_ref": "",
+    "suggested_category": "C6",
+    "benchmark_tags": [
+      "MER"
+    ],
+    "github_urls": [],
+    "status": "needs-human-audit"
+  },
+  {
+    "arxiv_id": "2610.20051",
+    "title": "FACES: Fine-grained Gated Semantic Alignment for Multimodal Emotional Support Conversation",
+    "summary": "In recent years, with advances in multimodal interaction technologies and the growing demand for intelligent emotional support, Multimodal Emotional Support Conversation (MESC) has emerged as an important task. However, existing systems still suffer from shallow responses and inappropriate support strategies due to weak semantic feedback, cross-dimension reward compensation, and coarse reasoning supervision. To address these challenges, we propose FACES, a fine-grained gated semantic alignment framework for MESC. Specifically, FACES integrates multi-source rewards to construct multidimensional semantic and functional alignment signals, employs a non-compensatory gated fusion mechanism to reduce cross-dimension reward offset, and leverages structured Chain-of-Thought (CoT) anchors to perform token-level credit assignment. Under a controlled response-length protocol, FACES improves the average MLLM-based evaluation score from 3.61 to 4.04 and achieves an 80.22% pairwise win rate over SOTA. Human evaluation under the same protocol yields a 75.3% preference rate. Results on three external datasets further support transferability. The code and dataset are available at https://github.com/OCT-ARR/arr.",
+    "published": "2026-10-14",
+    "updated": "2026-10-14",
+    "url": "https://arxiv.org/abs/2610.20051",
+    "authors": [
+      "Hang Ren",
+      "Peidong Wang",
+      "Yichen Gao",
+      "Wen Zhang",
+      "Jiayang Yu",
+      "Xiaocui Yang",
+      "Shi Feng"
+    ],
+    "comment": "27 pages, including references and appendices",
+    "journal_ref": "",
+    "suggested_category": "C5",
+    "benchmark_tags": [
+      "Reasoning/RL"
+    ],
+    "github_urls": [
+      "https://github.com/OCT-ARR/arr."
+    ],
+    "status": "needs-human-audit"
+  },
+  {
+    "arxiv_id": "2610.11918",
+    "title": "From Surface to Depth: Towards Cognitive Appraisal Reasoning in Multimodal Emotion Understanding",
+    "summary": "Recent multimodal large language models (MLLMs) increasingly incorporate explainable reasoning for emotion understanding. However, reasoning based mainly on observable affective cues can reduce emotion understanding to superficial cue-label associations, giving rise to the Clever Hans effect. Such shortcuts become unreliable when affective cues are implicit, conflicting across modalities, linguistically misleading, or obscured by redundant details. In contrast, human emotions are shaped by how individuals interpret and evaluate surrounding events beyond observable cues. Inspired by appraisal theories of emotion, we formulate multimodal emotion understanding as a progression from perception to cognitive appraisal, and introduce a dataset, a model, and a benchmark to support this novel paradigm. CogEmo-40K is a large-scale instruction-tuning dataset constructed through a perception-to-appraisal pipeline to elicit evidence-grounded reasoning across six cognitive appraisal dimensions underlying emotion. CogEmo-MoE is a compact sparse MLLM that introduces interleaved MoE blocks for appraisal-specific adaptation, enabling effective appraisal reasoning at a substantially smaller scale than typical emotion MLLMs. CogEmo-Bench introduces an Appraisal Evidence Quality Score (AEQS) to assess cognitive-affective understanding across six complementary appraisal dimensions, addressing the limitation of conventional emotion metrics that evaluate what emotion is predicted but not why it arises. Extensive experiments show that our paradigm not only leads CogEmo-Bench, but also exhibits strong cross-domain generalization. Our findings suggest that perception-to-appraisal reasoning can move beyond surface-level cue-label associations toward more reliable multimodal emotion understanding and closer cognitive alignment between MLLMs and humans.",
+    "published": "2026-10-08",
+    "updated": "2026-10-08",
+    "url": "https://arxiv.org/abs/2610.11918",
+    "authors": [
+      "Jia Li",
+      "Yichao He",
+      "Yangchen Yu",
+      "Qiankun Li",
+      "Xinyi Li",
+      "Baiyi Ye",
+      "Zhenzhen Hu",
+      "Richang Hong",
+      "Erik Cambria"
+    ],
+    "comment": "34 pages, 10 figures, Project page: https://github.com/MSA-LMC/CogEmo",
+    "journal_ref": "",
+    "suggested_category": "C6",
+    "benchmark_tags": [],
+    "github_urls": [
+      "https://github.com/MSA-LMC/CogEmo"
+    ],
+    "status": "needs-human-audit"
+  },
+  {
+    "arxiv_id": "2610.31685",
+    "title": "An Agentic Approach with Evidence-Grounded Verification for Multimodal Emotion Reasoning in Conversation",
+    "summary": "LLM-based multimodal emotion reasoning systems perform well on standard benchmarks, but improving them through instruction tuning can be computationally expensive. Agentic pipelines built from frozen models avoid this cost, but introduce a different challenge: when a prediction is wrong, the system must identify which agent or stage caused the error. We address this problem with an agentic framework for traceable multimodal emotion reasoning and prompt-space adaptation. Modality-specific perception agents analyze visual, acoustic, and lexical inputs and post evidence-cited observations to a shared board. An integration agent combines these observations with retrieved multimodal examples to produce an emotion description, label set, and supporting citations, while an MLLM critic can request one revision before the output is finalized. For incorrect predictions, a separate evidence-grounded verification stage applies deterministic checks to verify that cited evidence and references are valid, and an entailment check to determine whether the final claims are supported by that evidence. Detected failures are then grouped by the responsible component and failure type, converted into targeted prompt patches, and accepted only after validation on a held-out set. This adapts the agent prompts without updating model weights. On the MER2025 dataset, targeted prompt adaptation outperforms the frozen static pipeline on all four MLLMs, ranging from 2B to 38B parameters, and matches or outperforms undifferentiated reflection baselines on each of them: VideoLLaMA3-2B, Phi-3.5-vision-instruct, Qwen2.5-VL-7B-Instruct, and InternVL2.5-38B. It improves F-score by 0.6--2.2 points depending on the backbone, including an increase from 52.3 to 54.5 on Qwen2.5-VL-7B.",
+    "published": "2026-10-03",
+    "updated": "2026-10-03",
+    "url": "https://arxiv.org/abs/2610.31685",
+    "authors": [
+      "Elyas Rashno",
+      "Farhana Zulkernine"
+    ],
+    "comment": "Accepted at the NeurIPS 2026 Workshop on Real-Time Multimodal Conversational AI (ReMuCAI), Paris, France. OpenReview: https://openreview.net/forum?id=NVX6A2xWmG",
+    "journal_ref": "",
+    "suggested_category": "C5",
+    "benchmark_tags": [],
+    "github_urls": [],
+    "status": "needs-human-audit"
+  },
+  {
+    "arxiv_id": "2609.30470",
+    "title": "Reliability-aware Cross-sample Enhancement for Robust Multimodal Sentiment Analysis",
+    "summary": "Multimodal Sentiment Analysis (MSA) aims to infer human emotions from multiple modalities such as text, audio, and vision. In practice, inputs are often corrupted by noise and missing modalities, which degrades performance. Existing methods typically address these challenges in isolation, limiting their effectiveness in realistic settings. To address this limitation, we propose a Reliability-aware Cross-sample Enhancement (RCE) framework. Specifically, RCE first introduces an adaptive variational information bottleneck (AVIB) to model modality-wise uncertainty and perform quality-aware information compression, thereby suppressing redundant noise in unreliable modalities. Furthermore, we design a reliability-aware cross-sample enhancement strategy that retrieves high-confidence, semantically consistent neighbors from a large candidate pool to enrich and calibrate current representations, effectively alleviating information deficiency caused by missing modalities. Building upon this, RCE integrates cross-modal interactions with a multilevel reliability-aware fusion mechanism to adaptively aggregate information across modalities and enhancement stages, leading to more robust multimodal representations. Our theoretical analysis shows that the KL penalty increases with posterior concentration, explaining AVIB's balance between compression and task relevance. Even with only one checkpoint per dataset, RCE achieves competitive or state-of-the-art performance under full, noisy, and missing-modality settings. At the highest tested joint noise and missingness levels, RCE outperforms the strongest baseline in seven-class accuracy by 3.94 and 0.66 percentage points on the CMU-MOSI and CMU-MOSEI datasets, respectively.",
+    "published": "2026-09-24",
+    "updated": "2026-12-08",
+    "url": "https://arxiv.org/abs/2609.30470",
+    "authors": [
+      "Menghua Jiang",
+      "Haokai Gao",
+      "Xiangui Kang",
+      "Yulan Guo",
+      "Haifeng Hu",
+      "Sijie Mai"
+    ],
+    "comment": "",
+    "journal_ref": "",
+    "suggested_category": "C6",
+    "benchmark_tags": [
+      "MOSI",
+      "MOSEI"
+    ],
+    "github_urls": [],
+    "status": "needs-human-audit"
+  },
+  {
+    "arxiv_id": "2609.20081",
+    "title": "From Generative to Discriminative: Lightweight Adaptation of SpeechLLMs for Multimodal Emotion Recognition",
+    "summary": "SpeechLLMs can recognise emotion by generating a label token, but this approach relies on the LLM's existing output representations. We compare this generative approach with a discriminative alternative that uses a linear classification head on top of the LLM's hidden states. Because most multimodal emotion recognition studies evaluate with ground-truth transcripts, whereas deployed systems receive ASR output, we run every comparison with both, using a compact speechLLM (frozen Whisper-medium encoder, 3B LLM) on IEMOCAP and MELD. The classification head improves Macro F1 in 10 of 14 configurations. On IEMOCAP, it improves every configuration using ASR transcripts, reaching 76.97\\% Macro F1, with a significant gain when using speech alone. On MELD, where ASR transcripts have a 32.38\\% word error rate, it helps with speech alone but not with ASR transcripts. The benefit thus depends on both the dataset and the transcript source: in 4 of the 6 configurations that use text, the head's effect changes sign between ground-truth and ASR transcripts. Conclusions drawn with ground-truth transcripts therefore need not hold with ASR transcripts. Finally, comparing the learned class vectors with the LLM's vocabulary shows that, on IEMOCAP and MELD, their nearest tokens are mostly emotion-related words rather than explicit emotion labels.",
+    "published": "2026-09-17",
+    "updated": "2026-10-19",
+    "url": "https://arxiv.org/abs/2609.20081",
+    "authors": [
+      "Hasindri Watawana",
+      "Sergio Burdisso",
+      "Esaú Villatoro-Tello",
+      "Manjunath K E",
+      "Kadri Hacioglu",
+      "Petr Motlicek",
+      "Andreas Stolcke"
+    ],
+    "comment": "Under review at ACL Rolling Review (ARR)",
+    "journal_ref": "",
+    "suggested_category": "C3",
+    "benchmark_tags": [
+      "MELD",
+      "MER"
+    ],
+    "github_urls": [],
+    "status": "needs-human-audit"
+  },
+  {
+    "arxiv_id": "2609.16962",
+    "title": "Affect-Prototype Guided Fusion for Open-Vocabulary Incomplete Multi-modal Emotion Recognition",
+    "summary": "Open-vocabulary multimodal emotion recognition (OV-MER) aims to generate open natural-language emotion labels from multimodal affective cues. In real-world scenarios, however, complete and synchronized modal data are difficult to obtain due to limitations of acquisition devices and user privacy constraints. Existing OV-MER methods are largely designed for full-modal inputs, and fail to perform effective feature fusion under modal missing conditions. Meanwhile, current fusion approaches designed for incomplete modalities mainly focus on fixed-label recognition context, and cannot satisfy the demand for fuse emotional cues guided with arbitrary emotion semantics in OV-MER context. To tackle these challenges, this paper proposes an Affect-Prototype-Conditioned Fusion (APCF) framework for incomplete open-vocabulary emotion recognition. As a candidate-free generative framework, APCF extends modal contribution learning to scenarios guided by arbitrary emotional semantics. Specifically, we construct an affect-prototype library to explicitly model multimodal contribution characteristics corresponding to diverse emotions, which provides dynamic constraints for modal fusion under different emotional semantic perspectives. Conditional retrieval and feature aggregation are conducted based on available modal features. The refined fused affective representations are then fed into an LLM decoder to produce open-vocabulary emotion labels. Experiments on the OV-MERD+ and MER-FG datasets demonstrate that APCF substantially outperforms state-of-the-art baselines.",
+    "published": "2026-09-15",
+    "updated": "2026-09-15",
+    "url": "https://arxiv.org/abs/2609.16962",
+    "authors": [
+      "Yichi Zhang",
+      "Shenyue Wang",
+      "Jing Luo",
+      "Chunyang Yu",
+      "Xinyu Yang"
+    ],
+    "comment": "",
+    "journal_ref": "",
+    "suggested_category": "C6",
+    "benchmark_tags": [
+      "MER"
+    ],
+    "github_urls": [],
+    "status": "needs-human-audit"
+  },
+  {
+    "arxiv_id": "2608.24730",
+    "title": "Learning to Prefer Reliably: Error-Augmented Emotion Preference Optimization with Calibrated Fusion",
+    "summary": "Emotion preference learning uses pairwise comparisons between candidate descriptions to align multimodal large language models (MLLMs) with human judgments of open-ended emotion descriptions and to train reward models that capture human emotional preferences. However, conventional pairwise supervision is often sparse, typically providing only a single negative description for each positive description, and therefore offers limited coverage of the diverse ways in which an emotion description can be incorrect. In particular, models may be insufficiently exposed to semantically fluent but emotionally inconsistent descriptions. Beyond this data-level limitation, relying on a single MLLM judge introduces a distinct model-level concern: its judgments can be affected by model-specific biases when interpreting fine-grained or ambiguous multimodal emotional cues. To address these limitations, we propose Error-Augmented Preference Optimization (EAPO), a framework for improving the reliability of MLLM-based emotion preference judgment at both the data and model levels. First, we construct an error-augmented dataset by generating multiple controlled and emotion-aware negative descriptions from each preferred description. We then adapt multiple independent MLLM judges to this richer supervision and aggregate their preference margins using margin-calibrated soft fusion, which maps heterogeneous margins to a common scale before aggregation. Experiments on the MER2026-EmoPrefer Challenge dataset and our error-augmented dataset demonstrate that EAPO improves emotion preference prediction and enhances the robustness of MLLM judges when evaluating fluent descriptions that conflict with the video's multimodal emotional evidence. Our code is available at https://github.com/slash1028/EAPO-EmoPrefer.",
+    "published": "2026-08-25",
+    "updated": "2026-08-29",
+    "url": "https://arxiv.org/abs/2608.24730",
+    "authors": [
+      "Zilong Huang",
+      "Junyi Peng",
+      "Junjie Li",
+      "Kai Li",
+      "Wenze Ren",
+      "Kong Aik Lee",
+      "Man-Wai Mak",
+      "Tatsuya Kawahara"
+    ],
+    "comment": "Accepted at ACM MM 2026 Workshop (MRAC '26)",
+    "journal_ref": "",
+    "suggested_category": "C6",
+    "benchmark_tags": [],
+    "github_urls": [
+      "https://github.com/slash1028/EAPO-EmoPrefer."
+    ],
+    "status": "needs-human-audit"
+  },
+  {
+    "arxiv_id": "2608.19971",
+    "title": "Robust Incomplete Multimodal Sentiment Analysis via Iterative Proxy Correction",
+    "summary": "Multimodal sentiment analysis aims to infer affective states by integrating language, visual, and acoustic cues. However, real-world multimodal inputs are often incomplete or corrupted, which can weaken cross-modal complementarity and introduce misleading information into downstream fusion. Existing proxy-based methods for incomplete MSA commonly rely on one-shot proxy construction to compensate for degraded language information, but the generated proxy may be coarse or unreliable at initialization. Prematurely injecting such a proxy into multimodal reasoning can propagate initial errors and compromise sentiment prediction. To address this limitation, we propose an iterative proxy correction framework for robust incomplete MSA. Our method constructs a language-oriented proxy from non-language modalities and progressively refines it under multimodal context through gated residual correction. The corrected proxy is then adaptively fused with the observed language representation according to an estimated language reliability score, allowing the model to balance proxy-based compensation and trustworthy linguistic evidence. In addition, we introduce a stage-wise latent correction objective that uses the complete language representation as a training-time semantic anchor to stabilize the proxy refinement trajectory. Extensive experiments on MOSI, MOSEI, and SIMS under diverse missing-modality settings demonstrate that the proposed framework consistently outperforms competitive baselines and achieves robust sentiment prediction under incomplete inputs.",
+    "published": "2026-08-20",
+    "updated": "2026-08-20",
+    "url": "https://arxiv.org/abs/2608.19971",
+    "authors": [
+      "Zhifa Geng",
+      "Subin Huang",
+      "Hao Guo",
+      "Junjie Chen",
+      "Sanmin Liu",
+      "Chao Kong"
+    ],
+    "comment": "Accepted to SEKE 2026. 6 pages, 4 figures",
+    "journal_ref": "",
+    "suggested_category": "C6",
+    "benchmark_tags": [
+      "MOSI",
+      "MOSEI",
+      "CH-SIMS",
+      "Missing modality"
+    ],
+    "github_urls": [],
+    "status": "needs-human-audit"
+  }
+]
